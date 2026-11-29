@@ -1,0 +1,64 @@
+{
+    "titles":  {
+                   "Noodle › Radish Water Kimchi":  "Radish Water Kimchi Noodles"
+               },
+    "add":  [
+                {
+                    "chapter":  "Sauces",
+                    "title":  "Seasoned Gochujang",
+                    "page": 34
+                },
+                {
+                    "chapter":  "Sauces",
+                    "title":  "Chive Seasoning Sauce",
+                    "page": 35
+                },
+                {
+                    "chapter":  "Sauces",
+                    "title":  "Vinegar Soy Sauce",
+                    "page": 35
+                },
+                {
+                    "chapter":  "Sauces",
+                    "title":  "Honey-Mustard Sauce",
+                    "page": 36
+                },
+                {
+                    "chapter":  "Sauces",
+                    "title":  "Seasoning Sauce for Kalguksu",
+                    "page": 36
+                },
+                {
+                    "chapter":  "Sauces",
+                    "title":  "Gochujang Mustard Sauce",
+                    "page": 37
+                },
+                {
+                    "chapter":  "Sauces",
+                    "title":  "Perilla Seed Sauce",
+                    "page": 37
+                },
+                {
+                    "chapter":  "Rice and Noodles",
+                    "title":  "Pressure-Cooker Beans",
+                    "page": 289
+                }
+            ],
+    "keywords":  {
+                     "Seasoned Gochujang":  [
+                                                "Yangnyeom Gochujang"
+                                            ],
+                     "Chive Seasoning Sauce":  [
+                                                   "Buchu Yangnyeomjang"
+                                               ],
+                     "Vinegar Soy Sauce":  [
+                                               "Cho Ganjang"
+                                           ],
+                     "Seasoning Sauce for Kalguksu":  [
+                                                          "Kalguksu Yangnyeomjang"
+                                                      ],
+                     "Perilla Seed Sauce":  [
+                                                "Deulgae Sauce"
+                                            ]
+                 }
+}

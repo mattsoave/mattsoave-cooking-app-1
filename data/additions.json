@@ -17,6 +17,40 @@
         "1awpu7sx": "2026-11-29T07:27:05.924Z"
       }
     },
+    "cook-this-book::Perfect Poached Eggs with Spiced Chickpeas & Smothered Pita Chips": {
+      "cookbookId": "cook-this-book",
+      "title": "Perfect Poached Eggs with Spiced Chickpeas & Smothered Pita Chips",
+      "page": "134-135",
+      "favorite": false,
+      "made": true,
+      "want": false,
+      "notes": "",
+      "ingredients": [],
+      "keywords": [],
+      "updatedAt": "2026-11-29T20:29:52.931Z",
+      "version": 1,
+      "lastFrom": "1awpu7sx",
+      "absorbed": {
+        "1awpu7sx": "2026-11-29T08:03:39.274Z"
+      }
+    },
+    "in-bibis-kitchen::Kunde (Black-Eyed Peas and Tomatoes in Peanut Sauce)": {
+      "cookbookId": "in-bibis-kitchen",
+      "title": "Kunde (Black-Eyed Peas and Tomatoes in Peanut Sauce)",
+      "page": 127,
+      "favorite": false,
+      "made": true,
+      "want": false,
+      "notes": "",
+      "ingredients": [],
+      "keywords": [],
+      "updatedAt": "2026-11-29T20:29:52.933Z",
+      "version": 1,
+      "lastFrom": "1awpu7sx",
+      "absorbed": {
+        "1awpu7sx": "2026-11-29T07:43:45.896Z"
+      }
+    },
     "in-bibis-kitchen::Quick Stewed Eggplant with Coconut": {
       "cookbookId": "in-bibis-kitchen",
       "title": "Quick Stewed Eggplant with Coconut",
@@ -33,6 +67,23 @@
         "1awpu7sx": "2026-11-29T07:27:57.338Z"
       }
     },
+    "indian-ish::Indian Ribollita": {
+      "cookbookId": "indian-ish",
+      "title": "Indian Ribollita",
+      "page": "162-163",
+      "favorite": false,
+      "made": false,
+      "want": true,
+      "notes": "",
+      "ingredients": [],
+      "keywords": [],
+      "updatedAt": "2026-11-29T20:29:52.933Z",
+      "version": 1,
+      "lastFrom": "1awpu7sx",
+      "absorbed": {
+        "1awpu7sx": "2026-11-29T08:01:44.317Z"
+      }
+    },
     "indian-ish::Lauki Sabzi (The Back-Pocket Gourd Recipe You Never Knew You Needed)": {
       "cookbookId": "indian-ish",
       "title": "Lauki Sabzi (The Back-Pocket Gourd Recipe You Never Knew You Needed)",
@@ -47,6 +98,23 @@
       "lastFrom": "1awpu7sx",
       "absorbed": {
         "1awpu7sx": "2026-11-29T07:26:34.356Z"
+      }
+    },
+    "my-big-fat-greek-cookbook::Batter-Fried Zucchini / Eggplant (kolokythakia tiganita / melitzanes tiganites)": {
+      "cookbookId": "my-big-fat-greek-cookbook",
+      "title": "Batter-Fried Zucchini / Eggplant (kolokythakia tiganita / melitzanes tiganites)",
+      "page": 57,
+      "favorite": false,
+      "made": true,
+      "want": false,
+      "notes": "",
+      "ingredients": [],
+      "keywords": [],
+      "updatedAt": "2026-11-29T20:29:52.933Z",
+      "version": 1,
+      "lastFrom": "1awpu7sx",
+      "absorbed": {
+        "1awpu7sx": "2026-11-29T07:44:06.382Z"
       }
     }
   }
