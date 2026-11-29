@@ -1,5 +1,5 @@
 // Cookbook Recipe Finder - app shell. Bump VERSION with CACHE in sw.js on release.
-const VERSION = "16";
+const VERSION = "17";
 
 const $ = (id) => document.getElementById(id);
 const els = {
@@ -250,8 +250,16 @@ async function doExport(how) {
     try {
       await navigator.share({ files: [blob], title: name });
     } catch (e) {
-      if (e && e.name === "AbortError") return;
-      console.warn("Share failed, downloading instead", e);
+      if (e && e.name === "AbortError") return; // the user closed the share sheet
+      console.warn("Share failed", e);
+      if (e && e.name === "NotAllowedError") {
+        // The browser only shares straight after a tap. Asking for the phone's
+        // name (first export) or a slow phone can use the tap up, so ask for
+        // another tap instead of quietly downloading.
+        alert("Sharing needs one more tap. Tap Share export again.");
+        return;
+      }
+      alert(`This phone couldn't share the file (${(e && e.name) || "unknown error"}), so it was downloaded instead.`);
       download(blob);
     }
   } else {
