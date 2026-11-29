@@ -1,17 +1,21 @@
 # AGENTS.md — Cookbook Recipe Finder
 
 A static PWA (no build step, no framework, no backend) hosted on GitHub Pages.
-It searches recipe titles across Matt's cookbooks and shows the cookbook and
-page number. The data is built from photos of each cookbook's index and table
-of contents: an agent transcribes the photos into plain rows, and a script
-turns the rows into `data/recipes.json`. See
-`~/.kiro/steering/mattsoav-personal-pwa.md` for the general personal-PWA
-conventions; this file covers what's specific to this app.
+It searches recipe titles across a household's cookbooks and shows the
+cookbook and page number. The data is built from photos of each cookbook's
+index and table of contents: an agent transcribes the photos into plain rows,
+and a script turns the rows into `data/recipes.json`.
+
+Two people in the same household share the cookbooks and work on this app,
+Matt (the repo owner) and a housemate, each with their own agent. "The user"
+below means whichever of them you're working with. They share responsibility:
+either can answer questions, approve commits, and push. Everything an agent
+needs is in this file; it doesn't rely on anyone's personal steering.
 
 ## Data model
 
-- `data/recipes.json` holds the recipes and **is committed** (unlike Matt's
-  other PWAs that keep data in localStorage). It comes from processing photos,
+- `data/recipes.json` holds the recipes and **is committed** (unlike a typical
+  personal PWA that keeps data in localStorage). It comes from processing photos,
   not from the phone, so committing it means it loads on any device with no
   import step. The repo is public; titles and page numbers are factual index
   data.
@@ -45,19 +49,21 @@ One folder per book, `intake/<book-id>/`:
 Photos live in `source-photos/<book-id>/` and are gitignored (big binaries in a
 public repo). They aren't backed up anywhere else.
 
-Matt often delivers photos as a Google Drive zip
-(`drive-download-*.zip`) dropped into the book's folder. Unzip it into that same
+Photos often arrive as a Google Drive zip
+(`drive-download-*.zip`) dropped into the book's folder, or straight into
+`source-photos/` with the zip's name given in chat. Unzip it into that same
 folder without overwriting (`unzip -n`), check that every file in the zip is
 there, then delete the zip. Drive zips list files out of order; the filenames
 still sort into page order.
 
-`intake/open-questions.md` holds questions for Matt that don't block the work,
-each with what was done in the meantime and what to change once answered. Add
-new questions there instead of asking in chat; he answers them in bulk.
+`intake/open-questions.md` holds questions for the users that don't block the
+work, each with what was done in the meantime and what to change once answered.
+Add new questions there instead of asking in chat; either user answers them in
+bulk.
 
 ## Transcribing photos
 
-- **Photo order:** Matt takes photos in page order, so filenames sort into page
+- **Photo order:** photos are taken in page order, so filenames sort into page
   sequence within each part of the book. Order the rows of each TSV by
   filename. The TOC and the index are separate files, so it doesn't matter
   whether the TOC photos sort before or after the index photos. Check one
@@ -90,7 +96,7 @@ new questions there instead of asking in chat; he answers them in bulk.
   using the index's spelling and casing where it prints the same title. Drop a
   parenthetical that only repeats the title ("BRIAMI (briami)" is "Briami").
   `chapter` is the chapter name from the main contents page.
-- Matt photographs both the TOC and the index for every book. The agent decides
+- Both the TOC and the index get photographed for every book. The agent decides
   whether the TOC is useful: skip it if it lists only chapters.
 
 ## Building a book
@@ -134,7 +140,8 @@ How the script decides what's a recipe:
   lowercase index phrasing (Tapas), set every title in `pageTitles` and say in
   the book's notes that the titles are reconstructed.
 
-Pages are collapsed to first–last (`68, 69–70` becomes `68-70`), per Matt.
+Pages are collapsed to first–last (`68, 69–70` becomes `68-70`), as decided
+early on.
 Sub-headings keep their parent as a keyword ("vinegar › white" gives "white
 vinegar" as well as "vinegar").
 
@@ -158,17 +165,17 @@ vinegar" as well as "vinegar").
 
 ## Adding a cookbook
 
-1. Matt adds photos to `source-photos/<book-id>/`.
+1. The user adds photos to `source-photos/<book-id>/`.
 2. Create `intake/<book-id>/book.json` and transcribe the photos into
    `index.tsv` (and `toc.tsv`).
 3. Run the build script and read `review.md`. Resolve each flag in
-   `overrides.json`, or add it to `open-questions.md` if Matt has to decide.
+   `overrides.json`, or add it to `open-questions.md` if the user has to decide.
    Rerun until there are no errors.
 4. Run with `--write`, then `node test/search.test.js`.
-5. Bump the version when shipping (see below). Commit and push only when Matt
-   asks.
+5. Bump the version when shipping (see below). Commit and push only when the
+   user asks.
 
-When naming a recipe to Matt (in chat, flags, or open questions), use its full
+When naming a recipe to the user (in chat, flags, or open questions), use its full
 title as stored, e.g. "Ciceri e Tria (Fried and Boiled Noodles with
 Chickpeas)", not a shortened form. Shortened titles make one recipe read like
 two.
@@ -181,7 +188,7 @@ two.
   - default (toggle off): matches **title only**.
   - `includeKeywords: true`: also matches a recipe's `keywords`, so "tomato"
     surfaces recipes that list tomato even when the title doesn't. It also
-    matches Matt's own ingredients and keywords (`row.mine`, see My notes).
+    matches the users' own ingredients and keywords (`row.mine`, see My notes).
     Notes text isn't searched. Title matches rank above keyword-only matches.
   - Favorites (`row.mine.favorite`) rank above everything else, with the same
     tiers inside the favorites.
@@ -192,52 +199,62 @@ two.
 - `app.js` is the shell: load, render, highlight, recipe detail, export,
   service worker.
 
-## My notes (Matt's additions to a recipe)
+## My notes (the users' additions to a recipe)
 
-Tapping a recipe opens a detail screen where Matt marks it as a favorite and
-adds his own ingredients (specific ones like "ground beef", not the full list),
-keywords (free tagging), and written notes. The book's index keywords show
-there read-only. Favorites show a star on result cards and in the My notes
-list, and come first in search results.
-
-A favorite is one more field (`favorite: true`) on the same entry as the
-notes, so it follows the same export and import lifecycle below. Export files
-from before favorites existed import as not favorite.
+Tapping a recipe opens a detail screen where the user marks it as a favorite
+and adds their own ingredients (specific ones like "ground beef", not the full
+list), keywords (free tagging), and written notes. The book's index keywords
+show there read-only. Favorites show a star on result cards and in the My notes
+list, and come first in search results. Both users' notes merge into one
+shared set; there are no per-person notes.
 
 - **Two layers.** Edits are saved on the phone first (`localStorage`,
-  `cooking.myNotes`). The permanent copy is `data/additions.json`, which is
-  committed and loaded alongside `recipes.json`. It's separate from
-  `recipes.json` so that rebuilding a book never touches Matt's notes. The
-  repo is public, so his notes are too once they're imported.
+  `cooking.myNotes`). The permanent copy is `data/additions.json`, committed
+  and loaded alongside `recipes.json`. It's separate from `recipes.json` so
+  that rebuilding a book never touches the notes. The repo is public, so notes
+  are too once they're imported.
+- **Notes on a phone can be lost.** Until they're imported, they live only in
+  that browser. Uninstalling the app or clearing site data erases them, so
+  export first.
 - **Key:** `<cookbook id>::<recipe title>`. A rebuild that retitles a recipe
   orphans its additions; `node scripts/import-notes.js --check` lists those.
   Fix by renaming the key (and `title`) in `additions.json`.
-- **A local entry holds the recipe's full state**, not a diff, so an import
-  replaces that recipe's additions. An entry with everything cleared removes
-  them.
-- **Lifecycle** (all logic in `notes.js`, no DOM, tested in
+- **A phone's copy holds the recipe's full state**, not a diff. Clearing
+  everything on a recipe imports as an empty record.
+- **The rules** (all logic in `notes.js`, no DOM, tested in
   `test/notes.test.js`):
-  1. Edit: the entry is "not exported yet".
-  2. Export (home screen, My notes card): a `cooking-notes-<exportId>.json`
-     file of the not-yet-exported entries. Each entry gets that `exportId` and
-     shows as "waiting". Exporting again skips waiting entries, except through
-     "Export waiting ones again" (for a lost file), which gives them a new id.
-  3. Editing a waiting entry makes it "not exported yet" again.
-  4. Import: `node scripts/import-notes.js <file> [...]` (dry run), then
-     `--write`. It records the `exportId` in `importedExports`. Files are
-     applied oldest first, an older export never overwrites a newer edit, and
-     an id already imported is skipped.
-  5. Ship: bump the version, commit, push. On load the app deletes local
-     entries whose `exportId` is in `importedExports` and says so on the My
-     notes card. An entry edited after its export has no `exportId`, so it
-     stays.
-- Export files Matt hands over are gitignored (`cooking-notes-*.json`); the
-  data lives on in `additions.json`.
+  - A phone keeps its copy of a recipe until the app has that edit, then drops
+    it on load and says so on the My notes card.
+  - Export (home screen, My notes card) always sends every copy on the phone,
+    as `cooking-notes-<phone name>-<id>.json`. Exporting twice is harmless.
+    The first export asks for a phone name so conflicts can say whose
+    version is whose.
+  - If two people changed the same recipe, nothing is thrown away. The app
+    keeps its copy, the other phone keeps its own (shown as "to merge"), and
+    the import reports a conflict. A person editing their own note again
+    after it was imported isn't a conflict.
+- **Importing** (the agent does this when a user hands over export files):
+  1. `node scripts/import-notes.js <file> [...]` is a dry run. Pass every file
+     the users handed over; order doesn't matter.
+  2. For each conflict, show the user the app's copy and the incoming one,
+     propose a merge (usually keeping both notes), and agree on it with them.
+     Put the agreed results in a scratch JSON file keyed by recipe key, each
+     value holding `favorite`, `notes`, `ingredients`, and `keywords`.
+  3. Rerun with the same files, `--resolve <that file>` and `--write`. A
+     conflict left out stays unresolved and comes back next time, so nothing
+     is lost if the users want to decide later.
+  4. Ship: bump the version, commit, push. Each phone then drops what the app
+     has.
+- Export files are gitignored (`cooking-notes-*.json`); the data lives on in
+  `additions.json`.
 
 ## Version rule
 
 - `VERSION` in `app.js` and `CACHE` in `sw.js` change together, once per release,
   in the commit that ships the change. Don't bump while iterating.
+- Before bumping, `git fetch` and compare with `origin/main`. If the current
+  version was never pushed, it already covers everything since; don't bump
+  again.
 - Add any new file the page needs to `SHELL` in `sw.js`. The intake files and
   the script aren't needed by the page.
 
@@ -247,6 +264,28 @@ from before favorites existed import as not favorite.
 - `node test/notes.test.js` runs the My notes lifecycle tests.
 - After changing `scripts/build-book.js`, run every book with `--compare` and
   check that nothing changed unexpectedly.
+
+## Checking UI changes
+
+Checking the UI in a browser is useful but not always critical. If Playwright
+doesn't work on the machine, skip the browser check unless the user asks for
+one.
+
+- Install `playwright-core` in a scratch folder and point it at the Chromium
+  Playwright caches (`~/Library/Caches/ms-playwright/chromium-*/`). Use mobile
+  emulation at 390px wide.
+- Start the static server inside the test script, bound to `127.0.0.1`, and
+  log page errors.
+- On an Amazon laptop, install with `--registry=https://registry.npmjs.org/`;
+  the internal registry returns a 401 for it.
+
+## Design
+
+- Every color comes from a theme variable in `index.html`, with a dark-mode
+  value.
+- Phone first.
+- Rounded rectangles use `--radius` and `--corner` (squircles where the
+  browser supports them). Pills, chips, and buttons stay fully round.
 
 ## Local preview
 
@@ -258,4 +297,21 @@ from before favorites existed import as not favorite.
 - GitHub Pages, public repo `mattsoave/mattsoave-cooking-app-1`, branch `main`,
   folder `/ (root)`. Site: https://mattsoave.github.io/mattsoave-cooking-app-1/
 - The branch is `main`, not `mainline` (personal repo).
-- Push only when Matt asks, naming the branch: `git push origin main`.
+- Both users have push access. Push only when the user asks, naming the
+  branch: `git push origin main`.
+- After a push, Pages can serve old files for about 10 minutes. On desktop,
+  press Shift-Cmd-R, then Cmd-R. On a phone, close and reopen the app a couple
+  of times. If a normal reload shows an old version but a hard reload shows the
+  new one, the service worker cache is stale.
+
+## Working in git
+
+- Before editing, check the branch (`git branch --show-current`) and
+  `git status --short`. If there are changes you didn't make, flag them
+  instead of editing on top of them. Stage files by name.
+- Both users' agents may work at the same time. Use a separate worktree for
+  parallel work (`git worktree add -b <branch> ../<folder> main`).
+- Merge a single-commit branch by rebasing it onto `main`, then
+  `git merge --ff-only`. Merge a multi-commit branch with `--no-ff`.
+- Commit titles state the main point; the body says what changed and why, in
+  plain language.

@@ -1,35 +1,77 @@
-// Pure logic for Matt's own additions to a recipe (favorite, notes,
-// ingredients, keywords). No DOM, so it runs in the browser (window.CookingNotes) and in
-// Node (module.exports) for tests and scripts/import-notes.js.
+// Pure logic for the users' own additions to a recipe (favorite, notes,
+// ingredients, keywords). No DOM, so it runs in the browser (window.CookingNotes)
+// and in Node (module.exports) for tests and scripts/import-notes.js.
 //
-// Two layers:
-// - Permanent: data/additions.json, committed. Built by import-notes.js from
-//   export files. Shape: { schemaVersion, importedExports: [id, ...],
-//   recipes: { key: { cookbookId, title, page, favorite, notes, ingredients, keywords, updatedAt } } }
-// - Local: the phone's localStorage. One entry per recipe Matt changed, holding
-//   the FULL desired state for that recipe (not a diff), plus exportId.
+// Two or more phones (one per person) edit notes. The rule:
+// - A phone keeps its copy of a recipe's notes until the app has that edit,
+//   then drops it.
+// - Export always sends every copy on the phone; sending one twice is harmless.
+// - If two people changed the same recipe, nothing is thrown away: the import
+//   reports a conflict and the agent helps the users merge the two versions.
 //
-// Lifecycle of a local entry:
-//   edited      -> exportId null ("not exported yet")
-//   exported    -> exportId set ("exported, waiting to be added")
-//   edited again-> exportId null again, so the next export includes it
-//   added       -> the shipped additions.json lists its exportId in
-//                  importedExports, so reconcile() deletes the local entry
+// Permanent: data/additions.json, committed.
+//   { schemaVersion: 2, recipes: { key: { cookbookId, title, page, favorite,
+//     notes, ingredients, keywords, updatedAt, version, lastFrom,
+//     absorbed: { deviceId: editedAt } } } }
+//   `version` goes up by one with every change, and `lastFrom` is the phone
+//   that made it ("merge" for a resolved conflict). `absorbed` records the latest
+//   edit taken from each phone, so that phone knows it can drop its copy.
+//   A recipe whose additions were all cleared stays as an empty record, so the
+//   phone that cleared it still finds its edit absorbed.
+//
+// Local (the phone's localStorage):
+//   { schemaVersion: 2, deviceId, deviceName, entries: { key: { cookbookId,
+//     title, page, favorite, notes, ingredients, keywords, editedAt, base } } }
+//   `base` is the app's version of the recipe when this phone started editing
+//   it (null if the app had none). It's how the import tells "the app hasn't
+//   changed since" from "someone else changed it too".
 (function (global) {
   "use strict";
 
-  const SCHEMA = 1;
+  const SCHEMA = 2;
 
   function recipeKey(cookbookId, title) {
     return String(cookbookId || "") + "::" + String(title || "");
   }
 
-  function emptyStore() {
-    return { schemaVersion: SCHEMA, entries: {} };
+  function randomId() {
+    return Math.random().toString(36).slice(2, 10);
+  }
+
+  function emptyStore(deviceId) {
+    return { schemaVersion: SCHEMA, deviceId: deviceId || randomId(), deviceName: "", entries: {} };
   }
 
   function emptyAdditions() {
-    return { schemaVersion: SCHEMA, importedExports: [], recipes: {} };
+    return { schemaVersion: SCHEMA, recipes: {} };
+  }
+
+  // Bring a store saved by an older app version up to date. Version 1 entries
+  // had exportId/updatedAt and no base. If version 1 had already exported an
+  // entry and that export was imported, drop it (the old rule).
+  function upgradeStore(raw, additions) {
+    const s = raw && raw.entries ? raw : emptyStore();
+    if (!s.deviceId) s.deviceId = randomId();
+    if (s.deviceName == null) s.deviceName = "";
+    const imported = new Set((additions && additions.importedExports) || []);
+    for (const [k, e] of Object.entries(s.entries)) {
+      if (e.exportId && imported.has(e.exportId)) { delete s.entries[k]; continue; }
+      if (!e.editedAt) e.editedAt = e.updatedAt || new Date(0).toISOString();
+      if (!("base" in e)) e.base = null;
+      delete e.exportId; delete e.exportedAt; delete e.updatedAt;
+    }
+    s.schemaVersion = SCHEMA;
+    return s;
+  }
+
+  function upgradeAdditions(raw) {
+    const a = raw && raw.recipes ? raw : emptyAdditions();
+    for (const r of Object.values(a.recipes)) {
+      if (!r.version) r.version = 1;
+      if (!r.absorbed) r.absorbed = {};
+    }
+    a.schemaVersion = SCHEMA;
+    return a;
   }
 
   // Trim, drop blanks, dedupe case-insensitively (first spelling wins).
@@ -67,37 +109,44 @@
       JSON.stringify(x.keywords) === JSON.stringify(y.keywords);
   }
 
-  function permanentFields(additions, key) {
-    const p = additions && additions.recipes && additions.recipes[key];
-    return cleanFields(p || {});
+  // Has someone other than `deviceId` changed the app's copy since `base`?
+  // If the last change came from this same phone, the newer edit just follows
+  // on from its own earlier one.
+  function changedByOthers(rec, base, deviceId) {
+    const appVersion = rec ? rec.version : null;
+    if (appVersion === base) return false;
+    return !(rec && rec.lastFrom === deviceId);
   }
 
-  // What the app shows and searches for one recipe: the local entry if there
-  // is one, otherwise the permanent additions.
-  //   status: "saved"   (only permanent, or nothing)
-  //           "pending" (local, not exported yet)
-  //           "waiting" (local, exported, not added yet)
+  function appRecord(additions, key) {
+    return (additions && additions.recipes && additions.recipes[key]) || null;
+  }
+
+  // What the app shows and searches for one recipe: the phone's copy if there
+  // is one, otherwise the app's.
+  //   status: "saved"    (only the app's copy, or nothing)
+  //           "local"    (phone's copy, not in the app yet)
+  //           "conflict" (phone's copy, and someone else changed the app's
+  //                       copy since; merged at the next import)
   function effective(store, additions, key) {
     const local = store && store.entries && store.entries[key];
+    const rec = appRecord(additions, key);
     if (local) {
       return Object.assign(cleanFields(local), {
-        status: local.exportId ? "waiting" : "pending",
-        exportId: local.exportId || null,
-        exportedAt: local.exportedAt || null
+        status: changedByOthers(rec, local.base, store.deviceId) ? "conflict" : "local"
       });
     }
-    return Object.assign(permanentFields(additions, key), { status: "saved", exportId: null, exportedAt: null });
+    return Object.assign(cleanFields(rec || {}), { status: "saved" });
   }
 
-  // Save Matt's edit. `recipe` is { cookbookId, title, page }.
-  // If the edit brings a never-exported entry back to what's already
-  // permanent, the local entry is dropped (nothing to export). An entry that
-  // was exported is kept, so a revert still reaches the permanent data.
+  // Save an edit. `recipe` is { cookbookId, title, page }.
+  // Bringing a recipe back to exactly what the app has drops the phone's copy.
   function setEntry(store, additions, recipe, fields, now) {
     const key = recipeKey(recipe.cookbookId, recipe.title);
     const clean = cleanFields(fields);
     const prev = store.entries[key];
-    if (sameFields(clean, permanentFields(additions, key)) && !(prev && prev.exportedAt)) {
+    const rec = appRecord(additions, key);
+    if (sameFields(clean, rec || {})) {
       delete store.entries[key];
       return store;
     }
@@ -107,23 +156,38 @@
       title: recipe.title,
       page: recipe.page != null ? recipe.page : null
     }, clean, {
-      updatedAt: (now || new Date()).toISOString(),
-      exportId: null,
-      exportedAt: prev ? prev.exportedAt || null : null
+      editedAt: (now || new Date()).toISOString(),
+      base: prev ? prev.base : (rec ? rec.version : null)
     });
     return store;
   }
 
-  function counts(store) {
-    let pending = 0, waiting = 0;
-    for (const e of Object.values(store.entries)) {
-      if (e.exportId) waiting++; else pending++;
+  function counts(store, additions) {
+    let local = 0, conflict = 0;
+    for (const k of Object.keys(store.entries)) {
+      if (effective(store, additions, k).status === "conflict") conflict++; else local++;
     }
-    return { pending, waiting };
+    return { local, conflict, total: local + conflict };
   }
 
-  // An id that's readable in a file name and unique enough for one person:
-  // 2026-11-27-2045-k3f9
+  // Drop phone copies the app already has: either the app absorbed this
+  // phone's edit (directly or in a merge), or the app's copy is identical.
+  // Returns the number removed.
+  function reconcile(store, additions) {
+    let removed = 0;
+    for (const [k, e] of Object.entries(store.entries)) {
+      const rec = appRecord(additions, k);
+      if (!rec) continue;
+      const took = rec.absorbed && rec.absorbed[store.deviceId];
+      if ((took && took >= e.editedAt) || sameFields(e, rec)) {
+        delete store.entries[k];
+        removed++;
+      }
+    }
+    return removed;
+  }
+
+  // An id that's readable in a file name: 2026-11-27-2045-k3f9
   function makeExportId(now, rand) {
     const d = now || new Date();
     const p = (n) => String(n).padStart(2, "0");
@@ -131,101 +195,121 @@
     return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}-${r}`;
   }
 
-  // Build the export file. By default only entries not exported yet;
-  // { includeWaiting: true } re-exports the waiting ones too (for a lost file).
-  // Returns null when there's nothing to export.
+  // The export file: every copy on the phone. Null when there's nothing.
   function buildExport(store, opts) {
     const o = opts || {};
     const now = o.now || new Date();
-    const keys = Object.keys(store.entries).filter((k) =>
-      o.includeWaiting ? true : !store.entries[k].exportId
-    ).sort();
+    const keys = Object.keys(store.entries).sort();
     if (!keys.length) return null;
-    const exportId = o.exportId || makeExportId(now);
-    const entries = keys.map((k) => {
-      const e = store.entries[k];
-      return {
-        key: k, cookbookId: e.cookbookId, title: e.title, page: e.page,
-        favorite: !!e.favorite, notes: e.notes, ingredients: e.ingredients, keywords: e.keywords,
-        updatedAt: e.updatedAt
-      };
-    });
     return {
-      file: {
-        kind: "cooking-app-notes-export",
-        schemaVersion: SCHEMA,
-        exportId,
-        exportedAt: now.toISOString(),
-        appVersion: o.appVersion || null,
-        entries
-      },
-      keys
+      kind: "cooking-app-notes-export",
+      schemaVersion: SCHEMA,
+      exportId: o.exportId || makeExportId(now),
+      exportedAt: now.toISOString(),
+      appVersion: o.appVersion || null,
+      deviceId: store.deviceId,
+      deviceName: store.deviceName || "",
+      entries: keys.map((k) => {
+        const e = store.entries[k];
+        return {
+          key: k, cookbookId: e.cookbookId, title: e.title, page: e.page,
+          favorite: !!e.favorite, notes: e.notes, ingredients: e.ingredients, keywords: e.keywords,
+          editedAt: e.editedAt, base: e.base
+        };
+      })
     };
   }
 
-  // Call once the export file has been handed off (downloaded or shared).
-  function markExported(store, keys, exportId, now) {
-    const at = (now || new Date()).toISOString();
-    for (const k of keys) {
-      const e = store.entries[k];
-      if (e) { e.exportId = exportId; e.exportedAt = at; }
-    }
-    return store;
-  }
-
-  // Drop local entries whose export has been added to the permanent data.
-  // An entry edited after its export has exportId null, so it stays.
-  // Returns the number removed.
-  function reconcile(store, additions) {
-    const done = new Set((additions && additions.importedExports) || []);
-    let removed = 0;
-    for (const [k, e] of Object.entries(store.entries)) {
-      if (e.exportId && done.has(e.exportId)) { delete store.entries[k]; removed++; }
-    }
-    return removed;
-  }
-
-  // Merge an export file into the permanent additions (used by
-  // scripts/import-notes.js). Each entry replaces that recipe's additions,
-  // unless the permanent copy is newer (an older export imported late).
-  // An entry with nothing in it removes the recipe's additions.
-  // Returns a report of what happened.
-  function applyImport(additions, file) {
+  // Older export files (schema 1) have no device or base. Treat each file as
+  // its own device and its entries as starting from nothing, so they apply
+  // cleanly to an empty recipe and conflict (never overwrite) otherwise.
+  function normalizeExport(file) {
     if (!file || file.kind !== "cooking-app-notes-export" || !file.exportId) {
       throw new Error("Not a cooking-app notes export file.");
     }
-    const report = { exportId: file.exportId, alreadyImported: false, added: [], updated: [], removed: [], skippedOlder: [] };
-    if (additions.importedExports.includes(file.exportId)) {
-      report.alreadyImported = true;
-      return report;
-    }
-    for (const e of file.entries || []) {
-      const key = e.key || recipeKey(e.cookbookId, e.title);
-      const prev = additions.recipes[key];
-      if (prev && prev.updatedAt && e.updatedAt && prev.updatedAt > e.updatedAt) {
-        report.skippedOlder.push(key);
-        continue;
+    if (file.deviceId) return file;
+    return Object.assign({}, file, {
+      deviceId: "legacy-" + file.exportId,
+      deviceName: "",
+      entries: (file.entries || []).map((e) => Object.assign({}, e, {
+        editedAt: e.editedAt || e.updatedAt || file.exportedAt, base: null
+      }))
+    });
+  }
+
+  function writeRecord(additions, key, e, content, absorbedFrom, lastFrom, now) {
+    const prev = appRecord(additions, key);
+    additions.recipes[key] = Object.assign(
+      { cookbookId: e.cookbookId, title: e.title, page: e.page != null ? e.page : null },
+      cleanFields(content),
+      {
+        updatedAt: (now || new Date()).toISOString(),
+        version: (prev ? prev.version : 0) + 1,
+        lastFrom: lastFrom,
+        absorbed: Object.assign({}, prev ? prev.absorbed : {})
       }
-      const clean = cleanFields(e);
-      if (isEmpty(clean)) {
-        if (prev) { delete additions.recipes[key]; report.removed.push(key); }
-        continue;
-      }
-      additions.recipes[key] = Object.assign(
-        { cookbookId: e.cookbookId, title: e.title, page: e.page != null ? e.page : null },
-        clean,
-        { updatedAt: e.updatedAt || file.exportedAt }
-      );
-      (prev ? report.updated : report.added).push(key);
+    );
+    for (const [device, editedAt] of absorbedFrom) {
+      const a = additions.recipes[key].absorbed;
+      if (!a[device] || a[device] < editedAt) a[device] = editedAt;
     }
-    additions.importedExports.push(file.exportId);
+  }
+
+  // Merge export files into the permanent additions, oldest export first.
+  // `resolutions` is { key: { favorite, notes, ingredients, keywords } }: the
+  // merged result the users agreed on for a conflicted recipe.
+  // Returns { applied, skipped, conflicts, resolved }. Conflicts not covered by
+  // a resolution are left alone: the app keeps its copy, and each phone keeps
+  // its own until the next import, so nothing is lost.
+  function applyImports(additions, files, resolutions, now) {
+    const res = resolutions || {};
+    const report = { applied: [], skipped: [], conflicts: [], resolved: [] };
+    const sorted = files.map(normalizeExport)
+      .sort((a, b) => String(a.exportedAt).localeCompare(String(b.exportedAt)));
+    const conflictsByKey = new Map();
+
+    for (const file of sorted) {
+      const who = file.deviceName || file.deviceId;
+      for (const raw of file.entries || []) {
+        const key = raw.key || recipeKey(raw.cookbookId, raw.title);
+        const e = Object.assign({}, raw, { key });
+        const rec = appRecord(additions, key);
+        const took = rec && rec.absorbed[file.deviceId];
+        if (took && took >= e.editedAt) { report.skipped.push({ key, who }); continue; }
+        if (rec && sameFields(e, rec)) {
+          // Same content already there (e.g. both people made the same edit).
+          rec.absorbed[file.deviceId] = e.editedAt;
+          report.skipped.push({ key, who });
+          continue;
+        }
+        if (!changedByOthers(rec, e.base, file.deviceId) && !conflictsByKey.has(key)) {
+          writeRecord(additions, key, e, e, [[file.deviceId, e.editedAt]], file.deviceId, now);
+          report.applied.push({ key, who });
+          continue;
+        }
+        if (!conflictsByKey.has(key)) {
+          conflictsByKey.set(key, { key, app: rec ? cleanFields(rec) : null, incoming: [] });
+        }
+        conflictsByKey.get(key).incoming.push({ who, deviceId: file.deviceId, editedAt: e.editedAt, entry: e, fields: cleanFields(e) });
+      }
+    }
+
+    for (const c of conflictsByKey.values()) {
+      if (res[c.key]) {
+        const first = c.incoming[0].entry;
+        writeRecord(additions, c.key, first, res[c.key], c.incoming.map((i) => [i.deviceId, i.editedAt]), "merge", now);
+        report.resolved.push(c.key);
+      } else {
+        report.conflicts.push({ key: c.key, app: c.app, incoming: c.incoming.map((i) => ({ who: i.who, fields: i.fields })) });
+      }
+    }
     return report;
   }
 
   const api = {
-    recipeKey, emptyStore, emptyAdditions, cleanList, cleanFields, isEmpty,
-    effective, setEntry, counts, makeExportId, buildExport, markExported,
-    reconcile, applyImport
+    recipeKey, emptyStore, emptyAdditions, upgradeStore, upgradeAdditions,
+    cleanList, cleanFields, isEmpty, sameFields, effective, setEntry, counts,
+    reconcile, makeExportId, buildExport, applyImports
   };
   if (typeof module !== "undefined" && module.exports) {
     module.exports = api;

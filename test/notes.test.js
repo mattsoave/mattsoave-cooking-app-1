@@ -8,149 +8,161 @@ function t(name, fn) { fn(); pass++; console.log("ok -", name); }
 
 const moussaka = { cookbookId: "greek", title: "Moussaka", page: "95-96" };
 const key = N.recipeKey("greek", "Moussaka");
-const at = (s) => new Date("2026-11-27T" + s + ":00Z");
+let clock = 0;
+const tick = () => new Date(Date.UTC(2026, 10, 28, 10, 0, clock++));
+
+function phone(name) {
+  const s = N.emptyStore("dev-" + name);
+  s.deviceName = name;
+  return s;
+}
+function edit(store, additions, fields) {
+  N.setEntry(store, additions, moussaka, fields, tick());
+}
+function exp(store) {
+  return N.buildExport(store, { now: tick() });
+}
+function imp(additions, files, resolutions) {
+  return N.applyImports(additions, files, resolutions, tick());
+}
 
 t("cleanList trims, drops blanks, dedupes case-insensitively", () => {
   assert.deepStrictEqual(N.cleanList([" Ground beef ", "", "ground BEEF", "lamb"]), ["Ground beef", "lamb"]);
 });
 
-t("an edit creates a pending local entry", () => {
-  const s = N.emptyStore(), a = N.emptyAdditions();
-  N.setEntry(s, a, moussaka, { notes: "Good", ingredients: ["ground beef"], keywords: [] }, at("10:00"));
-  const e = N.effective(s, a, key);
-  assert.strictEqual(e.status, "pending");
-  assert.deepStrictEqual(e.ingredients, ["ground beef"]);
-  assert.deepStrictEqual(N.counts(s), { pending: 1, waiting: 0 });
-});
-
-t("clearing a never-exported entry removes it", () => {
-  const s = N.emptyStore(), a = N.emptyAdditions();
-  N.setEntry(s, a, moussaka, { notes: "x" });
-  N.setEntry(s, a, moussaka, { notes: "" });
+t("an edit creates a local copy; undoing it drops the copy", () => {
+  const s = phone("matt"), a = N.emptyAdditions();
+  edit(s, a, { notes: "Good", ingredients: ["ground beef"] });
+  assert.strictEqual(N.effective(s, a, key).status, "local");
+  assert.deepStrictEqual(N.counts(s, a), { local: 1, conflict: 0, total: 1 });
+  edit(s, a, { notes: "" });
   assert.strictEqual(Object.keys(s.entries).length, 0);
 });
 
-t("export includes only entries not exported yet, and marks them waiting", () => {
-  const s = N.emptyStore(), a = N.emptyAdditions();
-  N.setEntry(s, a, moussaka, { notes: "Good" });
-  const b1 = N.buildExport(s, { exportId: "e1", now: at("11:00") });
-  assert.strictEqual(b1.file.entries.length, 1);
-  N.markExported(s, b1.keys, "e1");
-  assert.strictEqual(N.effective(s, a, key).status, "waiting");
-  assert.strictEqual(N.buildExport(s), null, "nothing left to export");
-  const again = N.buildExport(s, { includeWaiting: true, exportId: "e2" });
-  assert.strictEqual(again.file.entries.length, 1, "export-again includes waiting ones");
+t("export always sends every local copy, and re-importing it is harmless", () => {
+  const s = phone("matt"), a = N.emptyAdditions();
+  edit(s, a, { favorite: true });
+  const f1 = exp(s);
+  assert.strictEqual(exp(s).entries.length, 1, "still exported the second time");
+  assert.strictEqual(imp(a, [f1]).applied.length, 1);
+  const again = imp(a, [f1]);
+  assert.strictEqual(again.applied.length, 0);
+  assert.strictEqual(again.skipped.length, 1);
+  assert.strictEqual(a.recipes[key].version, 1);
 });
 
-t("editing after export makes the entry pending again", () => {
-  const s = N.emptyStore(), a = N.emptyAdditions();
-  N.setEntry(s, a, moussaka, { notes: "Good" });
-  N.markExported(s, [key], "e1");
-  N.setEntry(s, a, moussaka, { notes: "Good, use less salt" });
-  assert.strictEqual(N.effective(s, a, key).status, "pending");
-});
-
-t("full round trip: export, import, ship, reconcile clears the phone", () => {
-  const s = N.emptyStore(), a = N.emptyAdditions();
-  N.setEntry(s, a, moussaka, { notes: "Good", ingredients: ["ground beef"] }, at("10:00"));
-  const b = N.buildExport(s, { exportId: "e1", now: at("11:00") });
-  N.markExported(s, b.keys, "e1");
-
-  const report = N.applyImport(a, b.file);
-  assert.deepStrictEqual(report.added, [key]);
-  assert.deepStrictEqual(a.importedExports, ["e1"]);
-  assert.strictEqual(a.recipes[key].notes, "Good");
-
+t("round trip: once the app has the edit, the phone drops its copy", () => {
+  const s = phone("matt"), a = N.emptyAdditions();
+  edit(s, a, { notes: "Good" });
+  imp(a, [exp(s)]);
   assert.strictEqual(N.reconcile(s, a), 1);
-  assert.strictEqual(Object.keys(s.entries).length, 0);
   const e = N.effective(s, a, key);
   assert.strictEqual(e.status, "saved");
-  assert.deepStrictEqual(e.ingredients, ["ground beef"]);
+  assert.strictEqual(e.notes, "Good");
 });
 
-t("reconcile keeps an entry edited after its export was taken", () => {
-  const s = N.emptyStore(), a = N.emptyAdditions();
-  N.setEntry(s, a, moussaka, { notes: "v1" }, at("10:00"));
-  const b = N.buildExport(s, { exportId: "e1" });
-  N.markExported(s, b.keys, "e1");
-  N.setEntry(s, a, moussaka, { notes: "v2" }, at("12:00"));
-  N.applyImport(a, b.file);
-  assert.strictEqual(N.reconcile(s, a), 0);
-  assert.strictEqual(N.effective(s, a, key).notes, "v2");
-});
-
-t("importing the same export twice does nothing the second time", () => {
-  const s = N.emptyStore(), a = N.emptyAdditions();
-  N.setEntry(s, a, moussaka, { notes: "Good" });
-  const b = N.buildExport(s, { exportId: "e1" });
-  N.applyImport(a, b.file);
-  assert.strictEqual(N.applyImport(a, b.file).alreadyImported, true);
-  assert.deepStrictEqual(a.importedExports, ["e1"]);
-});
-
-t("an older export imported late doesn't overwrite a newer edit", () => {
-  const a = N.emptyAdditions();
-  const newer = { kind: "cooking-app-notes-export", exportId: "e2", exportedAt: "2026-11-28T00:00:00Z",
-    entries: [{ key, cookbookId: "greek", title: "Moussaka", notes: "new", updatedAt: "2026-11-28T00:00:00Z" }] };
-  const older = { kind: "cooking-app-notes-export", exportId: "e1", exportedAt: "2026-11-27T00:00:00Z",
-    entries: [{ key, cookbookId: "greek", title: "Moussaka", notes: "old", updatedAt: "2026-11-27T00:00:00Z" }] };
-  N.applyImport(a, newer);
-  const r = N.applyImport(a, older);
-  assert.deepStrictEqual(r.skippedOlder, [key]);
-  assert.strictEqual(a.recipes[key].notes, "new");
-  assert.deepStrictEqual(a.importedExports, ["e2", "e1"]);
-});
-
-t("clearing a permanent recipe's additions exports an empty entry that removes them", () => {
-  const s = N.emptyStore(), a = N.emptyAdditions();
-  a.recipes[key] = { cookbookId: "greek", title: "Moussaka", notes: "old", ingredients: [], keywords: [], updatedAt: "2026-11-01T00:00:00Z" };
-  N.setEntry(s, a, moussaka, { notes: "" }, at("10:00"));
-  assert.strictEqual(N.effective(s, a, key).status, "pending");
-  const b = N.buildExport(s, { exportId: "e1" });
-  const r = N.applyImport(a, b.file);
-  assert.deepStrictEqual(r.removed, [key]);
-  assert.strictEqual(a.recipes[key], undefined);
-});
-
-t("a favorite alone is a change, and unfavoriting a never-exported one drops it", () => {
-  const s = N.emptyStore(), a = N.emptyAdditions();
-  N.setEntry(s, a, moussaka, { favorite: true });
-  assert.strictEqual(N.effective(s, a, key).favorite, true);
-  assert.deepStrictEqual(N.counts(s), { pending: 1, waiting: 0 });
-  N.setEntry(s, a, moussaka, { favorite: false });
-  assert.strictEqual(Object.keys(s.entries).length, 0);
-});
-
-t("favorites round-trip through export and import", () => {
-  const s = N.emptyStore(), a = N.emptyAdditions();
-  N.setEntry(s, a, moussaka, { favorite: true }, at("10:00"));
-  const b = N.buildExport(s, { exportId: "e1" });
-  assert.strictEqual(b.file.entries[0].favorite, true);
-  N.markExported(s, b.keys, "e1");
-  N.applyImport(a, b.file);
-  assert.strictEqual(a.recipes[key].favorite, true);
+t("an edit made after exporting stays on the phone, and imports next time without a conflict", () => {
+  const s = phone("matt"), a = N.emptyAdditions();
+  edit(s, a, { notes: "v1" });
+  const f1 = exp(s);
+  edit(s, a, { notes: "v2" });
+  imp(a, [f1]);
+  assert.strictEqual(N.reconcile(s, a), 0, "v2 isn't in the app yet");
+  assert.strictEqual(N.effective(s, a, key).status, "local", "not a conflict with yourself");
+  const r = imp(a, [exp(s)]);
+  assert.strictEqual(r.conflicts.length, 0);
+  assert.strictEqual(a.recipes[key].notes, "v2");
   assert.strictEqual(N.reconcile(s, a), 1);
-  assert.strictEqual(N.effective(s, a, key).favorite, true);
-  assert.strictEqual(N.effective(s, a, key).status, "saved");
 });
 
-t("an export from before favorites existed imports as not favorite", () => {
-  const a = N.emptyAdditions();
-  N.applyImport(a, { kind: "cooking-app-notes-export", exportId: "old", exportedAt: "2026-11-27T00:00:00Z",
-    entries: [{ key, cookbookId: "greek", title: "Moussaka", notes: "hi", updatedAt: "2026-11-27T00:00:00Z" }] });
-  assert.strictEqual(a.recipes[key].favorite, false);
+t("the other person's edit, made from the app's current copy, just applies", () => {
+  const m = phone("matt"), k = phone("kim"), a = N.emptyAdditions();
+  edit(m, a, { notes: "Matt's note" });
+  imp(a, [exp(m)]);
+  edit(k, a, { notes: "Matt's note\nKim: add more garlic" }); // Kim's phone already has the app's copy
+  const r = imp(a, [exp(k)]);
+  assert.strictEqual(r.conflicts.length, 0);
+  assert.strictEqual(a.recipes[key].notes, "Matt's note\nKim: add more garlic");
 });
 
-t("favorites come first in search results", () => {
-  const index = flattenRecipes({ cookbooks: [{ id: "b", title: "B", recipes: [
-    { title: "Chicken Soup", page: 1 }, { title: "Lemon Chicken", page: 2 }, { title: "Roast Lamb", page: 3, keywords: ["chicken stock"] }
-  ] }] });
-  const byTitle = (t) => index.find((r) => r.title === t);
-  byTitle("Roast Lamb").mine = { favorite: true, ingredients: [], keywords: [] };
-  byTitle("Lemon Chicken").mine = { favorite: true, ingredients: [], keywords: [] };
-  const titles = searchRecipes(index, "chicken", { includeKeywords: true }).map((r) => r.title);
-  // Favorites first (title match before keyword-only), then the rest.
-  assert.deepStrictEqual(titles, ["Lemon Chicken", "Roast Lamb", "Chicken Soup"]);
+t("both people editing at the same time is a conflict; nothing is applied or lost", () => {
+  const m = phone("matt"), k = phone("kim"), a = N.emptyAdditions();
+  edit(m, a, { notes: "Matt's note" });
+  edit(k, a, { notes: "Kim's note" });
+  const r = imp(a, [exp(m), exp(k)]);
+  assert.strictEqual(r.applied.length, 1, "the first one in goes in");
+  assert.strictEqual(r.conflicts.length, 1);
+  assert.strictEqual(r.conflicts[0].app.notes, "Matt's note");
+  assert.strictEqual(r.conflicts[0].incoming[0].who, "kim");
+  assert.strictEqual(r.conflicts[0].incoming[0].fields.notes, "Kim's note");
+
+  N.reconcile(m, a);
+  N.reconcile(k, a);
+  assert.strictEqual(Object.keys(m.entries).length, 0, "Matt's is in the app");
+  assert.strictEqual(N.effective(k, a, key).status, "conflict", "Kim keeps hers");
+  assert.strictEqual(N.effective(k, a, key).notes, "Kim's note");
+});
+
+t("an unresolved conflict comes back at the next import", () => {
+  const m = phone("matt"), k = phone("kim"), a = N.emptyAdditions();
+  edit(m, a, { notes: "Matt's note" });
+  edit(k, a, { notes: "Kim's note" });
+  imp(a, [exp(m), exp(k)]);
+  const r = imp(a, [exp(k)]);
+  assert.strictEqual(r.conflicts.length, 1);
+});
+
+t("a resolution records both edits, so both phones drop their copies", () => {
+  const m = phone("matt"), k = phone("kim"), a = N.emptyAdditions();
+  edit(m, a, { notes: "Matt's note", ingredients: ["lamb"] });
+  edit(k, a, { notes: "Kim's note", favorite: true });
+  const fm = exp(m), fk = exp(k);
+  imp(a, [fm, fk]); // Matt's applies, Kim's conflicts
+  const merged = { notes: "Matt's note\nKim's note", ingredients: ["lamb"], keywords: [], favorite: true };
+  const r = imp(a, [fk], { [key]: merged });
+  assert.deepStrictEqual(r.resolved, [key]);
+  assert.strictEqual(a.recipes[key].notes, "Matt's note\nKim's note");
+  assert.strictEqual(a.recipes[key].lastFrom, "merge");
+  assert.strictEqual(N.reconcile(m, a), 1);
+  assert.strictEqual(N.reconcile(k, a), 1);
+});
+
+t("the same edit from both phones isn't a conflict", () => {
+  const m = phone("matt"), k = phone("kim"), a = N.emptyAdditions();
+  edit(m, a, { favorite: true });
+  edit(k, a, { favorite: true });
+  const r = imp(a, [exp(m), exp(k)]);
+  assert.strictEqual(r.conflicts.length, 0);
+  assert.strictEqual(N.reconcile(k, a), 1);
+});
+
+t("clearing a recipe's additions keeps an empty record so the phone still drops its copy", () => {
+  const s = phone("matt"), a = N.emptyAdditions();
+  edit(s, a, { notes: "old" });
+  imp(a, [exp(s)]);
+  N.reconcile(s, a);
+  edit(s, a, { notes: "" });
+  assert.strictEqual(N.effective(s, a, key).status, "local");
+  imp(a, [exp(s)]);
+  assert.ok(a.recipes[key], "record kept");
+  assert.strictEqual(N.isEmpty(N.cleanFields(a.recipes[key])), true);
+  assert.strictEqual(N.reconcile(s, a), 1);
+});
+
+t("an old-style phone store and export file upgrade without losing anything", () => {
+  const a = N.upgradeAdditions({ schemaVersion: 1, importedExports: ["old1"], recipes: {} });
+  const old = { schemaVersion: 1, entries: {
+    [key]: { cookbookId: "greek", title: "Moussaka", page: 95, notes: "kept", ingredients: [], keywords: [], updatedAt: "2026-11-27T00:00:00Z", exportId: null },
+    "greek::Briami": { cookbookId: "greek", title: "Briami", notes: "imported", ingredients: [], keywords: [], updatedAt: "2026-11-27T00:00:00Z", exportId: "old1" }
+  } };
+  const s = N.upgradeStore(old, { importedExports: ["old1"] });
+  assert.ok(s.deviceId);
+  assert.deepStrictEqual(Object.keys(s.entries), [key], "the already-imported one is dropped");
+  assert.strictEqual(s.entries[key].base, null);
+  const r = imp(a, [{ kind: "cooking-app-notes-export", exportId: "old2", exportedAt: "2026-11-27T01:00:00Z",
+    entries: [{ key, cookbookId: "greek", title: "Moussaka", notes: "from an old file", updatedAt: "2026-11-27T00:00:00Z" }] }]);
+  assert.strictEqual(r.applied.length, 1);
+  assert.strictEqual(a.recipes[key].notes, "from an old file");
 });
 
 t("search with the toggle on also matches my ingredients and keywords", () => {
@@ -159,6 +171,17 @@ t("search with the toggle on also matches my ingredients and keywords", () => {
   assert.strictEqual(searchRecipes(index, "beef").length, 0, "title-only by default");
   assert.strictEqual(searchRecipes(index, "beef", { includeKeywords: true }).length, 1);
   assert.strictEqual(searchRecipes(index, "weeknight", { includeKeywords: true }).length, 1);
+});
+
+t("favorites come first in search results", () => {
+  const index = flattenRecipes({ cookbooks: [{ id: "b", title: "B", recipes: [
+    { title: "Chicken Soup", page: 1 }, { title: "Lemon Chicken", page: 2 }, { title: "Roast Lamb", page: 3, keywords: ["chicken stock"] }
+  ] }] });
+  const byTitle = (x) => index.find((r) => r.title === x);
+  byTitle("Roast Lamb").mine = { favorite: true, ingredients: [], keywords: [] };
+  byTitle("Lemon Chicken").mine = { favorite: true, ingredients: [], keywords: [] };
+  const titles = searchRecipes(index, "chicken", { includeKeywords: true }).map((r) => r.title);
+  assert.deepStrictEqual(titles, ["Lemon Chicken", "Roast Lamb", "Chicken Soup"]);
 });
 
 console.log(`\n${pass} passed`);

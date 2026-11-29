@@ -1,5 +1,5 @@
 // Cookbook Recipe Finder - app shell. Bump VERSION with CACHE in sw.js on release.
-const VERSION = "12";
+const VERSION = "13";
 
 const $ = (id) => document.getElementById(id);
 const els = {
@@ -16,7 +16,6 @@ const els = {
   mineList: $("mine-list"),
   exportShare: $("export-share"),
   exportDownload: $("export-download"),
-  exportAgain: $("export-again"),
   // Recipe detail dialog
   dlg: $("detail"),
   dClose: $("d-close"),
@@ -50,14 +49,15 @@ const KW_KEY = "cooking.includeKeywords";
 let includeKeywords = localStorage.getItem(KW_KEY) === "1";
 els.kwToggle.checked = includeKeywords;
 
-// Matt's local, not-yet-permanent additions. See notes.js for the lifecycle.
+// This phone's additions that the app doesn't have yet. See notes.js.
 const NOTES_KEY = "cooking.myNotes";
 let store = loadStore();
+saveStore(); // keeps the phone ID stable from the first load
 
 function loadStore() {
   try {
     const s = JSON.parse(localStorage.getItem(NOTES_KEY) || "null");
-    if (s && s.entries) return s;
+    if (s && s.entries) return N.upgradeStore(s);
   } catch (e) { console.warn("Bad notes store", e); }
   return N.emptyStore();
 }
@@ -193,31 +193,28 @@ function render(query) {
 // ---- "My notes" bar: what's on this phone and the export buttons ----
 
 function renderMineBar() {
-  const c = N.counts(store);
-  const total = c.pending + c.waiting;
-  if (!total && !reconcileMsg) { els.mineBar.hidden = true; return; }
+  const c = N.counts(store, additions);
+  if (!c.total && !reconcileMsg) { els.mineBar.hidden = true; return; }
   els.mineBar.hidden = false;
 
-  const parts = [];
-  if (c.pending) parts.push(`${c.pending} not exported yet`);
-  if (c.waiting) parts.push(`${c.waiting} exported, waiting to be added to the app`);
-  els.mineSummary.textContent =
-    (reconcileMsg ? reconcileMsg + " " : "") +
-    (total ? `Your changes on this phone: ${parts.join("; ")}.` : "");
+  let summary = "";
+  if (c.total) {
+    summary = `${c.total} change${c.total === 1 ? "" : "s"} on this phone ${c.total === 1 ? "isn't" : "aren't"} in the app yet.`;
+    if (c.conflict) summary += ` ${c.conflict} also changed in the app since; they'll be merged at the next import.`;
+  }
+  els.mineSummary.textContent = [reconcileMsg, summary].filter(Boolean).join(" ");
 
   const keys = Object.keys(store.entries).sort((a, b) =>
     store.entries[a].title.localeCompare(store.entries[b].title));
   els.mineList.innerHTML = keys.map((k) => {
     const e = store.entries[k];
-    const label = e.exportId ? "waiting" : "not exported";
+    const label = N.effective(store, additions, k).status === "conflict" ? "to merge" : "not in app yet";
     return `<li><button class="mine-item" data-key="${esc(k)}">
       <span>${e.favorite ? `<span class="fav-star">&#9733;</span>` : ""}${esc(e.title)}</span><span class="mine-state">${label}</span></button></li>`;
   }).join("");
 
-  const canExport = c.pending > 0;
-  els.exportDownload.hidden = !canExport;
-  els.exportShare.hidden = !canExport || !canShareFiles();
-  els.exportAgain.hidden = c.waiting === 0;
+  els.exportDownload.hidden = !c.total;
+  els.exportShare.hidden = !c.total || !canShareFiles();
 }
 
 function canShareFiles() {
@@ -227,30 +224,30 @@ function canShareFiles() {
   } catch (e) { return false; }
 }
 
-// Export, then mark the exported entries so they're not exported again.
-// They stay on the phone until a release's additions.json lists the export.
-async function doExport(how, includeWaiting) {
-  const built = N.buildExport(store, { includeWaiting, appVersion: VERSION });
-  if (!built) return;
-  const name = `cooking-notes-${built.file.exportId}.json`;
-  const json = JSON.stringify(built.file, null, 2) + "\n";
-  const file = new File([json], name, { type: "application/json" });
+// Export every change on this phone. Nothing is marked: a change stays on the
+// phone until a release's additions.json has it, so exporting again is harmless.
+async function doExport(how) {
+  if (!store.deviceName) {
+    const name = (prompt("Name this phone (e.g. your first name), so merged notes can say whose is whose:") || "").trim();
+    if (name) { store.deviceName = name; saveStore(); }
+  }
+  const file = N.buildExport(store, { appVersion: VERSION });
+  if (!file) return;
+  const who = (store.deviceName || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const name = `cooking-notes-${who ? who + "-" : ""}${file.exportId}.json`;
+  const blob = new File([JSON.stringify(file, null, 2) + "\n"], name, { type: "application/json" });
 
   if (how === "share") {
     try {
-      await navigator.share({ files: [file], title: name });
+      await navigator.share({ files: [blob], title: name });
     } catch (e) {
-      if (e && e.name === "AbortError") return; // cancelled: nothing exported
+      if (e && e.name === "AbortError") return;
       console.warn("Share failed, downloading instead", e);
-      download(file);
+      download(blob);
     }
   } else {
-    download(file);
+    download(blob);
   }
-  N.markExported(store, built.keys, built.file.exportId);
-  saveStore();
-  reconcileMsg = "";
-  render(els.search.value);
 }
 
 function download(file) {
@@ -329,11 +326,9 @@ function renderStatus() {
   const m = current.mine;
   const has = !N.isEmpty(N.cleanFields(m));
   let text = "";
-  if (m.status === "pending") text = "Saved on this phone. Not exported yet.";
-  else if (m.status === "waiting") {
-    const d = m.exportedAt ? new Date(m.exportedAt).toLocaleDateString() : "";
-    text = `Saved on this phone. Exported ${d}, waiting to be added to the app.`;
-  } else if (has) text = "Saved in the app.";
+  if (m.status === "local") text = "Saved on this phone. Not in the app yet.";
+  else if (m.status === "conflict") text = "Saved on this phone. Someone else changed this recipe in the app too; the two will be merged at the next import.";
+  else if (has) text = "Saved in the app.";
   els.dStatus.textContent = text;
 }
 
@@ -401,16 +396,8 @@ function onOpenClick(e) {
 }
 els.results.addEventListener("click", onOpenClick);
 els.mineList.addEventListener("click", onOpenClick);
-els.exportDownload.addEventListener("click", () => doExport("download", false));
-els.exportShare.addEventListener("click", () => doExport("share", false));
-els.exportAgain.addEventListener("click", () => {
-  const n = N.counts(store);
-  const how = canShareFiles() ? "share" : "download";
-  if (confirm(`Export all ${n.pending + n.waiting} changes again, including ones already exported? Use this if an earlier export file was lost.`)) {
-    doExport(how, true);
-  }
-});
-
+els.exportDownload.addEventListener("click", () => doExport("download"));
+els.exportShare.addEventListener("click", () => doExport("share"));
 els.search.addEventListener("input", () => render(els.search.value));
 els.clear.addEventListener("click", () => {
   els.search.value = "";
@@ -439,10 +426,9 @@ async function load() {
   } catch (e) {
     console.warn("No additions.json", e);
   }
-  additions.importedExports = additions.importedExports || [];
-  additions.recipes = additions.recipes || {};
+  additions = N.upgradeAdditions(additions);
 
-  // Clear local entries that a release has made permanent.
+  // Drop this phone's copies that the app now has.
   const removed = N.reconcile(store, additions);
   if (removed) {
     saveStore();
