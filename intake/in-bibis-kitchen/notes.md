@@ -1,0 +1,9 @@
+# Notes: In Bibi's Kitchen
+
+- By Hawa Hassan with Julia Turshen (from the cover photo). Subtitle: "The Recipes and Stories of Grandmothers From the Eight African Countries that Touch the Indian Ocean".
+- 16 photos in one Drive zip, which was dropped straight into `source-photos/` instead of a book folder. They were unzipped into `source-photos/in-bibis-kitchen/` and the zip deleted. In filename order: index p. 276 (`...062103984`, taken first), the main contents page (`...062120634`), the eight chapter openers (`...062142143` to `...062259172`), the cover (`...062318118.MP`), then index pp. 277-281 (`...062320528` to `...062338708`). No photo was rotated.
+- The main contents page lists only chapters (one per country), Introduction, and Pantry. Each chapter opener lists its recipes, so `toc.tsv` comes from the eight openers, with the country as the chapter. 75 recipes.
+- The TOC prefixes many titles with the grandmother who shared them ("Ma Gehennet's Kicha", "Ma Shara's Quick Stewed Eggplant with Coconut") and prints the English name as a small subtitle. The index prints the same dishes without the "Ma ___'s" and with the subtitle in parentheses ("Kicha (Eritrean Flatbreads)"). The titles use the index's form. The one exception is Ma Vicky's Famous Lasagna, which the index prints with the name. See `open-questions.md`.
+- Index typos: "Berberre Spice Mix" (the TOC and the Doro Wat title spell it "Berbere") is fixed in `overrides.json`. "Hailma, Ma" is Ma Halima, but people are excluded, so it isn't fixed. The index lists Mofo Akondro (Banana Fritters) at 241 in two places and 242 in one; the TOC says 241, which is used.
+- The index lists the grandmothers and other people ("Vicky, Ma", "Winfrey, Oprah"). They're in `exclude`, because the shared word "Ma" was attaching them to Ma Vicky's Famous Lasagna.
+- Apostrophes are straight ('), as in the other books, though the book prints curly ones.

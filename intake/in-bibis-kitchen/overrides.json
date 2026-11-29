@@ -1,0 +1,32 @@
+{
+  "titles": {
+    "Berberre Spice Mix": "Berbere Spice Mix"
+  },
+  "pages": {},
+  "add": [],
+  "excludeChapters": [],
+  "exclude": [
+    "Abeba, Ma",
+    "Baomaka, Ma",
+    "Gehennet, Ma",
+    "Hailma, Ma",
+    "Jeanne, Ma",
+    "Josefina, Ma",
+    "Kauthar, Ma",
+    "Khanyisa, Ma",
+    "Maria, Ma",
+    "Mariama, Ma",
+    "Penny, Ma",
+    "Sahra, Ma",
+    "Shara, Ma",
+    "Vicky, Ma",
+    "Wambui, Ma",
+    "Zakia, Ma",
+    "Smith, Art",
+    "Winfrey, Oprah"
+  ],
+  "keep": [],
+  "reviewed": [
+    "index-page:mofo akondro (banana fritters):242"
+  ]
+}
