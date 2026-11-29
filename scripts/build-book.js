@@ -613,6 +613,30 @@ recipes.sort((a, b) => norm(a.title).localeCompare(norm(b.title)));
 for (const r of recipes) r.keywords.sort();
 
 // ---- 5. Output ---------------------------------------------------------------
+// Titles keep their source's capitalization, except that an all-lowercase
+// title (index phrasing like "pasta e fagioli") gets title case. Small words
+// stay lowercase unless they start the title or follow "(" or ":".
+const SMALL = new Set(["a", "an", "and", "as", "at", "but", "by", "de", "del", "di", "e", "en", "for", "from", "in", "into", "la", "le", "of", "on", "or", "the", "to", "with", "y"]);
+function titleCase(t) {
+  let start = true;
+  return t.replace(/[\p{L}\p{N}'’]+|[^\p{L}\p{N}'’]+/gu, (tok) => {
+    if (!/[\p{L}\p{N}]/u.test(tok)) {
+      if (/[(:\u2014\u2013]/.test(tok)) start = true;
+      return tok;
+    }
+    const out = start || !SMALL.has(tok) ? tok.charAt(0).toUpperCase() + tok.slice(1) : tok;
+    start = false;
+    return out;
+  });
+}
+for (const r of recipes) {
+  if (!/\p{Lu}/u.test(r.title)) {
+    const fixed = titleCase(r.title);
+    applied.push(`capitalized: "${r.title}" -> "${fixed}"`);
+    r.title = fixed;
+  }
+}
+
 const out = {
   id: book.id,
   title: book.title,

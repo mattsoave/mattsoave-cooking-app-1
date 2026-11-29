@@ -103,6 +103,10 @@ bulk.
     `review.md`.
   - Copy printed typos as they are and fix them in `overrides.json`, so the fix
     is visible.
+- **Capitalization:** keep a title's capitalization as its source prints it
+  (or as already stored), except that no title is all lowercase. The build
+  script gives an all-lowercase title title case and lists it under
+  "Overrides applied" in `review.md`; fix an odd result in `titles`.
 - **TOC rows:** titles in normal capitalization (TOCs are often all caps),
   using the index's spelling and casing where it prints the same title. Drop a
   parenthetical that only repeats the title ("BRIAMI (briami)" is "Briami").
@@ -366,6 +370,12 @@ one.
 
 ## Working in git
 
+- Before starting work, `git fetch` and compare `main` with `origin/main`. The
+  other user may have pushed since your last session. If `main` is only
+  behind, fast-forward it (`git merge --ff-only origin/main`). If it also has
+  local commits that aren't on GitHub, flag them instead of merging.
+- Run `git push` as its own command, not chained with others or inside a
+  script. Kiro Crew's push rule refuses a push it can't check before it runs.
 - Before editing, check the branch (`git branch --show-current`) and
   `git status --short`. If there are changes you didn't make, flag them
   instead of editing on top of them. Stage files by name.
