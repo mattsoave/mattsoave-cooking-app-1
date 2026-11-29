@@ -1,5 +1,5 @@
 // Cookbook Recipe Finder - app shell. Bump VERSION with CACHE in sw.js on release.
-const VERSION = "14";
+const VERSION = "15";
 
 const $ = (id) => document.getElementById(id);
 const els = {
@@ -21,6 +21,8 @@ const els = {
   dClose: $("d-close"),
   dFav: $("d-fav"),
   dFavLabel: $("d-fav-label"),
+  dMade: $("d-made"),
+  dMadeLabel: $("d-made-label"),
   dTitle: $("d-title"),
   dSub: $("d-sub"),
   dIndexWrap: $("d-index-wrap"),
@@ -116,6 +118,10 @@ function favStar(row) {
   return row.mine && row.mine.favorite ? `<span class="fav-star" aria-label="Favorite">&#9733;</span>` : "";
 }
 
+function madeMark(m) {
+  return m && m.made ? `<span class="made-mark" aria-label="Made it">&#10003;</span>` : "";
+}
+
 // Short summary of Matt's additions for a result card.
 function mineLine(row) {
   const m = row.mine;
@@ -123,8 +129,11 @@ function mineLine(row) {
   const bits = [].concat(m.ingredients, m.keywords);
   let text = bits.join(", ");
   if (m.notes) text += (text ? " · " : "") + "notes";
-  // A favorite with nothing else still gets a line while it's only on this phone.
-  if (!text && m.favorite && m.status !== "saved") text = "favorite";
+  // A favorite or made mark with nothing else still gets a line while it's
+  // only on this phone.
+  if (!text && m.status !== "saved") {
+    text = [m.favorite && "favorite", m.made && "made it"].filter(Boolean).join(", ");
+  }
   if (!text) return "";
   const dot = m.status === "saved" ? "" : `<span class="dot" title="Only on this phone"></span>`;
   return `<div class="recipe-mine">${dot}${esc(text)}</div>`;
@@ -181,7 +190,7 @@ function render(query) {
         }
       }
       return `<li><button class="recipe" data-key="${esc(keyOf(r))}">
-        <div class="recipe-title">${favStar(r)}${highlight(r.title, q)}</div>
+        <div class="recipe-title">${favStar(r)}${madeMark(r.mine)}${highlight(r.title, q)}</div>
         <div class="recipe-sub">${subLine(r)}</div>
         ${kwHint}
         ${mineLine(r)}
@@ -210,7 +219,7 @@ function renderMineBar() {
     const e = store.entries[k];
     const label = N.effective(store, additions, k).status === "conflict" ? "to merge" : "not in app yet";
     return `<li><button class="mine-item" data-key="${esc(k)}">
-      <span>${e.favorite ? `<span class="fav-star">&#9733;</span>` : ""}${esc(e.title)}</span><span class="mine-state">${label}</span></button></li>`;
+      <span>${e.favorite ? `<span class="fav-star">&#9733;</span>` : ""}${madeMark(e)}${esc(e.title)}</span><span class="mine-state">${label}</span></button></li>`;
   }).join("");
 
   els.exportDownload.hidden = !c.total;
@@ -264,7 +273,7 @@ function download(file) {
 // ---- Recipe detail dialog ----
 
 let current = null; // the row being edited
-let draft = null;   // { favorite, notes, ingredients, keywords } shown in the dialog
+let draft = null;   // { favorite, made, notes, ingredients, keywords } shown in the dialog
 
 function rowForKey(key) {
   if (rowsByKey.has(key)) return rowsByKey.get(key);
@@ -284,7 +293,7 @@ function openDetail(row) {
   current = row;
   refreshMine(row);
   const m = row.mine;
-  draft = { favorite: m.favorite, notes: m.notes, ingredients: m.ingredients.slice(), keywords: m.keywords.slice() };
+  draft = { favorite: m.favorite, made: m.made, notes: m.notes, ingredients: m.ingredients.slice(), keywords: m.keywords.slice() };
   renderFav();
 
   els.dTitle.textContent = row.title;
@@ -306,10 +315,18 @@ function openDetail(row) {
 function renderFav() {
   els.dFav.setAttribute("aria-pressed", draft.favorite ? "true" : "false");
   els.dFavLabel.textContent = draft.favorite ? "Favorite" : "Add to favorites";
+  els.dMade.setAttribute("aria-pressed", draft.made ? "true" : "false");
+  els.dMadeLabel.textContent = draft.made ? "Made it" : "Mark as made";
 }
 
 els.dFav.addEventListener("click", () => {
   draft.favorite = !draft.favorite;
+  renderFav();
+  saveDraft();
+});
+
+els.dMade.addEventListener("click", () => {
+  draft.made = !draft.made;
   renderFav();
   saveDraft();
 });

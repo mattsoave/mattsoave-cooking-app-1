@@ -225,6 +225,12 @@ show there read-only. Favorites show a star on result cards and in the My notes
 list, and come first in search results. Both users' notes merge into one
 shared set; there are no per-person notes.
 
+"Made it" (`made: true`) marks a recipe someone has cooked. It works like a
+favorite: a toggle next to the favorite button, saved on the same entry, a
+check mark on result cards and in the My notes list. It doesn't change the
+search order. Records and export files from before it existed read as not
+made.
+
 - **Two layers.** Edits are saved on the phone first (`localStorage`,
   `cooking.myNotes`). The permanent copy is `data/additions.json`, committed
   and loaded alongside `recipes.json`. It's separate from `recipes.json` so
@@ -256,7 +262,7 @@ shared set; there are no per-person notes.
   2. For each conflict, show the user the app's copy and the incoming one,
      propose a merge (usually keeping both notes), and agree on it with them.
      Put the agreed results in a scratch JSON file keyed by recipe key, each
-     value holding `favorite`, `notes`, `ingredients`, and `keywords`.
+     value holding `favorite`, `made`, `notes`, `ingredients`, and `keywords`.
   3. Rerun with the same files, `--resolve <that file>` and `--write`. A
      conflict left out stays unresolved and comes back next time, so nothing
      is lost if the users want to decide later.

@@ -51,6 +51,28 @@ t("export always sends every local copy, and re-importing it is harmless", () =>
   assert.strictEqual(a.recipes[key].version, 1);
 });
 
+t("made it is saved, exported, and imported like a favorite", () => {
+  const s = phone("matt"), a = N.emptyAdditions();
+  edit(s, a, { made: true });
+  assert.strictEqual(N.effective(s, a, key).made, true);
+  assert.strictEqual(N.effective(s, a, key).status, "local");
+  const f = exp(s);
+  assert.strictEqual(f.entries[0].made, true);
+  imp(a, [f]);
+  assert.strictEqual(a.recipes[key].made, true);
+  assert.strictEqual(N.reconcile(s, a), 1);
+  assert.strictEqual(N.effective(s, a, key).made, true);
+  // Unmarking it is a real change, not an empty no-op.
+  edit(s, a, { made: false });
+  assert.strictEqual(N.effective(s, a, key).status, "local");
+  assert.strictEqual(N.effective(s, a, key).made, false);
+});
+
+t("records and export files from before made it read as not made", () => {
+  assert.strictEqual(N.cleanFields({ favorite: true }).made, false);
+  assert.strictEqual(N.isEmpty(N.cleanFields({ made: true })), false);
+});
+
 t("round trip: once the app has the edit, the phone drops its copy", () => {
   const s = phone("matt"), a = N.emptyAdditions();
   edit(s, a, { notes: "Good" });
