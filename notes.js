@@ -27,7 +27,9 @@
 //   try it. Files from before either existed read as false.
 //   `base` is the app's version of the recipe when this phone started editing
 //   it (null if the app had none). It's how the import tells "the app hasn't
-//   changed since" from "someone else changed it too".
+//   changed since" from "someone else changed it too". `baseFields` is that
+//   version's content, so two people's edits can be merged on their own
+//   (merge3): marks and tags one by one, and notes when they don't clash.
 (function (global) {
   "use strict";
 
@@ -127,6 +129,41 @@
     return (additions && additions.recipes && additions.recipes[key]) || null;
   }
 
+  // What the app had when this phone started editing the recipe. Null base
+  // means the app had nothing, so it's known to be empty. Entries saved before
+  // baseFields existed don't know, so they can't be merged automatically.
+  function baseOf(e) {
+    if (e.base == null) return cleanFields({});
+    if (e.baseFields) return cleanFields(e.baseFields);
+    return null;
+  }
+
+  // Combine two people's edits of one recipe, starting from what both began
+  // with (`base`). Marks (favorite, made, want) and tags (ingredients,
+  // keywords) merge one by one: whatever one side changed, added, or removed
+  // is kept. Notes merge only when one side left them alone or both wrote the
+  // same thing. Returns the merged fields, or null when the notes clash (or
+  // the base is unknown) and a person has to decide.
+  const MARKS = ["favorite", "made", "want"];
+  function merge3(baseRaw, appRaw, incomingRaw) {
+    if (!baseRaw) return null;
+    const base = cleanFields(baseRaw), a = cleanFields(appRaw), b = cleanFields(incomingRaw);
+    const out = {};
+    for (const m of MARKS) out[m] = b[m] !== base[m] ? b[m] : a[m];
+    if (b.notes === base.notes || b.notes === a.notes) out.notes = a.notes;
+    else if (a.notes === base.notes) out.notes = b.notes;
+    else return null;
+    for (const f of ["ingredients", "keywords"]) {
+      const has = (list, v) => list.some((x) => x.toLowerCase() === v.toLowerCase());
+      const removedBy = (side, v) => has(base[f], v) && !has(side[f], v);
+      out[f] = cleanList(
+        a[f].filter((v) => !removedBy(b, v))
+          .concat(b[f].filter((v) => !has(base[f], v)))
+      );
+    }
+    return out;
+  }
+
   // What the app shows and searches for one recipe: the phone's copy if there
   // is one, otherwise the app's.
   //   status: "saved"    (only the app's copy, or nothing)
@@ -137,9 +174,14 @@
     const local = store && store.entries && store.entries[key];
     const rec = appRecord(additions, key);
     if (local) {
-      return Object.assign(cleanFields(local), {
-        status: changedByOthers(rec, local.base, store.deviceId) ? "conflict" : "local"
-      });
+      if (!changedByOthers(rec, local.base, store.deviceId)) {
+        return Object.assign(cleanFields(local), { status: "local" });
+      }
+      // Someone else changed it too. If the two merge cleanly, show the merge
+      // (the import will make the same one); otherwise show this phone's copy.
+      const merged = merge3(baseOf(local), rec || {}, local);
+      if (merged) return Object.assign(merged, { status: "local" });
+      return Object.assign(cleanFields(local), { status: "conflict" });
     }
     return Object.assign(cleanFields(rec || {}), { status: "saved" });
   }
@@ -155,14 +197,27 @@
       delete store.entries[key];
       return store;
     }
-    if (prev && sameFields(clean, prev)) return store; // no real change
+    // Normally the base stays what the app had at the first edit. But if the
+    // phone was showing a clean merge with someone else's change (see
+    // effective), this edit was made on top of the app's copy, so that copy
+    // becomes the new base. That holds even when the result happens to equal
+    // the phone's old copy (it undid the other person's change).
+    let base = prev ? prev.base : (rec ? rec.version : null);
+    let baseFields = prev ? (prev.baseFields || null) : (rec ? cleanFields(rec) : null);
+    const rebase = !!(prev && rec && changedByOthers(rec, prev.base, store.deviceId) && merge3(baseOf(prev), rec, prev));
+    if (rebase) {
+      base = rec.version;
+      baseFields = cleanFields(rec);
+    }
+    if (prev && !rebase && sameFields(clean, prev)) return store; // no real change
     store.entries[key] = Object.assign({
       cookbookId: recipe.cookbookId,
       title: recipe.title,
       page: recipe.page != null ? recipe.page : null
     }, clean, {
       editedAt: (now || new Date()).toISOString(),
-      base: prev ? prev.base : (rec ? rec.version : null)
+      base,
+      baseFields
     });
     return store;
   }
@@ -184,7 +239,10 @@
       const rec = appRecord(additions, k);
       if (!rec) continue;
       const took = rec.absorbed && rec.absorbed[store.deviceId];
-      if ((took && took >= e.editedAt) || sameFields(e, rec)) {
+      // Also drop it when merging it into the app's copy changes nothing:
+      // everything this phone did is already there.
+      const merged = changedByOthers(rec, e.base, store.deviceId) ? merge3(baseOf(e), rec, e) : null;
+      if ((took && took >= e.editedAt) || sameFields(e, rec) || (merged && sameFields(merged, rec))) {
         delete store.entries[k];
         removed++;
       }
@@ -219,7 +277,7 @@
         return {
           key: k, cookbookId: e.cookbookId, title: e.title, page: e.page,
           favorite: !!e.favorite, made: !!e.made, want: !!e.want, notes: e.notes, ingredients: e.ingredients, keywords: e.keywords,
-          editedAt: e.editedAt, base: e.base
+          editedAt: e.editedAt, base: e.base, baseFields: e.baseFields || null
         };
       })
     };
@@ -268,7 +326,7 @@
   // its own until the next import, so nothing is lost.
   function applyImports(additions, files, resolutions, now) {
     const res = resolutions || {};
-    const report = { applied: [], skipped: [], conflicts: [], resolved: [] };
+    const report = { applied: [], merged: [], skipped: [], conflicts: [], resolved: [] };
     const sorted = files.map(normalizeExport)
       .sort((a, b) => String(a.exportedAt).localeCompare(String(b.exportedAt)));
     const conflictsByKey = new Map();
@@ -292,6 +350,14 @@
           report.applied.push({ key, who });
           continue;
         }
+        // Both changed it. Merge on their own when marks and tags are all that
+        // differ, or the notes don't clash.
+        const merged = !conflictsByKey.has(key) && merge3(baseOf(e), rec || {}, e);
+        if (merged) {
+          writeRecord(additions, key, e, merged, [[file.deviceId, e.editedAt]], "merge", now);
+          report.merged.push({ key, who });
+          continue;
+        }
         if (!conflictsByKey.has(key)) {
           conflictsByKey.set(key, { key, app: rec ? cleanFields(rec) : null, incoming: [] });
         }
@@ -313,7 +379,7 @@
 
   const api = {
     recipeKey, emptyStore, emptyAdditions, upgradeStore, upgradeAdditions,
-    cleanList, cleanFields, isEmpty, sameFields, effective, setEntry, counts,
+    cleanList, cleanFields, isEmpty, sameFields, merge3, effective, setEntry, counts,
     reconcile, makeExportId, buildExport, applyImports
   };
   if (typeof module !== "undefined" && module.exports) {

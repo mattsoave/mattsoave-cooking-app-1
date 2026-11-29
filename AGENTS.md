@@ -265,13 +265,25 @@ search for a full one. The list resets on reload.
     as `cooking-notes-<phone name>-<id>.json`. Exporting twice is harmless.
     The first export asks for a phone name so conflicts can say whose
     version is whose.
-  - If two people changed the same recipe, nothing is thrown away. The app
-    keeps its copy, the other phone keeps its own (shown as "to merge"), and
-    the import reports a conflict. A person editing their own note again
-    after it was imported isn't a conflict.
+  - If two people changed the same recipe, it merges on its own where it
+    can (`merge3`): each phone remembers what the app had when it started
+    editing (`base`, `baseFields`), so the merge keeps every mark or tag one
+    person changed, added, or removed, and the notes when only one person
+    changed them (or both wrote the same). The phone shows the merged result
+    straight away, and drops its copy on load when the app already has
+    everything it did. People almost always mark rather than unmark, and an
+    accidental tap and untap leaves nothing to send, so it can't undo the
+    other person's mark.
+  - Only notes that both people changed differently are a conflict. Nothing
+    is thrown away: the app keeps its copy, the other phone keeps its own
+    (shown as "to merge"), and the import reports the conflict. A phone copy
+    saved before `baseFields` existed, on a recipe the app already had, also
+    can't merge on its own and is a conflict. A person editing their own note
+    again after it was imported isn't a conflict.
 - **Importing** (the agent does this when a user hands over export files):
   1. `node scripts/import-notes.js <file> [...]` is a dry run. Pass every file
      the users handed over; order doesn't matter.
+     Lines starting `~` merged on their own; no action needed.
   2. For each conflict, show the user the app's copy and the incoming one,
      propose a merge (usually keeping both notes), and agree on it with them.
      Put the agreed results in a scratch JSON file keyed by recipe key, each

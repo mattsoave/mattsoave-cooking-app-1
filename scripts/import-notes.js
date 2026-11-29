@@ -6,9 +6,11 @@
 //   node scripts/import-notes.js <export.json> ... --resolve merged.json --write
 //   node scripts/import-notes.js --check                             # additions whose recipe is gone
 //
-// A conflict means two people changed the same recipe. The script never picks
-// one: it prints the app's copy and each incoming copy, and leaves the recipe
-// as it is. The agent proposes a merge, the users agree on it, and it goes in
+// When two people changed the same recipe, marks and tags merge on their own
+// (each change, addition, or removal is kept; see merge3 in notes.js), and so
+// do notes that only one of them changed. A conflict is left when both changed
+// the notes differently. The script never picks one: it prints the app's copy
+// and each incoming copy, and leaves the recipe as it is. The agent proposes a merge, the users agree on it, and it goes in
 // a resolutions file: { "<key>": { "favorite", "made", "want", "notes", "ingredients", "keywords" } }.
 // Rerun with the same export files plus --resolve. Unresolved conflicts stay
 // on each phone, so nothing is lost; they come back at the next import.
@@ -83,9 +85,10 @@ function main() {
   }
   console.log("");
   for (const x of r.applied) console.log(`  + ${x.key} (from ${x.who})`);
+  for (const x of r.merged) console.log(`  ~ ${x.key} (from ${x.who}, merged on its own with the app's copy)`);
   for (const k of r.resolved) console.log(`  = ${k} (merged)`);
   console.log(`  ${r.skipped.length} already in the app`);
-  for (const k of new Set([...r.applied.map((x) => x.key), ...r.resolved])) {
+  for (const k of new Set([...r.applied.map((x) => x.key), ...r.merged.map((x) => x.key), ...r.resolved])) {
     if (!known.has(k)) console.log(`  ? ${k} isn't in recipes.json; check the title`);
   }
 

@@ -149,6 +149,91 @@ t("a resolution records both edits, so both phones drop their copies", () => {
   assert.strictEqual(N.reconcile(k, a), 1);
 });
 
+t("marks from two phones merge on their own (Janelle made + favorite, Matt favorite)", () => {
+  const m = phone("matt"), j = phone("janelle"), a = N.emptyAdditions();
+  edit(m, a, { favorite: true });              // Matt, before the app had anything
+  edit(j, a, { favorite: true, made: true });  // Janelle, same time
+  imp(a, [exp(j)]);                            // Janelle's goes in first
+  // Matt's phone already shows both marks, and drops its copy: the app has
+  // everything Matt did.
+  assert.strictEqual(N.effective(m, a, key).made, true);
+  assert.strictEqual(N.effective(m, a, key).status, "local");
+  assert.strictEqual(N.reconcile(m, a), 1);
+});
+
+t("one person's mark and the other's tags merge; neither is lost", () => {
+  const m = phone("matt"), k = phone("kim"), a = N.emptyAdditions();
+  edit(m, a, { made: true, ingredients: ["lamb"] });
+  edit(k, a, { want: true, ingredients: ["eggplant"], keywords: ["weeknight"] });
+  const r = imp(a, [exp(m), exp(k)]);
+  assert.strictEqual(r.conflicts.length, 0);
+  assert.strictEqual(r.merged.length, 1);
+  const f = N.cleanFields(a.recipes[key]);
+  assert.strictEqual(f.made, true);
+  assert.strictEqual(f.want, true);
+  assert.deepStrictEqual(f.ingredients, ["lamb", "eggplant"]);
+  assert.deepStrictEqual(f.keywords, ["weeknight"]);
+  assert.strictEqual(N.reconcile(m, a), 1);
+  assert.strictEqual(N.reconcile(k, a), 1);
+});
+
+t("removing a mark or tag carries over in a merge, and isn't undone by the other side", () => {
+  const m = phone("matt"), k = phone("kim"), a = N.emptyAdditions();
+  edit(m, a, { favorite: true, ingredients: ["lamb", "feta"] });
+  imp(a, [exp(m)]); N.reconcile(m, a);
+  // Both start from { favorite, lamb, feta }.
+  edit(m, a, { favorite: false, ingredients: ["lamb", "feta"] });           // Matt unfavorites
+  edit(k, a, { favorite: true, ingredients: ["lamb"], keywords: ["quick"] }); // Kim drops feta, adds a keyword
+  const r = imp(a, [exp(m), exp(k)]);
+  assert.strictEqual(r.conflicts.length, 0);
+  const f = N.cleanFields(a.recipes[key]);
+  assert.strictEqual(f.favorite, false, "Matt's unfavorite stands");
+  assert.deepStrictEqual(f.ingredients, ["lamb"], "Kim's removal stands");
+  assert.deepStrictEqual(f.keywords, ["quick"]);
+});
+
+t("notes merge when only one side changed them; a real clash still waits for a person", () => {
+  const m = phone("matt"), k = phone("kim"), a = N.emptyAdditions();
+  edit(m, a, { notes: "Matt's note" });
+  edit(k, a, { favorite: true });
+  let r = imp(a, [exp(m), exp(k)]);
+  assert.strictEqual(r.conflicts.length, 0);
+  assert.strictEqual(a.recipes[key].notes, "Matt's note");
+  assert.strictEqual(a.recipes[key].favorite, true);
+
+  const a2 = N.emptyAdditions(), m2 = phone("matt"), k2 = phone("kim");
+  edit(m2, a2, { notes: "Matt's note", made: true });
+  edit(k2, a2, { notes: "Kim's note", made: true });
+  r = imp(a2, [exp(m2), exp(k2)]);
+  assert.strictEqual(r.conflicts.length, 1);
+  assert.strictEqual(N.effective(k2, a2, key).status, "conflict");
+});
+
+t("editing a recipe while it shows a merge builds on the app's copy", () => {
+  const m = phone("matt"), k = phone("kim"), a = N.emptyAdditions();
+  edit(m, a, { keywords: ["quick"] });
+  edit(k, a, { made: true });
+  imp(a, [exp(m)]);
+  // Kim's phone shows { made, quick }; she removes "quick" there.
+  const shown = N.effective(k, a, key);
+  assert.deepStrictEqual(shown.keywords, ["quick"]);
+  edit(k, a, Object.assign({}, shown, { keywords: [] }));
+  imp(a, [exp(k)]);
+  const f = N.cleanFields(a.recipes[key]);
+  assert.strictEqual(f.made, true);
+  assert.deepStrictEqual(f.keywords, [], "her removal of Matt's keyword stands");
+});
+
+t("an accidental tap and untap leaves nothing to send, so it can't undo the other person's mark", () => {
+  const m = phone("matt"), k = phone("kim"), a = N.emptyAdditions();
+  edit(k, a, { made: true });
+  edit(m, a, { made: true });
+  edit(m, a, { made: false }); // oops, untapped
+  assert.strictEqual(Object.keys(m.entries).length, 0, "nothing left on Matt's phone");
+  imp(a, [exp(k)]);
+  assert.strictEqual(a.recipes[key].made, true);
+});
+
 t("the same edit from both phones isn't a conflict", () => {
   const m = phone("matt"), k = phone("kim"), a = N.emptyAdditions();
   edit(m, a, { favorite: true });
