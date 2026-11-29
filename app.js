@@ -1,5 +1,5 @@
 // Cookbook Recipe Finder - app shell. Bump VERSION with CACHE in sw.js on release.
-const VERSION = "25";
+const VERSION = "26";
 
 const $ = (id) => document.getElementById(id);
 const els = {
@@ -163,14 +163,16 @@ const LIST_NAMES = {
 };
 let activeList = null;
 
-function listCount(list) {
+// How many recipes are on a list. With a search typed, only those that match it.
+function listCount(list, q) {
+  if (q) return CookingSearch.searchRecipes(index, q, { includeKeywords, list }).length;
   return index.reduce((n, row) => n + (CookingSearch.inList(row, list) ? 1 : 0), 0);
 }
 
-function renderLists() {
+function renderLists(q) {
   for (const b of els.listBtns) {
     const list = b.dataset.list;
-    const n = listCount(list);
+    const n = listCount(list, q);
     b.setAttribute("aria-pressed", activeList === list ? "true" : "false");
     b.querySelector(".n").textContent = n ? `(${n})` : "";
   }
@@ -179,7 +181,7 @@ function renderLists() {
     els.search.placeholder = "Search recipe titles\u2026";
     return;
   }
-  const n = listCount(activeList);
+  const n = listCount(activeList); // banner keeps the whole list
   const name = n === 1 ? LIST_NAMES[activeList].one : LIST_NAMES[activeList].many;
   els.listBanner.hidden = false;
   els.listBannerText.textContent = `Only searching ${LIST_NAMES[activeList].the} ${n} ${name}.`;
@@ -202,7 +204,7 @@ els.listOff.addEventListener("click", () => {
 function render(query) {
   const q = query.trim();
   els.clear.style.display = q ? "block" : "none";
-  renderLists();
+  renderLists(q);
 
   if (!q && !activeList) {
     els.results.innerHTML = "";
@@ -316,8 +318,9 @@ function canShareFiles() {
 
 // Export every change on this phone. Nothing is marked: a change stays on the
 // phone until a release's additions.json has it, so exporting again is harmless.
+let askedForTap = false; // told the user to tap again once already
 async function doExport(how) {
-  if (!store.deviceName) {
+  if (!store.deviceName && !askedForTap) {
     const name = (prompt("Name this phone (e.g. your first name), so merged notes can say whose is whose:") || "").trim();
     if (name) { store.deviceName = name; saveStore(); }
   }
@@ -330,10 +333,12 @@ async function doExport(how) {
   if (how === "share") {
     try {
       await navigator.share({ files: [blob], title: name });
+      askedForTap = false;
     } catch (e) {
       if (e && e.name === "AbortError") return; // the user closed the share sheet
       console.warn("Share failed", e);
-      if (e && e.name === "NotAllowedError") {
+      if (e && e.name === "NotAllowedError" && !askedForTap) {
+        askedForTap = true;
         // The browser only shares straight after a tap. Asking for the phone's
         // name (first export) or a slow phone can use the tap up, so ask for
         // another tap instead of quietly downloading.
