@@ -1,12 +1,20 @@
 {
   "titles": {},
   "pages": {
-    "Kimchi alla Gricia": "124, 131-132"
+    "Kimchi alla Gricia": "124, 131-132",
+    "Furikake Pangrattato": "24, 26",
+    "Ritz Cracker and Chive Pangrattato": "24, 26",
+    "Za'atar Pangrattato": "24, 27",
+    "Garlic Bread Pangrattato": "24, 27",
+    "Lemon-Herb Pangrattato": "24, 28",
+    "Everything Pangrattato": "24, 29",
+    "The Jarred Tomato Sauce Decision Tree": "30-33"
   },
-  "excludeChapters": [
-    "Pestos, Pangrattatos, and the Jarred Tomato Sauce Decision Tree"
-  ],
+  "excludeChapters": [],
   "exclude": [],
   "keep": [],
-  "reviewed": []
+  "reviewed": [
+    "not-in-index:fun with pangrattatos",
+    "not-in-index:the jarred tomato sauce decision tree"
+  ]
 }

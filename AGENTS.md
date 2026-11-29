@@ -147,6 +147,10 @@ vinegar" as well as "vinegar").
   Kachumber Tilapia, not the Kachumber salads).
 - `pages`: `{ "title": "page" }`, a corrected or display page.
 - `pageTitles`: `{ "span": "title" or ["title", ...] }`, for `groupBy: "page"`.
+- `add`: `[ { chapter, title, page } ]`, with `toc.tsv`: recipes the TOC
+  doesn't give their own line, treated as extra TOC rows (the five kachumbers
+  under Indian-ish's "Kachumber (Salads!)"). Usually paired with an `exclude`
+  for the umbrella entry.
 - `exclude`: titles or index text that aren't recipes.
 - `excludeChapters`: TOC chapters to leave out entirely.
 - `keep`: undo an automatic non-recipe guess.

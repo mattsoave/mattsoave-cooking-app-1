@@ -3,27 +3,49 @@
     "Tilapia › Kachumber": "Kachumber Tilapia"
   },
   "pages": {
-    "Kachumber (Salads!)": "106-109",
     "Chile, Garlic, and Bay Leaf Olives": "56, 67",
     "Spicy Olive Tapenade": "51, 56"
   },
-  "excludeChapters": [
-    "Essentials"
+  "add": [
+    {
+      "chapter": "Vegetable Sides",
+      "title": "Basic Kachumber",
+      "page": 107
+    },
+    {
+      "chapter": "Vegetable Sides",
+      "title": "Beet and Avocado Kachumber",
+      "page": 108
+    },
+    {
+      "chapter": "Vegetable Sides",
+      "title": "Mung Bean and Potato Kachumber",
+      "page": 108
+    },
+    {
+      "chapter": "Vegetable Sides",
+      "title": "Avocado, Corn, and Tomato Kachumber",
+      "page": 109
+    },
+    {
+      "chapter": "Vegetable Sides",
+      "title": "Daikon Radish Kachumber",
+      "page": 109
+    }
   ],
+  "excludeChapters": [],
   "exclude": [
-    "Ginger-Lime Strips",
-    "Dad's Yogurt",
-    "Raita",
-    "Lime, Chile, and Garlic Dressing",
-    "Tamarind, Fig, and Cumin Chutney",
-    "Peanut Chutney",
-    "Cilantro Chutney",
-    "Garlicky Tomatoes",
-    "Green Chile and Cherry Tomato Pickle",
-    "Mango Launji"
+    "Kachumber (Salads!)"
   ],
   "keep": [],
   "reviewed": [
-    "spans:kachumber (salads!)"
+    "not-in-index:fantastic spices and lentils (and where to find them)",
+    "not-in-index:how to boil potatoes",
+    "not-in-index:how to cook rice",
+    "not-in-index:how to cook white quinoa",
+    "not-in-index:ritu's overly generalized guide to making the indian food in this book",
+    "not-in-index:ritu's tips for hosting and living graciously",
+    "spans:a few of our favorite things",
+    "spans:raita"
   ]
 }

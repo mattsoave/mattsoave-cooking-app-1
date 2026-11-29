@@ -22,6 +22,7 @@
 //                                 a key "Heading › text" fixes only that sub-entry
 //                     pageTitles: { "page": "title" | ["title", "title"] }  (groupBy page: pick or split)
 //                     pages:      { "title": "page" }   corrected or display page
+//                     add:        [ { chapter, title, page } ]  (with toc.tsv) recipes the TOC doesn't list
 //                     exclude:    [ "text or title", ... ]  non-recipes
 //                     keep:       [ "text or title", ... ]  undo an automatic exclusion
 //                     reviewed:   [ "flag key", ... ]       silence a flag after checking it
@@ -229,6 +230,13 @@ function readToc() {
     if (out.length && r.photo < out[out.length - 1].photo) errors.push(`toc line ${r.line}: photo ${r.photo} sorts before the previous row's photo`);
     out.push(r);
   });
+  // overrides.add: recipes the TOC doesn't list on its own line (the five
+  // kachumbers under "Kachumber (Salads!)"), as { chapter, title, page }.
+  for (const a of overrides.add || []) {
+    if (!a.title || !Number.isInteger(a.page)) errors.push(`overrides.add: needs a title and a whole-number page (${JSON.stringify(a)})`);
+    out.push({ line: "add", photo: null, chapter: a.chapter || "", title: a.title, page: a.page });
+    applied.push(`added: "${a.title}" p.${a.page}`);
+  }
   return out;
 }
 
