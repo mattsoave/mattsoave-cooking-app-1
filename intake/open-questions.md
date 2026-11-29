@@ -9,6 +9,8 @@ None right now.
 ## Answered
 
 - What the F**k Should I Make for Dinner?, the two out-of-pattern pages: cookshelf's numbers are right. Steamed Lobster with Saffron Butter is on 52 and Salmon with Honey and Soy is on 100.
+- Barefoot Contessa Foolproof, the sauces, frostings, and toppings made inside other recipes: yes, they're their own recipes. The 11 the index names are added with `add` in `intake/barefoot-contessa-foolproof/overrides.json`, each at its index page and in the chapter of the recipe it belongs to. The book now has 99 recipes. For future books: components with their own index entry count as recipes, even when the contents page doesn't list them.
+- Barefoot Contessa Foolproof, Chocolate Peanut Butter Globs: "Globs" is right (checked on the recipe page), as the index prints it.
 - Cook This Book, the "Zhoozh It!" sauces and toppings: yes, they're their own recipes. The 33 the index names (Kimchi Ranch, Chile Crisp, Lemony Yog, Craggy Croutons, and so on) are added with `add` in `intake/cook-this-book/overrides.json`, in a "Zhoozh It!" chapter at their index pages. The book now has 128 recipes.
 - In Bibi's Kitchen, grandmothers' names in titles: no change. Titles keep the index's form without the "Ma ___'s" ("Kicha (Eritrean Flatbreads)", not "Ma Gehennet's Kicha"), apart from Ma Vicky's Famous Lasagna, which the index prints that way.
 

@@ -1,0 +1,70 @@
+{
+  "titles": {},
+  "pages": {},
+  "add": [
+    {
+      "chapter": "Starters",
+      "title": "Garlic Bruschetta",
+      "page": 54
+    },
+    {
+      "chapter": "Starters",
+      "title": "Grilled Cheese Croutons",
+      "page": 58
+    },
+    {
+      "chapter": "Lunch",
+      "title": "Fresh Dill Sauce",
+      "page": 84
+    },
+    {
+      "chapter": "Lunch",
+      "title": "Easy Hollandaise Sauce",
+      "page": 106
+    },
+    {
+      "chapter": "Dinner",
+      "title": "Basil Parmesan Mayonnaise",
+      "page": 125
+    },
+    {
+      "chapter": "Dinner",
+      "title": "Garlic Sauce",
+      "page": 130
+    },
+    {
+      "chapter": "Dinner",
+      "title": "BC Barbecue Sauce",
+      "page": 142
+    },
+    {
+      "chapter": "Desserts",
+      "title": "Ginger Mascarpone Frosting",
+      "page": 214
+    },
+    {
+      "chapter": "Desserts",
+      "title": "Maple Frosting",
+      "page": 224
+    },
+    {
+      "chapter": "Desserts",
+      "title": "Coconut Frosting",
+      "page": 228
+    },
+    {
+      "chapter": "Desserts",
+      "title": "Rum Whipped Cream",
+      "page": 242
+    }
+  ],
+  "excludeChapters": [],
+  "exclude": [
+    "planning menus"
+  ],
+  "keep": [],
+  "reviewed": [
+    "spans:tuscan mashed chickpeas",
+    "spans:balsamic-roasted brussels sprouts"
+  ]
+}

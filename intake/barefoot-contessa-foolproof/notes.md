@@ -1,0 +1,11 @@
+# Notes: Barefoot Contessa Foolproof
+
+- By Ina Garten (from the cover photo). Subtitle: "Recipes You Can Trust".
+- 16 photos in one Drive zip, dropped straight into `source-photos/` with no book named. Unzipped into `source-photos/barefoot-contessa-foolproof/` and the zip deleted. In filename order: the cover (`...175738167`), the main contents page (`...175747765`), the six chapter openers (`...175807057` to `...180412052`, some over two photos), the index pp. 267-271 (`...180519325` to `...180605367`), and the "recipe index" on p. 272 (`...180629497`).
+- The main contents page lists only chapters, and the chapter openers list recipes without page numbers. The recipe index on p. 272 lists every recipe by chapter with its page, so `toc.tsv` comes from it, all rows with that photo. 88 recipes in six chapters.
+- Several photos (the contents page and some chapter openers) are sideways. They weren't rotated, because nothing was transcribed from them.
+- The index text is small; it was read from two cropped halves of each photo.
+- Chocolate Peanut Butter Globs (p. 230): "Globs" is right, as the index prints it on pp. 268, 270, and 271; a user checked the recipe page. The recipe index photo (p. 272) looked like "Gobs", but the title uses "Globs". "shoppping for ingredients" is a tips entry and is dropped, so it isn't fixed.
+- The index's "Foolproof cooking & entertaining" tips are dropped. Its "planning menus, 16-17, 80-81, 202-3" entry is in `exclude`, because the shared word "Foolproof" was attaching it to Foolproof Ribs with Barbecue Sauce.
+- Components made inside other recipes have index entries but no recipe-index line. Per the users, they're recipes too: Garlic Bruschetta, Grilled Cheese Croutons, Fresh Dill Sauce, Easy Hollandaise Sauce, Basil Parmesan Mayonnaise, Garlic Sauce, BC Barbecue Sauce, Ginger Mascarpone Frosting, Maple Frosting, Coconut Frosting, and Rum Whipped Cream are added with `add` in `overrides.json`, each at its index page and in the chapter of the recipe it belongs to. Titles are the index's names in normal order ("Hollandaise Sauce, Easy" is Easy Hollandaise Sauce). That makes 99 recipes.
+- Apostrophes are straight ('), as in the other books.

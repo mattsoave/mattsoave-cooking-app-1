@@ -180,7 +180,12 @@ vinegar" as well as "vinegar").
 - `add`: `[ { chapter, title, page } ]`, with `toc.tsv`: recipes the TOC
   doesn't give their own line, treated as extra TOC rows (the five kachumbers
   under Indian-ish's "Kachumber (Salads!)"). Usually paired with an `exclude`
-  for the umbrella entry.
+  for the umbrella entry. Also for components the TOC doesn't list one by
+  one: sauces, dressings, frostings, and toppings with their own index entry
+  are recipes too (decided for Cook This Book and Barefoot Contessa
+  Foolproof). Give each its index page, a title in normal order ("Hollandaise
+  Sauce, Easy" is Easy Hollandaise Sauce), and the chapter of the recipe it
+  belongs to or its own section. Don't ask again.
 - `exclude`: titles or index text that aren't recipes.
 - `excludeChapters`: TOC chapters to leave out entirely.
 - `keep`: undo an automatic non-recipe guess.
