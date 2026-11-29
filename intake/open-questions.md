@@ -5,6 +5,7 @@ Questions for Matt that don't block the work. Agents add new ones here instead o
 ## Open
 
 1. In Bibi's Kitchen, grandmothers' names in titles: the contents pages say "Ma Gehennet's Kicha", the index says "Kicha (Eritrean Flatbreads)". For now the titles use the index's form, without the "Ma ___'s" (except Ma Vicky's Famous Lasagna, which the index prints that way). Want the names kept, e.g. "Ma Gehennet's Kicha (Eritrean Flatbreads)"? If yes: change the titles in `intake/in-bibis-kitchen/toc.tsv`, rebuild with `--write`, and run `node scripts/import-notes.js --check` in case notes were added under the old titles.
+2. Cook This Book, the "Zhoozh It!" sauces and toppings (pp. 278-293, such as Kimchi Ranch, Chile Crisp, Lemony Yog, Craggy Croutons): the TOC lists only the section, not each one, so for now they're left out. Want them as their own recipes? If yes: add each to `add` in `intake/cook-this-book/overrides.json` with chapter "Zhoozh It!" and its index page (review.md lists them by page), then rebuild with `--write`.
 
 ## Answered
 
