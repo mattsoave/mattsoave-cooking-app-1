@@ -70,11 +70,28 @@
   // "tomato" can surface recipes that list tomato as an ingredient even when the
   // title doesn't say it. Keywords are already carried on every row by
   // flattenRecipes, so this is the only place that changes.
+  // The users' lists: "favorite", "made", "want" (fields on row.mine).
+  const LISTS = ["favorite", "made", "want"];
+  function inList(row, list) {
+    return !!(row.mine && row.mine[list]);
+  }
+
+  // Every recipe on one list, by book then title (for browsing a list with no
+  // search words).
+  function listRecipes(index, list) {
+    return index.filter((row) => inList(row, list)).sort((a, b) =>
+      norm(a.cookbook).localeCompare(norm(b.cookbook)) ||
+      norm(a.title).localeCompare(norm(b.title)));
+  }
+
+  // opts.list ("favorite", "made" or "want") searches only inside that list.
   function searchRecipes(index, query, opts) {
     const includeKeywords = !!(opts && opts.includeKeywords);
+    const list = opts && opts.list;
     const terms = norm(query).split(/\s+/).filter(Boolean);
     if (terms.length === 0) return [];
-    const results = index.filter((row) => {
+    const pool = list ? index.filter((row) => inList(row, list)) : index;
+    const results = pool.filter((row) => {
       const title = norm(row.title);
       if (terms.every((t) => title.includes(t))) return true;
       if (!includeKeywords) return false;
@@ -101,7 +118,7 @@
     return results;
   }
 
-  const api = { flattenRecipes, searchRecipes, extraTerms, _norm: norm };
+  const api = { flattenRecipes, searchRecipes, listRecipes, inList, LISTS, extraTerms, _norm: norm };
   if (typeof module !== "undefined" && module.exports) {
     module.exports = api;
   } else {

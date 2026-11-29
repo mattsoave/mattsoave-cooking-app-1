@@ -206,4 +206,34 @@ t("favorites come first in search results", () => {
   assert.deepStrictEqual(titles, ["Lemon Chicken", "Roast Lamb", "Chicken Soup"]);
 });
 
+t("want to try is saved, exported, and imported like made it", () => {
+  const s = phone("matt"), a = N.emptyAdditions();
+  edit(s, a, { want: true });
+  assert.strictEqual(N.effective(s, a, key).want, true);
+  const f = exp(s);
+  assert.strictEqual(f.entries[0].want, true);
+  imp(a, [f]);
+  assert.strictEqual(a.recipes[key].want, true);
+  assert.strictEqual(N.reconcile(s, a), 1);
+  assert.strictEqual(N.cleanFields({ made: true }).want, false, "older records read as not wanted");
+  assert.strictEqual(N.isEmpty(N.cleanFields({ want: true })), false);
+});
+
+t("a list shows its recipes by book, and search with a list looks only inside it", () => {
+  const { listRecipes } = require("../search.js");
+  const index = flattenRecipes({ cookbooks: [
+    { id: "z", title: "Zebra Book", recipes: [{ title: "Chicken Pie", page: 1 }] },
+    { id: "a", title: "Apple Book", recipes: [{ title: "Lemon Chicken", page: 2 }, { title: "Chicken Soup", page: 3 }, { title: "Beef Stew", page: 4 }] }
+  ] });
+  const byTitle = (x) => index.find((r) => r.title === x);
+  byTitle("Chicken Pie").mine = { made: true, ingredients: [], keywords: [] };
+  byTitle("Beef Stew").mine = { made: true, want: false, ingredients: [], keywords: [] };
+  byTitle("Lemon Chicken").mine = { want: true, ingredients: [], keywords: [] };
+  assert.deepStrictEqual(listRecipes(index, "made").map((r) => r.title), ["Beef Stew", "Chicken Pie"], "Apple Book first");
+  assert.deepStrictEqual(searchRecipes(index, "chicken", { list: "made" }).map((r) => r.title), ["Chicken Pie"]);
+  assert.deepStrictEqual(searchRecipes(index, "chicken", { list: "want" }).map((r) => r.title), ["Lemon Chicken"]);
+  assert.strictEqual(searchRecipes(index, "chicken", { list: "favorite" }).length, 0);
+  assert.strictEqual(searchRecipes(index, "chicken").length, 3, "no list searches everything");
+});
+
 console.log(`\n${pass} passed`);

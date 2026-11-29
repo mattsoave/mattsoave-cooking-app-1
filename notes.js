@@ -1,5 +1,5 @@
 // Pure logic for the users' own additions to a recipe (favorite, made it,
-// notes, ingredients, keywords). No DOM, so it runs in the browser (window.CookingNotes)
+// want to try, notes, ingredients, keywords). No DOM, so it runs in the browser (window.CookingNotes)
 // and in Node (module.exports) for tests and scripts/import-notes.js.
 //
 // Two or more phones (one per person) edit notes. The rule:
@@ -11,7 +11,7 @@
 //
 // Permanent: data/additions.json, committed.
 //   { schemaVersion: 2, recipes: { key: { cookbookId, title, page, favorite,
-//     made, notes, ingredients, keywords, updatedAt, version, lastFrom,
+//     made, want, notes, ingredients, keywords, updatedAt, version, lastFrom,
 //     absorbed: { deviceId: editedAt } } } }
 //   `version` goes up by one with every change, and `lastFrom` is the phone
 //   that made it ("merge" for a resolved conflict). `absorbed` records the latest
@@ -21,10 +21,10 @@
 //
 // Local (the phone's localStorage):
 //   { schemaVersion: 2, deviceId, deviceName, entries: { key: { cookbookId,
-//     title, page, favorite, made, notes, ingredients, keywords, editedAt,
-//     base } } }
-//   `made` means someone has cooked the recipe. Files from before it existed
-//   read as not made.
+//     title, page, favorite, made, want, notes, ingredients, keywords,
+//     editedAt, base } } }
+//   `made` means someone has cooked the recipe; `want` means someone wants to
+//   try it. Files from before either existed read as false.
 //   `base` is the app's version of the recipe when this phone started editing
 //   it (null if the app had none). It's how the import tells "the app hasn't
 //   changed since" from "someone else changed it too".
@@ -96,6 +96,7 @@
     return {
       favorite: !!(f && f.favorite),
       made: !!(f && f.made),
+      want: !!(f && f.want),
       notes: String((f && f.notes) || "").replace(/\s+$/, ""),
       ingredients: cleanList(f && f.ingredients),
       keywords: cleanList(f && f.keywords)
@@ -103,12 +104,12 @@
   }
 
   function isEmpty(f) {
-    return !f.favorite && !f.made && !f.notes && !f.ingredients.length && !f.keywords.length;
+    return !f.favorite && !f.made && !f.want && !f.notes && !f.ingredients.length && !f.keywords.length;
   }
 
   function sameFields(a, b) {
     const x = cleanFields(a), y = cleanFields(b);
-    return x.favorite === y.favorite && x.made === y.made && x.notes === y.notes &&
+    return x.favorite === y.favorite && x.made === y.made && x.want === y.want && x.notes === y.notes &&
       JSON.stringify(x.ingredients) === JSON.stringify(y.ingredients) &&
       JSON.stringify(x.keywords) === JSON.stringify(y.keywords);
   }
@@ -217,7 +218,7 @@
         const e = store.entries[k];
         return {
           key: k, cookbookId: e.cookbookId, title: e.title, page: e.page,
-          favorite: !!e.favorite, made: !!e.made, notes: e.notes, ingredients: e.ingredients, keywords: e.keywords,
+          favorite: !!e.favorite, made: !!e.made, want: !!e.want, notes: e.notes, ingredients: e.ingredients, keywords: e.keywords,
           editedAt: e.editedAt, base: e.base
         };
       })
@@ -260,7 +261,7 @@
   }
 
   // Merge export files into the permanent additions, oldest export first.
-  // `resolutions` is { key: { favorite, made, notes, ingredients, keywords } }: the
+  // `resolutions` is { key: { favorite, made, want, notes, ingredients, keywords } }: the
   // merged result the users agreed on for a conflicted recipe.
   // Returns { applied, skipped, conflicts, resolved }. Conflicts not covered by
   // a resolution are left alone: the app keeps its copy, and each phone keeps

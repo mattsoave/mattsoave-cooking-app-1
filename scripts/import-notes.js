@@ -9,7 +9,7 @@
 // A conflict means two people changed the same recipe. The script never picks
 // one: it prints the app's copy and each incoming copy, and leaves the recipe
 // as it is. The agent proposes a merge, the users agree on it, and it goes in
-// a resolutions file: { "<key>": { "favorite", "made", "notes", "ingredients", "keywords" } }.
+// a resolutions file: { "<key>": { "favorite", "made", "want", "notes", "ingredients", "keywords" } }.
 // Rerun with the same export files plus --resolve. Unresolved conflicts stay
 // on each phone, so nothing is lost; they come back at the next import.
 // See notes.js for the rules.
@@ -45,6 +45,7 @@ function show(label, f) {
   console.log(`    ${label}:`);
   console.log(`      favorite: ${f.favorite ? "yes" : "no"}`);
   console.log(`      made it: ${f.made ? "yes" : "no"}`);
+  console.log(`      want to try: ${f.want ? "yes" : "no"}`);
   if (f.ingredients.length) console.log(`      ingredients: ${f.ingredients.join(", ")}`);
   if (f.keywords.length) console.log(`      keywords: ${f.keywords.join(", ")}`);
   if (f.notes) console.log(`      notes: ${JSON.stringify(f.notes)}`);

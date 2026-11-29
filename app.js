@@ -1,5 +1,5 @@
 // Cookbook Recipe Finder - app shell. Bump VERSION with CACHE in sw.js on release.
-const VERSION = "18";
+const VERSION = "19";
 
 const $ = (id) => document.getElementById(id);
 const els = {
@@ -23,6 +23,13 @@ const els = {
   dFavLabel: $("d-fav-label"),
   dMade: $("d-made"),
   dMadeLabel: $("d-made-label"),
+  dWant: $("d-want"),
+  dWantLabel: $("d-want-label"),
+  // Favorites / Made / Want to try buttons under the search box
+  listBtns: document.querySelectorAll(".list-btn"),
+  listBanner: $("list-banner"),
+  listBannerText: $("list-banner-text"),
+  listOff: $("list-off"),
   dTitle: $("d-title"),
   dSub: $("d-sub"),
   dIndexWrap: $("d-index-wrap"),
@@ -114,12 +121,17 @@ function subLine(row) {
   return `<span class="cookbook">${esc(row.cookbook)}</span>${chapter} ${page}`;
 }
 
-function favStar(row) {
-  return row.mine && row.mine.favorite ? `<span class="fav-star" aria-label="Favorite">&#9733;</span>` : "";
-}
-
 function madeMark(m) {
   return m && m.made ? `<span class="made-mark" aria-label="Made it">&#10003;</span>` : "";
+}
+
+function wantMark(m) {
+  return m && m.want ? `<span class="want-mark" aria-label="Want to try">&#9873;&#xFE0E;</span>` : "";
+}
+
+function marks(m) {
+  return (m && m.favorite ? `<span class="fav-star" aria-label="Favorite">&#9733;</span>` : "") +
+    madeMark(m) + wantMark(m);
 }
 
 // Short summary of Matt's additions for a result card.
@@ -132,18 +144,67 @@ function mineLine(row) {
   // A favorite or made mark with nothing else still gets a line while it's
   // only on this phone.
   if (!text && m.status !== "saved") {
-    text = [m.favorite && "favorite", m.made && "made it"].filter(Boolean).join(", ");
+    text = [m.favorite && "favorite", m.made && "made it", m.want && "want to try"].filter(Boolean).join(", ");
   }
   if (!text) return "";
   const dot = m.status === "saved" ? "" : `<span class="dot" title="Only on this phone"></span>`;
   return `<div class="recipe-mine">${dot}${esc(text)}</div>`;
 }
 
+// ---- Lists: Favorites / Made / Want to try ----
+// One list can be on at a time. While it's on, the list shows with no search
+// words, and search looks only inside it. The banner says so.
+
+// `the` + `many` reads as a phrase: "your favorites", "the recipes you've made".
+const LIST_NAMES = {
+  favorite: { the: "your", many: "favorites", one: "favorite", button: "Favorite" },
+  made: { the: "the", many: "recipes you've made", one: "recipe you've made", button: "Made it" },
+  want: { the: "the", many: "recipes you want to try", one: "recipe you want to try", button: "Want to try" }
+};
+let activeList = null;
+
+function listCount(list) {
+  return index.reduce((n, row) => n + (CookingSearch.inList(row, list) ? 1 : 0), 0);
+}
+
+function renderLists() {
+  for (const b of els.listBtns) {
+    const list = b.dataset.list;
+    const n = listCount(list);
+    b.setAttribute("aria-pressed", activeList === list ? "true" : "false");
+    b.querySelector(".n").textContent = n ? `(${n})` : "";
+  }
+  if (!activeList) {
+    els.listBanner.hidden = true;
+    els.search.placeholder = "Search recipe titles\u2026";
+    return;
+  }
+  const n = listCount(activeList);
+  const name = n === 1 ? LIST_NAMES[activeList].one : LIST_NAMES[activeList].many;
+  els.listBanner.hidden = false;
+  els.listBannerText.textContent = `Only searching ${LIST_NAMES[activeList].the} ${n} ${name}.`;
+  els.search.placeholder = activeList === "favorite"
+    ? "Search your favorites\u2026"
+    : `Search ${LIST_NAMES[activeList].many}\u2026`;
+}
+
+for (const b of els.listBtns) {
+  b.addEventListener("click", () => {
+    activeList = activeList === b.dataset.list ? null : b.dataset.list;
+    render(els.search.value);
+  });
+}
+els.listOff.addEventListener("click", () => {
+  activeList = null;
+  render(els.search.value);
+});
+
 function render(query) {
   const q = query.trim();
   els.clear.style.display = q ? "block" : "none";
+  renderLists();
 
-  if (!q) {
+  if (!q && !activeList) {
     els.results.innerHTML = "";
     els.meta.textContent = "";
     els.hint.style.display = "block";
@@ -157,17 +218,37 @@ function render(query) {
 
   els.mineBar.hidden = true;
   els.hint.style.display = "none";
-  const matches = CookingSearch.searchRecipes(index, q, { includeKeywords });
-  els.meta.textContent = matches.length
-    ? `${matches.length} recipe${matches.length === 1 ? "" : "s"}`
-    : "";
+  const names = activeList && LIST_NAMES[activeList];
+  const matches = q
+    ? CookingSearch.searchRecipes(index, q, { includeKeywords, list: activeList })
+    : CookingSearch.listRecipes(index, activeList);
+
+  if (!activeList) {
+    els.meta.textContent = matches.length
+      ? `${matches.length} recipe${matches.length === 1 ? "" : "s"}`
+      : "";
+  } else if (!q) {
+    els.meta.textContent = matches.length
+      ? `${matches.length} ${matches.length === 1 ? names.one : names.many}, by book`
+      : "";
+  } else {
+    els.meta.textContent = matches.length
+      ? `${matches.length} of ${names.the} ${names.many} ${matches.length === 1 ? "matches" : "match"}`
+      : "";
+  }
 
   if (!matches.length) {
     els.results.innerHTML = "";
     els.hint.style.display = "block";
-    els.hint.textContent = includeKeywords
-      ? `No recipes or ingredients match "${q}".`
-      : `No recipe titles match "${q}". Turn on "Also search ingredients & categories" to broaden it.`;
+    if (activeList && !q) {
+      els.hint.textContent = `No ${names.many} yet. Open a recipe and tap ${names.button}.`;
+    } else if (activeList) {
+      els.hint.textContent = `None of ${names.the} ${names.many} match "${q}". Tap Search all recipes to look in every book.`;
+    } else {
+      els.hint.textContent = includeKeywords
+        ? `No recipes or ingredients match "${q}".`
+        : `No recipe titles match "${q}". Turn on "Also search ingredients & categories" to broaden it.`;
+    }
     return;
   }
 
@@ -190,7 +271,7 @@ function render(query) {
         }
       }
       return `<li><button class="recipe" data-key="${esc(keyOf(r))}">
-        <div class="recipe-title">${favStar(r)}${madeMark(r.mine)}${highlight(r.title, q)}</div>
+        <div class="recipe-title">${marks(r.mine)}${highlight(r.title, q)}</div>
         <div class="recipe-sub">${subLine(r)}</div>
         ${kwHint}
         ${mineLine(r)}
@@ -219,7 +300,7 @@ function renderMineBar() {
     const e = store.entries[k];
     const label = N.effective(store, additions, k).status === "conflict" ? "to merge" : "not in app yet";
     return `<li><button class="mine-item" data-key="${esc(k)}">
-      <span>${e.favorite ? `<span class="fav-star">&#9733;</span>` : ""}${madeMark(e)}${esc(e.title)}</span><span class="mine-state">${label}</span></button></li>`;
+      <span>${marks(e)}${esc(e.title)}</span><span class="mine-state">${label}</span></button></li>`;
   }).join("");
 
   els.exportDownload.hidden = !c.total;
@@ -281,7 +362,7 @@ function download(file) {
 // ---- Recipe detail dialog ----
 
 let current = null; // the row being edited
-let draft = null;   // { favorite, made, notes, ingredients, keywords } shown in the dialog
+let draft = null;   // { favorite, made, want, notes, ingredients, keywords } shown in the dialog
 
 function rowForKey(key) {
   if (rowsByKey.has(key)) return rowsByKey.get(key);
@@ -301,7 +382,7 @@ function openDetail(row) {
   current = row;
   refreshMine(row);
   const m = row.mine;
-  draft = { favorite: m.favorite, made: m.made, notes: m.notes, ingredients: m.ingredients.slice(), keywords: m.keywords.slice() };
+  draft = { favorite: m.favorite, made: m.made, want: m.want, notes: m.notes, ingredients: m.ingredients.slice(), keywords: m.keywords.slice() };
   renderFav();
 
   els.dTitle.textContent = row.title;
@@ -322,10 +403,20 @@ function openDetail(row) {
 
 function renderFav() {
   els.dFav.setAttribute("aria-pressed", draft.favorite ? "true" : "false");
-  els.dFavLabel.textContent = draft.favorite ? "Favorite" : "Add to favorites";
+  // Short, fixed labels so all three fit on a phone; the filled color shows
+  // which are on.
+  els.dFavLabel.textContent = "Favorite";
   els.dMade.setAttribute("aria-pressed", draft.made ? "true" : "false");
-  els.dMadeLabel.textContent = draft.made ? "Made it" : "Mark as made";
+  els.dMadeLabel.textContent = "Made it";
+  els.dWant.setAttribute("aria-pressed", draft.want ? "true" : "false");
+  els.dWantLabel.textContent = "Want to try";
 }
+
+els.dWant.addEventListener("click", () => {
+  draft.want = !draft.want;
+  renderFav();
+  saveDraft();
+});
 
 els.dFav.addEventListener("click", () => {
   draft.favorite = !draft.favorite;
