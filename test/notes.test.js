@@ -280,7 +280,7 @@ t("search with the toggle on also matches my ingredients and keywords", () => {
   assert.strictEqual(searchRecipes(index, "weeknight", { includeKeywords: true }).length, 1);
 });
 
-t("favorites come first in search results", () => {
+t("favorites come first among title matches, and a favorite keyword-only match stays below them", () => {
   const index = flattenRecipes({ cookbooks: [{ id: "b", title: "B", recipes: [
     { title: "Chicken Soup", page: 1 }, { title: "Lemon Chicken", page: 2 }, { title: "Roast Lamb", page: 3, keywords: ["chicken stock"] }
   ] }] });
@@ -288,7 +288,7 @@ t("favorites come first in search results", () => {
   byTitle("Roast Lamb").mine = { favorite: true, ingredients: [], keywords: [] };
   byTitle("Lemon Chicken").mine = { favorite: true, ingredients: [], keywords: [] };
   const titles = searchRecipes(index, "chicken", { includeKeywords: true }).map((r) => r.title);
-  assert.deepStrictEqual(titles, ["Lemon Chicken", "Roast Lamb", "Chicken Soup"]);
+  assert.deepStrictEqual(titles, ["Lemon Chicken", "Chicken Soup", "Roast Lamb"]);
 });
 
 t("want to try is saved, exported, and imported like made it", () => {

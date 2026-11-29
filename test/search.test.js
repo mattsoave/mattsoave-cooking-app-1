@@ -101,4 +101,56 @@ t("prefix match sorts first", () => {
   assert.strictEqual(r[0].title, "Chicken Parmesan"); // starts with query
 });
 
+t("whole words rank above words inside longer words (egg, not eggplant or veggies)", () => {
+  const idx = flattenRecipes({ cookbooks: [{ id: "b", title: "B", recipes: [
+    { title: "Roasted Eggplant", page: 1 },
+    { title: "So Many Veggies Bowl", page: 2 },
+    { title: "Jammy Eggs with Yogurt", page: 3 },
+    { title: "Fancy French Egg Salad", page: 4 },
+    { title: "Eggplant Parmesan", page: 5 }
+  ] }] });
+  const titles = searchRecipes(idx, "egg").map((x) => x.title);
+  assert.deepStrictEqual(titles.slice(0, 2), ["Fancy French Egg Salad", "Jammy Eggs with Yogurt"]);
+  assert.deepStrictEqual(titles.slice(2), ["Eggplant Parmesan", "Roasted Eggplant", "So Many Veggies Bowl"]);
+});
+
+t("a whole word can end in s or es (tomato finds tomatoes first)", () => {
+  const idx = flattenRecipes({ cookbooks: [{ id: "b", title: "B", recipes: [
+    { title: "Tomatoland Pie", page: 1 }, { title: "Stewed Tomatoes", page: 2 }
+  ] }] });
+  assert.deepStrictEqual(searchRecipes(idx, "tomato").map((x) => x.title), ["Stewed Tomatoes", "Tomatoland Pie"]);
+});
+
+t("describing forms count as the whole word (peanutty, lemony, garlicky, cheesy); eggless doesn't", () => {
+  const idx = flattenRecipes({ cookbooks: [{ id: "b", title: "B", recipes: [
+    { title: "Peanut Butter Bars", page: 1 }, { title: "Peanutty Pork Noodles", page: 2 },
+    { title: "Lemony Yog", page: 3 }, { title: "Garlicky Panko", page: 4 },
+    { title: "Cheesy Grits", page: 5 }, { title: "Smoky Mayo", page: 6 },
+    { title: "Herby Peas", page: 7 }, { title: "Tomatoey Toast", page: 8 },
+    { title: "Mixed Berries", page: 9 }, { title: "Eggless Pancakes", page: 10 },
+    { title: "Fancy Egg Salad", page: 11 }
+  ] }] });
+  const first = (q) => searchRecipes(idx, q).map((x) => x.title);
+  assert.deepStrictEqual(first("peanut"), ["Peanut Butter Bars", "Peanutty Pork Noodles"]);
+  const wholeWord = (q, title) => { const r = searchRecipes(idx, q); return r.findIndex((x) => x.title === title); };
+  // Each is found, and ranks as a whole-word match (first).
+  for (const [q, title] of [["lemon", "Lemony Yog"], ["garlic", "Garlicky Panko"], ["cheese", "Cheesy Grits"],
+    ["smoke", "Smoky Mayo"], ["herb", "Herby Peas"], ["tomato", "Tomatoey Toast"], ["berry", "Mixed Berries"]]) {
+    assert.strictEqual(wholeWord(q, title), 0, `${q} -> ${title}`);
+  }
+  assert.deepStrictEqual(first("egg"), ["Fancy Egg Salad", "Eggless Pancakes"], "eggless is below egg");
+});
+
+t("favorites come first only inside a tier: a favorite eggplant stays below every egg recipe", () => {
+  const idx = flattenRecipes({ cookbooks: [{ id: "b", title: "B", recipes: [
+    { title: "Roasted Eggplant", page: 1 }, { title: "Eggplant Parmesan", page: 2 },
+    { title: "Fancy French Egg Salad", page: 3 }, { title: "Jammy Eggs", page: 4 }
+  ] }] });
+  const byTitle = (x) => idx.find((r) => r.title === x);
+  byTitle("Roasted Eggplant").mine = { favorite: true, ingredients: [], keywords: [] };
+  byTitle("Jammy Eggs").mine = { favorite: true, ingredients: [], keywords: [] };
+  assert.deepStrictEqual(searchRecipes(idx, "egg").map((x) => x.title),
+    ["Jammy Eggs", "Fancy French Egg Salad", "Roasted Eggplant", "Eggplant Parmesan"]);
+});
+
 console.log(`\n${pass} tests passed`);

@@ -91,31 +91,83 @@
     const terms = norm(query).split(/\s+/).filter(Boolean);
     if (terms.length === 0) return [];
     const pool = list ? index.filter((row) => inList(row, list)) : index;
+    // A word matches if its letters are in the text, or a form of it is a
+    // whole word there ("cheese" finds "Cheesy", see wordFits).
+    const found = (text, t) => text.includes(t) || hasWord(text, t);
     const results = pool.filter((row) => {
       const title = norm(row.title);
-      if (terms.every((t) => title.includes(t))) return true;
+      if (terms.every((t) => found(title, t))) return true;
       if (!includeKeywords) return false;
       const hay = title + " " + norm(extraTerms(row).join(" "));
-      return terms.every((t) => hay.includes(t));
+      return terms.every((t) => found(hay, t));
     });
-    // Rank: favorites first (row.mine.favorite, set by app.js), then title
-    // starts-with query, then title contains all terms, then keyword-only
-    // matches; alphabetical within each tier.
+    // Rank, in tiers:
+    //   0  every word is a whole word in the title ("egg" in "Fancy French
+    //      Egg Salad" or "Jammy Eggs", not "Eggplant" or "Veggies")
+    //   1  the title contains every word, some only inside longer words
+    //   2  keyword-only matches where every word is a whole keyword word
+    //   3  other keyword-only matches
+    // Inside each tier: favorites first (row.mine.favorite, set by app.js),
+    // then titles that start with the query, then alphabetical. So a favorite
+    // eggplant recipe sits above other eggplant recipes, but below every egg
+    // recipe.
     const fav = (row) => (row.mine && row.mine.favorite ? 0 : 1);
     const q = norm(query);
-    function rank(row) {
+    function tier(row) {
       const t = norm(row.title);
-      if (t.startsWith(q)) return 0;
+      if (terms.every((x) => hasWord(t, x))) return 0;
       if (terms.every((x) => t.includes(x))) return 1;
-      return 2; // matched only via keywords
+      const hay = t + " " + norm(extraTerms(row).join(" "));
+      return terms.every((x) => hasWord(hay, x)) ? 2 : 3;
     }
-    results.sort((a, b) => {
-      if (fav(a) !== fav(b)) return fav(a) - fav(b);
-      const ra = rank(a), rb = rank(b);
-      if (ra !== rb) return ra - rb;
-      return norm(a.title).localeCompare(norm(b.title));
-    });
+    const starts = (row) => (norm(row.title).startsWith(q) ? 0 : 1);
+    const tiers = new Map(results.map((row) => [row, tier(row)]));
+    results.sort((a, b) =>
+      (tiers.get(a) - tiers.get(b)) ||
+      (fav(a) - fav(b)) ||
+      (starts(a) - starts(b)) ||
+      norm(a.title).localeCompare(norm(b.title)));
     return results;
+  }
+
+  // Does word `w` count as the search word `p`? The same word, a plural
+  // (eggs, tomatoes, berries), or a describing form cookbook authors use:
+  // lemony, herby, tomatoey, peanutty (doubled letter), garlicky, cheesy and
+  // smoky (the "e" dropped). Other words that only start with it don't count:
+  // "eggplant", "eggless", "peanutbutter".
+  function wordFits(w, p) {
+    if (w === p) return true;
+    if (!w.startsWith(p)) {
+      // cheese -> cheesy, smoke -> smoky, berry -> berries
+      if (p.endsWith("e") && w === p.slice(0, -1) + "y") return true;
+      if (p.endsWith("y") && w === p.slice(0, -1) + "ies") return true;
+      return false;
+    }
+    const rest = w.slice(p.length);
+    const lastLetter = p[p.length - 1];
+    return ["s", "es", "y", "ey", "ies"].includes(rest) ||
+      rest === lastLetter + "y" ||            // peanutty
+      (lastLetter === "c" && rest === "ky");  // garlicky
+  }
+
+  // Is `term` a whole word in `text` (both normalized)? See wordFits for
+  // which endings count. "egg" is a word in "jammy eggs" but not in
+  // "eggplant" or "veggies".
+  function hasWord(text, term) {
+    const words = text.split(/[^a-z0-9]+/).filter(Boolean);
+    const parts = term.split(/[^a-z0-9]+/).filter(Boolean);
+    if (!parts.length) return text.includes(term);
+    // A term with punctuation inside ("piri-piri") must match its words in a row.
+    for (let i = 0; i + parts.length <= words.length; i++) {
+      let ok = true;
+      for (let j = 0; j < parts.length; j++) {
+        const w = words[i + j], p = parts[j];
+        const last = j === parts.length - 1;
+        if (!(last ? wordFits(w, p) : w === p)) { ok = false; break; }
+      }
+      if (ok) return true;
+    }
+    return false;
   }
 
   const api = { flattenRecipes, searchRecipes, listRecipes, inList, LISTS, extraTerms, _norm: norm };

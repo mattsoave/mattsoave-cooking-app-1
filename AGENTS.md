@@ -224,8 +224,16 @@ two.
     surfaces recipes that list tomato even when the title doesn't. It also
     matches the users' own ingredients and keywords (`row.mine`, see My notes).
     Notes text isn't searched. Title matches rank above keyword-only matches.
-  - Favorites (`row.mine.favorite`) rank above everything else, with the same
-    tiers inside the favorites.
+  - Order, in tiers: every search word is a whole word in the title
+    (`wordFits` counts plurals like eggs, tomatoes, berries and the
+    describing forms authors use: lemony, herby, tomatoey, peanutty,
+    garlicky, cheesy, smoky); the title contains every word but some only
+    inside longer words ("Eggplant", "Eggless", "Veggies"). Those forms are
+    also found when the letters aren't in the title ("cheese" finds
+    "Cheesy"). Then: keyword-only matches on whole words; other
+    keyword-only matches. Inside each tier, favorites (`row.mine.favorite`)
+    come first, then titles starting with the query, then alphabetical. So a
+    favorite eggplant recipe stays below every egg recipe, as the users asked.
   - `list: "favorite" | "made" | "want"`: search only recipes on that list (see
     Lists under My notes). `listRecipes(index, list)` returns a whole list.
 - The toggle ("Also search ingredients & categories") is a checkbox in the
