@@ -1,5 +1,5 @@
 // Cookbook Recipe Finder - app shell. Bump VERSION with CACHE in sw.js on release.
-const VERSION = "26";
+const VERSION = "27";
 
 const $ = (id) => document.getElementById(id);
 const els = {
@@ -332,7 +332,10 @@ async function doExport(how) {
 
   if (how === "share") {
     try {
-      await navigator.share({ files: [blob], title: name });
+      // Android Chrome refuses to share a .json file (NotAllowedError) but
+      // shares plain text files, so share the same contents as .txt.
+      const txt = new File([blob], name.replace(/\.json$/, ".txt"), { type: "text/plain" });
+      await navigator.share({ files: [txt], title: txt.name });
       askedForTap = false;
     } catch (e) {
       if (e && e.name === "AbortError") return; // the user closed the share sheet

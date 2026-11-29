@@ -16,3 +16,4 @@ cooking-notes-*.json
 # Scratch / node
 node_modules/
 scratch/
+cooking-notes-*.txt
