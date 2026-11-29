@@ -4,7 +4,173 @@
     "Orange(s), Crispy-Skinned Salmon with Harissa & Critrusy Fennel Salad": "Orange(s), Crispy-Skinned Salmon with Harissa & Citrusy Fennel Salad"
   },
   "pages": {},
-  "add": [],
+  "add": [
+    {
+      "chapter": "Zhoozh It!",
+      "title": "Caesar Dressing",
+      "page": 282
+    },
+    {
+      "chapter": "Zhoozh It!",
+      "title": "Caesar-ish Dressing",
+      "page": 282
+    },
+    {
+      "chapter": "Zhoozh It!",
+      "title": "Chipotle Lime Dressing",
+      "page": 282
+    },
+    {
+      "chapter": "Zhoozh It!",
+      "title": "Kimchi Ranch",
+      "page": 283
+    },
+    {
+      "chapter": "Zhoozh It!",
+      "title": "Ranchy Yogurt Dressing",
+      "page": 283
+    },
+    {
+      "chapter": "Zhoozh It!",
+      "title": "Sneaky Cottage Cheese Dressing",
+      "page": 283
+    },
+    {
+      "chapter": "Zhoozh It!",
+      "title": "Classic Aioli",
+      "page": 284
+    },
+    {
+      "chapter": "Zhoozh It!",
+      "title": "Garlicky Yogurt",
+      "page": 284
+    },
+    {
+      "chapter": "Zhoozh It!",
+      "title": "Smoky Mayo",
+      "page": 284
+    },
+    {
+      "chapter": "Zhoozh It!",
+      "title": "Old Bay Mayo",
+      "page": 285
+    },
+    {
+      "chapter": "Zhoozh It!",
+      "title": "Tahini Garlic Sauce",
+      "page": 285
+    },
+    {
+      "chapter": "Zhoozh It!",
+      "title": "Black Olive Mayo",
+      "page": 286
+    },
+    {
+      "chapter": "Zhoozh It!",
+      "title": "Soy Butter",
+      "page": 286
+    },
+    {
+      "chapter": "Zhoozh It!",
+      "title": "Any Vinegar-ette",
+      "page": 287
+    },
+    {
+      "chapter": "Zhoozh It!",
+      "title": "Greek Salad Dressing",
+      "page": 287
+    },
+    {
+      "chapter": "Zhoozh It!",
+      "title": "Nuoc Cham Dressing",
+      "page": 287
+    },
+    {
+      "chapter": "Zhoozh It!",
+      "title": "Cilantro Scallion Sauce",
+      "page": 288
+    },
+    {
+      "chapter": "Zhoozh It!",
+      "title": "Pickled Raisin & Basil Dressing",
+      "page": 288
+    },
+    {
+      "chapter": "Zhoozh It!",
+      "title": "Pickled Red Onions",
+      "page": 288
+    },
+    {
+      "chapter": "Zhoozh It!",
+      "title": "Lemony Yog",
+      "page": 289
+    },
+    {
+      "chapter": "Zhoozh It!",
+      "title": "Salt 'n' Vinegar Sour Cream",
+      "page": 289
+    },
+    {
+      "chapter": "Zhoozh It!",
+      "title": "Spicy Cukes",
+      "page": 289
+    },
+    {
+      "chapter": "Zhoozh It!",
+      "title": "Garlicky Pistachio Vinaigrette",
+      "page": 290
+    },
+    {
+      "chapter": "Zhoozh It!",
+      "title": "Walnut Bagna Cauda",
+      "page": 290
+    },
+    {
+      "chapter": "Zhoozh It!",
+      "title": "Chile Crisp",
+      "page": 291
+    },
+    {
+      "chapter": "Zhoozh It!",
+      "title": "Peanut-Chile Salsa",
+      "page": 291
+    },
+    {
+      "chapter": "Zhoozh It!",
+      "title": "Red Chimichurri",
+      "page": 291
+    },
+    {
+      "chapter": "Zhoozh It!",
+      "title": "Sambal-Sesame Butter",
+      "page": 291
+    },
+    {
+      "chapter": "Zhoozh It!",
+      "title": "Brown-Buttered Nuts",
+      "page": 292
+    },
+    {
+      "chapter": "Zhoozh It!",
+      "title": "Craggy Croutons",
+      "page": 292
+    },
+    {
+      "chapter": "Zhoozh It!",
+      "title": "Frizzled Shallots",
+      "page": 292
+    },
+    {
+      "chapter": "Zhoozh It!",
+      "title": "Crispy Garlic Chips",
+      "page": 293
+    },
+    {
+      "chapter": "Zhoozh It!",
+      "title": "Garlicky Panko",
+      "page": 293
+    }
+  ],
   "excludeChapters": [],
   "exclude": [],
   "keep": [],

@@ -4,10 +4,12 @@ Questions for Matt that don't block the work. Agents add new ones here instead o
 
 ## Open
 
-1. In Bibi's Kitchen, grandmothers' names in titles: the contents pages say "Ma Gehennet's Kicha", the index says "Kicha (Eritrean Flatbreads)". For now the titles use the index's form, without the "Ma ___'s" (except Ma Vicky's Famous Lasagna, which the index prints that way). Want the names kept, e.g. "Ma Gehennet's Kicha (Eritrean Flatbreads)"? If yes: change the titles in `intake/in-bibis-kitchen/toc.tsv`, rebuild with `--write`, and run `node scripts/import-notes.js --check` in case notes were added under the old titles.
-2. Cook This Book, the "Zhoozh It!" sauces and toppings (pp. 278-293, such as Kimchi Ranch, Chile Crisp, Lemony Yog, Craggy Croutons): the TOC lists only the section, not each one, so for now they're left out. Want them as their own recipes? If yes: add each to `add` in `intake/cook-this-book/overrides.json` with chapter "Zhoozh It!" and its index page (review.md lists them by page), then rebuild with `--write`.
+None right now.
 
 ## Answered
+
+- Cook This Book, the "Zhoozh It!" sauces and toppings: yes, they're their own recipes. The 33 the index names (Kimchi Ranch, Chile Crisp, Lemony Yog, Craggy Croutons, and so on) are added with `add` in `intake/cook-this-book/overrides.json`, in a "Zhoozh It!" chapter at their index pages. The book now has 128 recipes.
+- In Bibi's Kitchen, grandmothers' names in titles: no change. Titles keep the index's form without the "Ma ___'s" ("Kicha (Eritrean Flatbreads)", not "Ma Gehennet's Kicha"), apart from Ma Vicky's Famous Lasagna, which the index prints that way.
 
 - Show the chapter in search results: yes. Every recipe in every book already carries its chapter in `data/recipes.json`, and the result line already shows it ("Book · Chapter · p. N"), so nothing changed. Chapters are stored per recipe rather than looked up from page ranges in the app; the build script derives them from page ranges only for a book whose contents page lists chapters without recipes (Tapas, `chapters.tsv`).
 - Sous Vide at Home, Carrots with Yogurt-Dill Dressing and Sunflower Seeds: p. 177, as the chapter opener says (confirmed by Matt). The index's 174 is the beet salad's page. No change.
