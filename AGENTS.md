@@ -80,8 +80,8 @@ bulk.
   (4080×3072 instead of 3072×4080) is the usual sign, but a portrait photo can
   still be upside down. A contact sheet of 400px thumbnails shows all of a
   book's photos at once. Rotate the original in place with `sips -r 90|180|270`
-  (degrees clockwise), then make the reading copy. Note which photos were
-  rotated in the book's `notes.md`.
+  (degrees clockwise), then make the reading copy. Once a photo is rotated,
+  nothing else depends on it, so don't record rotations in `notes.md`.
 - **On Windows** there's no `sips` or `unzip`. In PowerShell, use
   `Expand-Archive` to unzip, and `System.Drawing` (`Add-Type -A System.Drawing`)
   to make downsized reading copies: load with `[Drawing.Image]::FromFile`,
@@ -190,6 +190,8 @@ vinegar" as well as "vinegar").
   Foolproof). Give each its index page, a title in normal order ("Hollandaise
   Sauce, Easy" is Easy Hollandaise Sauce), and the chapter of the recipe it
   belongs to or its own section. Don't ask again.
+- `keywords`: `{ "title": ["keyword", ...] }`, extra keywords for a recipe,
+  such as the names of variations the index doesn't list.
 - `exclude`: titles or index text that aren't recipes.
 - `excludeChapters`: TOC chapters to leave out entirely.
 - `keep`: undo an automatic non-recipe guess.

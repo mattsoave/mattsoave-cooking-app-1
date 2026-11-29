@@ -1,6 +1,6 @@
 # Open questions
 
-Questions for Matt that don't block the work. Agents add new ones here instead of asking in chat, each with what was done in the meantime and what to change once it's answered. Answer inline (or reply with the number, like "2: yes") and the agent will apply it and move the item to Answered.
+Questions for the users that don't block the work. Agents add new ones here instead of asking in chat, each with what was done in the meantime and what to change once it's answered. Answer inline (or reply with the number, like "2: yes") and the agent will apply it and move the item to Answered.
 
 ## Open
 
@@ -8,6 +8,7 @@ None right now.
 
 ## Answered
 
+- Indian Instant Pot Cookbook, the lassis: collapsed into one recipe, Basic Lassi with Variations (p. 35), with the eight variations (Banana, Mango, Mint, Papaya, Savory, Spicy, Sweet, and What the Heck Is This Yumminess Lassi) as keywords, like the Tapas variations. Five come from the index; Savory, Sweet, and What the Heck Is This Yumminess have no index entries and are listed under `keywords` in `intake/indian-instant-pot-cookbook/overrides.json`. To reverse it, add the eight back to `add` at p. 35 in the Kitchen Staples chapter, remove the `keywords` entry, and rebuild; that gives 67 recipes instead of 59.
 - What the F**k Should I Make for Dinner?, the two out-of-pattern pages: cookshelf's numbers are right. Steamed Lobster with Saffron Butter is on 52 and Salmon with Honey and Soy is on 100.
 - Barefoot Contessa Foolproof, the sauces, frostings, and toppings made inside other recipes: yes, they're their own recipes. The 11 the index names are added with `add` in `intake/barefoot-contessa-foolproof/overrides.json`, each at its index page and in the chapter of the recipe it belongs to. The book now has 99 recipes. For future books: components with their own index entry count as recipes, even when the contents page doesn't list them.
 - Barefoot Contessa Foolproof, Chocolate Peanut Butter Globs: "Globs" is right (checked on the recipe page), as the index prints it.

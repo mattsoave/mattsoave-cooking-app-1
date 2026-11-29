@@ -25,6 +25,7 @@
 //                     pageTitles: { "page": "title" | ["title", "title"] }  (groupBy page: pick or split)
 //                     pages:      { "title": "page" }   corrected or display page
 //                     add:        [ { chapter, title, page } ]  (with toc.tsv) recipes the TOC doesn't list
+//                     keywords:   { "title": ["keyword", ...] }  extra keywords the index doesn't give
 //                     exclude:    [ "text or title", ... ]  non-recipes
 //                     keep:       [ "text or title", ... ]  undo an automatic exclusion
 //                     reviewed:   [ "flag key", ... ]       silence a flag after checking it
@@ -48,7 +49,7 @@ const dir = path.join(ROOT, "intake", bookId);
 const book = readJson(path.join(dir, "book.json"));
 const groupBy = book.groupBy || "title";
 const overrides = Object.assign(
-  { titles: {}, pageTitles: {}, pages: {}, exclude: [], excludeChapters: [], keep: [], reviewed: [] },
+  { titles: {}, pageTitles: {}, pages: {}, keywords: {}, exclude: [], excludeChapters: [], keep: [], reviewed: [] },
   fs.existsSync(path.join(dir, "overrides.json")) ? readJson(path.join(dir, "overrides.json")) : {}
 );
 
@@ -635,6 +636,13 @@ for (const r of recipes) {
     applied.push(`capitalized: "${r.title}" -> "${fixed}"`);
     r.title = fixed;
   }
+}
+
+for (const [t, kws] of Object.entries(overrides.keywords)) {
+  const r = recipes.find((x) => x.title === t);
+  if (!r) { errors.push(`overrides.keywords: no recipe titled "${t}"`); continue; }
+  mergeKeywords(r, kws.map((k) => k.toLowerCase()));
+  applied.push(`keywords: "${t}" + ${kws.join(", ")}`);
 }
 
 const out = {

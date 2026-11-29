@@ -2,7 +2,6 @@
 
 - By Priya Krishna with Ritu Krishna (from the cover photo). The cover prints the title as "Indian (-ish)"; the book's own page footers say "Indian-ish", which is used here. Subtitle: "Recipes and Antics from a Modern American Family". Foreword by Padma Lakshmi.
 - 12 photos in one Drive zip: the three contents pages (`...024352639`, `...024357667`, `...024410773`), the cover (`...024419603`), and the index pp. 233–241 (`...024522700` to `...024709021`). The cover sorts after the contents pages.
-- Two index photos were taken sideways (`...024522700`, p. 233, and `...024612372`, p. 236). They were rotated in place with `sips -r`, so the originals in `source-photos/indian-ish/` are now upright.
 - There's no photo of p. 237. The index runs straight from "Lentils, guide to" (end of p. 236) to "Lijjat Punjabi Masala Papad" (top of p. 238), so p. 237 is probably a full-page photo and nothing is missing.
 - Built from the TOC and the index: 96 recipes. Matt wants every TOC entry included, components and the Essentials how-tos and essays too. That's the TOC's 92 entries, minus "Kachumber (Salads!)", plus the five kachumbers it covers (see below). The essays with no index entries (Ritu's two guides, Fantastic Spices and Lentils) have no keywords.
 - The index prints many entries inverted ("Basil › -Tofu Endive Leaves", "Bean(s) › White, –Stuffed Poblanos"). They're copied as printed; matching by page span sends them to the right recipe.
