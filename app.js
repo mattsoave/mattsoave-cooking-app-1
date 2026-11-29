@@ -1,5 +1,5 @@
 // Cookbook Recipe Finder - app shell. Bump VERSION with CACHE in sw.js on release.
-const VERSION = "24";
+const VERSION = "25";
 
 const $ = (id) => document.getElementById(id);
 const els = {
@@ -260,10 +260,10 @@ function render(query) {
       let kwHint = "";
       if (includeKeywords) {
         const titleN = CookingSearch._norm(r.title);
-        const titleHasAll = terms.every((t) => titleN.includes(t));
+        const titleHasAll = terms.every((t) => CookingSearch.matchesTerm(titleN, t));
         if (!titleHasAll) {
           const matched = CookingSearch.extraTerms(r).filter((k) =>
-            terms.some((t) => CookingSearch._norm(k).includes(t))
+            terms.some((t) => CookingSearch.matchesTerm(CookingSearch._norm(k), t))
           );
           if (matched.length) {
             kwHint = `<div class="recipe-kw">matches: ${esc([...new Set(matched)].join(", "))}</div>`;

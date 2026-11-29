@@ -228,9 +228,16 @@ two.
     (`wordFits` counts plurals like eggs, tomatoes, berries and the
     describing forms authors use: lemony, herby, tomatoey, peanutty,
     garlicky, cheesy, smoky); the title contains every word but some only
-    inside longer words ("Eggplant", "Eggless", "Veggies"). Those forms are
-    also found when the letters aren't in the title ("cheese" finds
-    "Cheesy"). Then: keyword-only matches on whole words; other
+    inside longer words ("Eggplant", "Eggless", "Veggies"). `wordFits` also
+    counts "-ed" forms (salted, spiced, charred, curried) and odd plurals
+    (leaves, knives). A typed plural counts as its singular ("eggs" finds
+    Egg Salad, `baseForms`). Words in a `SAME` group in `search.js` find each
+    other: other spellings (chile, chili, chilli), the nicknames authors put
+    in titles (cukes, mozz, 'chovies, pepps, brocco, cel sal, cae sal, parmy,
+    k-bas, yog), and other names (shrimp and prawns, chickpea and garbanzo).
+    These forms are found even when the letters aren't in the title, but
+    only as whole words, so "salad" doesn't find "Salsa". When a new book
+    titles a dish with a nickname, add a group to `SAME`. Then: keyword-only matches on whole words; other
     keyword-only matches. Inside each tier, favorites (`row.mine.favorite`)
     come first, then titles starting with the query, then alphabetical. So a
     favorite eggplant recipe stays below every egg recipe, as the users asked.

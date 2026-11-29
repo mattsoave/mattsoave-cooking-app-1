@@ -141,6 +141,40 @@ t("describing forms count as the whole word (peanutty, lemony, garlicky, cheesy)
   assert.deepStrictEqual(first("egg"), ["Fancy Egg Salad", "Eggless Pancakes"], "eggless is below egg");
 });
 
+t("plurals, -ed forms, and other spellings and names find the same recipes", () => {
+  const idx = flattenRecipes({ cookbooks: [{ id: "b", title: "B", recipes: [
+    { title: "Fancy French Egg Salad", page: 1 },
+    { title: "Armenian Spiced Lamb", page: 2 }, { title: "Salted Almonds", page: 3 },
+    { title: "Charred Broccoli", page: 4 }, { title: "Curried Lentils", page: 5 },
+    { title: "Chili Crisp Pasta", page: 6 }, { title: "Green Chile Sauce", page: 7 },
+    { title: "Spicy Cukes", page: 8 }, { title: "Big Shells with Escarole, 'Chovies & Mozz", page: 9 },
+    { title: "Ants on a Log Cel Sal", page: 10 }, { title: "The Cae Sal", page: 11 },
+    { title: "Plantains with Coconut and Prawns", page: 12 }, { title: "Stuffed Grape Leaves", page: 13 },
+    { title: "K-bas & Cabbage Soup", page: 14 }, { title: "Salsa Verde", page: 15 }, { title: "Lemony Yog", page: 16 }
+  ] }] });
+  const titles = (q) => searchRecipes(idx, q).map((x) => x.title);
+  const finds = (q, title) => assert.ok(titles(q).includes(title), `"${q}" should find ${title}`);
+  finds("eggs", "Fancy French Egg Salad");                 // 1: typing a plural
+  finds("spice", "Armenian Spiced Lamb");                  // 2: -ed forms
+  finds("char", "Charred Broccoli");
+  finds("curry", "Curried Lentils");
+  finds("chile", "Chili Crisp Pasta");                     // 3: spellings
+  finds("chili", "Green Chile Sauce");
+  finds("cucumber", "Spicy Cukes");                        // 4: nicknames
+  finds("anchovies", "Big Shells with Escarole, 'Chovies & Mozz");
+  finds("mozzarella", "Big Shells with Escarole, 'Chovies & Mozz");
+  finds("celery salad", "Ants on a Log Cel Sal");
+  finds("caesar", "The Cae Sal");
+  finds("kielbasa", "K-bas & Cabbage Soup");
+  finds("yogurt", "Lemony Yog");
+  finds("shrimp", "Plantains with Coconut and Prawns");    // 5: two names
+  finds("leaf", "Stuffed Grape Leaves");                   // 6: odd plurals
+  // Nicknames only count as whole words: "salad" doesn't find Salsa Verde.
+  assert.ok(!titles("salad").includes("Salsa Verde"));
+  // And the salted almonds rank as a whole-word match for "salt".
+  assert.strictEqual(titles("salt")[0], "Salted Almonds");
+});
+
 t("favorites come first only inside a tier: a favorite eggplant stays below every egg recipe", () => {
   const idx = flattenRecipes({ cookbooks: [{ id: "b", title: "B", recipes: [
     { title: "Roasted Eggplant", page: 1 }, { title: "Eggplant Parmesan", page: 2 },

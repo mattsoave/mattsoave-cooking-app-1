@@ -91,9 +91,7 @@
     const terms = norm(query).split(/\s+/).filter(Boolean);
     if (terms.length === 0) return [];
     const pool = list ? index.filter((row) => inList(row, list)) : index;
-    // A word matches if its letters are in the text, or a form of it is a
-    // whole word there ("cheese" finds "Cheesy", see wordFits).
-    const found = (text, t) => text.includes(t) || hasWord(text, t);
+    const found = matchesTerm;
     const results = pool.filter((row) => {
       const title = norm(row.title);
       if (terms.every((t) => found(title, t))) return true;
@@ -115,10 +113,10 @@
     const q = norm(query);
     function tier(row) {
       const t = norm(row.title);
-      if (terms.every((x) => hasWord(t, x))) return 0;
+      if (terms.every((x) => wholeTerm(t, x))) return 0;
       if (terms.every((x) => t.includes(x))) return 1;
       const hay = t + " " + norm(extraTerms(row).join(" "));
-      return terms.every((x) => hasWord(hay, x)) ? 2 : 3;
+      return terms.every((x) => wholeTerm(hay, x)) ? 2 : 3;
     }
     const starts = (row) => (norm(row.title).startsWith(q) ? 0 : 1);
     const tiers = new Map(results.map((row) => [row, tier(row)]));
@@ -130,24 +128,94 @@
     return results;
   }
 
+  // Words that mean the same food: other spellings, nicknames cookbook authors
+  // use in titles, and names from other countries. Searching any one finds the
+  // others too, but only as a whole word, so "sal" (salad) never matches
+  // "salsa" or "salt". Add a group here when a title uses a name nobody would
+  // search for. Write each word in its singular form.
+  const SAME = [
+    ["chile", "chili", "chilli"],
+    ["yogurt", "yoghurt", "yog"],
+    ["cucumber", "cuke"],
+    ["mozzarella", "mozz"],
+    ["anchovy", "chovy"],          // 'Chovies
+    ["pepper", "pepp"],            // Jammy Pepps
+    ["broccoli", "brocco"],        // Low & Slow Brocco Rabe
+    ["celery", "cel"],             // Ants on a Log Cel Sal
+    ["salad", "sal"],              // The Cae Sal
+    ["caesar", "cae"],
+    ["parmesan", "parm"],          // Parmy Frico
+    ["kielbasa", "k-bas"],         // K-bas & Cabbage Soup
+    ["vegetable", "veggie"],
+    ["shrimp", "prawn"],
+    ["chickpea", "garbanzo"],
+    ["eggplant", "aubergine"],
+    ["zucchini", "courgette"],
+    ["scallion", "green onion", "spring onion"]
+  ];
+  const sameAs = new Map();
+  for (const group of SAME) for (const w of group) sameAs.set(w, group);
+
+  // What a typed word could be the plural of: "eggs" -> egg, "berries" ->
+  // berry, "tomatoes" -> tomato, "leaves" -> leaf.
+  function baseForms(p) {
+    const out = [p];
+    if (p.length > 4 && p.endsWith("ies")) out.push(p.slice(0, -3) + "y");
+    if (p.length > 4 && p.endsWith("ves")) out.push(p.slice(0, -3) + "f", p.slice(0, -3) + "fe");
+    if (p.length > 3 && p.endsWith("es")) out.push(p.slice(0, -2));
+    if (p.length > 3 && p.endsWith("s") && !p.endsWith("ss")) out.push(p.slice(0, -1));
+    return out;
+  }
+
+  // Every word a typed word stands for: itself, what it's a plural of, and
+  // their other names from SAME.
+  const altCache = new Map();
+  function alternatives(term) {
+    if (altCache.has(term)) return altCache.get(term);
+    const out = new Set();
+    for (const b of baseForms(term)) {
+      out.add(b);
+      for (const w of sameAs.get(b) || []) out.add(w);
+    }
+    const list = [...out];
+    altCache.set(term, list);
+    return list;
+  }
+
+  // Is the typed word in this text as a whole word, in any of its forms?
+  function wholeTerm(text, term) {
+    return alternatives(term).some((a) => hasWord(text, a));
+  }
+
+  // Does the typed word match this text at all? Its letters anywhere in the
+  // text, or any of its forms as a whole word ("cheese" finds "Cheesy",
+  // "eggs" finds "Egg Salad", "chile" finds "Chili Crisp").
+  function matchesTerm(text, term) {
+    return text.includes(term) || wholeTerm(text, term);
+  }
+
   // Does word `w` count as the search word `p`? The same word, a plural
-  // (eggs, tomatoes, berries), or a describing form cookbook authors use:
-  // lemony, herby, tomatoey, peanutty (doubled letter), garlicky, cheesy and
-  // smoky (the "e" dropped). Other words that only start with it don't count:
-  // "eggplant", "eggless", "peanutbutter".
+  // (eggs, tomatoes, berries, leaves), a describing form cookbook authors use
+  // (lemony, herby, tomatoey, peanutty, garlicky, cheesy, smoky), or an "-ed"
+  // form (salted, spiced, charred, curried). Other words that only start with
+  // it don't count: "eggplant", "eggless", "peanutbutter".
   function wordFits(w, p) {
     if (w === p) return true;
     if (!w.startsWith(p)) {
-      // cheese -> cheesy, smoke -> smoky, berry -> berries
-      if (p.endsWith("e") && w === p.slice(0, -1) + "y") return true;
-      if (p.endsWith("y") && w === p.slice(0, -1) + "ies") return true;
+      const stem1 = p.slice(0, -1), stem2 = p.slice(0, -2);
+      if (p.endsWith("e") && w === stem1 + "y") return true;                      // cheese -> cheesy
+      if (p.endsWith("y") && (w === stem1 + "ies" || w === stem1 + "ied")) return true; // berries, curried
+      if (p.endsWith("f") && w === stem1 + "ves") return true;                    // leaf -> leaves
+      if (p.endsWith("fe") && w === stem2 + "ves") return true;                   // knife -> knives
       return false;
     }
     const rest = w.slice(p.length);
     const lastLetter = p[p.length - 1];
-    return ["s", "es", "y", "ey", "ies"].includes(rest) ||
-      rest === lastLetter + "y" ||            // peanutty
-      (lastLetter === "c" && rest === "ky");  // garlicky
+    return ["s", "es", "y", "ey", "ies", "ed"].includes(rest) ||
+      (lastLetter === "e" && rest === "d") ||       // spice -> spiced
+      rest === lastLetter + "y" ||                  // peanutty
+      rest === lastLetter + "ed" ||                 // char -> charred
+      (lastLetter === "c" && rest === "ky");        // garlicky
   }
 
   // Is `term` a whole word in `text` (both normalized)? See wordFits for
@@ -170,7 +238,7 @@
     return false;
   }
 
-  const api = { flattenRecipes, searchRecipes, listRecipes, inList, LISTS, extraTerms, _norm: norm };
+  const api = { flattenRecipes, searchRecipes, listRecipes, inList, LISTS, extraTerms, matchesTerm, SAME, _norm: norm };
   if (typeof module !== "undefined" && module.exports) {
     module.exports = api;
   } else {
