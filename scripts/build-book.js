@@ -17,6 +17,8 @@
 //                   pages is an entry; a row without pages is a heading. Rows are
 //                   transcribed exactly as printed, without the comma that separates
 //                   the text from the page numbers.
+//                   Optional when toc.tsv exists (a book with no index): the TOC
+//                   alone gives the recipes, with no keywords.
 //   overrides.json  decisions made during review:
 //                     titles:     { "printed text": "corrected text" }  (applied before anything else)
 //                                 a key "Heading › text" fixes only that sub-entry
@@ -57,6 +59,7 @@ const overrides = Object.assign(
 // index only adds keywords and the page span.
 const tocPath = path.join(dir, "toc.tsv");
 const hasToc = fs.existsSync(tocPath);
+let tocCache = null;
 
 function readJson(p) {
   return JSON.parse(fs.readFileSync(p, "utf8"));
@@ -103,7 +106,13 @@ function cleanHeading(h) {
 }
 
 // ---- 1. Read rows ----------------------------------------------------------
-const lines = fs.readFileSync(path.join(dir, "index.tsv"), "utf8").split(/\r?\n/);
+const indexPath = path.join(dir, "index.tsv");
+const hasIndex = fs.existsSync(indexPath);
+if (!hasIndex && !hasToc) {
+  console.error(`${bookId}: needs index.tsv, toc.tsv, or both.`);
+  process.exit(1);
+}
+const lines = hasIndex ? fs.readFileSync(indexPath, "utf8").split(/\r?\n/) : ["photo\tlevel\ttext\tpages"];
 const header = lines.shift().split("\t");
 const col = (name) => header.indexOf(name);
 const rows = [];
@@ -217,6 +226,7 @@ else if (groupBy === "page") recipes = groupByPage(recipeEntries);
 else recipes = groupByTitle(recipeEntries);
 
 function readToc() {
+  if (tocCache) return tocCache;
   const tl = fs.readFileSync(tocPath, "utf8").split(/\r?\n/);
   const th = tl.shift().split("\t");
   const c = (name) => th.indexOf(name);
@@ -237,6 +247,7 @@ function readToc() {
     out.push({ line: "add", photo: null, chapter: a.chapter || "", title: a.title, page: a.page });
     applied.push(`added: "${a.title}" p.${a.page}`);
   }
+  tocCache = out;
   return out;
 }
 
@@ -372,7 +383,9 @@ function buildWithToc(list) {
     // most common one if there are several). If no index span includes it,
     // use the TOC page.
     const good = [...r.spans.entries()].filter(([s]) => spanHas(s, r.tocPage)).sort((a, b) => b[1] - a[1]);
-    if (!r.spans.size) {
+    if (!r.spans.size && !hasIndex) {
+      r.page = r.tocPage;
+    } else if (!r.spans.size) {
       r.page = r.tocPage;
       tocReport.notInIndex.push(`"${r.title}" p.${r.tocPage}`);
       addFlag(`not-in-index:${norm(r.title)}`, "not in index", `"${r.title}" (TOC p.${r.tocPage}) matched no index entry, so it has no keywords and uses the TOC page.`);
@@ -608,7 +621,7 @@ const out = {
   recipes: recipes.map((r) => ({ title: r.title, page: r.page, ...(r.chapter ? { chapter: r.chapter } : {}), keywords: r.keywords }))
 };
 
-const photos = [...new Set(rows.map((r) => r.photo))];
+const photos = hasIndex ? [...new Set(rows.map((r) => r.photo))] : [...new Set(readToc().map((r) => r.photo).filter(Boolean))];
 const appliedList = [...new Set(applied)];
 const section = (title, items) => [`## ${title} (${items.length})`, ...(items.length ? items.map((x) => `- ${x}`) : ["- none"]), ""];
 const review = [
@@ -618,7 +631,7 @@ const review = [
   "",
   `- Photos: ${photos.length} (${photos.join(", ")})`,
   `- Printed rows: ${rows.length}, entries with pages: ${entries.length}`,
-  `- Grouped by: ${hasToc ? "table of contents (index matched by page)" : groupBy}`,
+  `- Grouped by: ${!hasIndex ? "table of contents only (no index)" : hasToc ? "table of contents (index matched by page)" : groupBy}`,
   `- Recipes: ${recipes.length}`,
   "",
   ...section("Errors", errors),

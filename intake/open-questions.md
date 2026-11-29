@@ -8,6 +8,7 @@ None right now.
 
 ## Answered
 
+- What the F**k Should I Make for Dinner?, the two out-of-pattern pages: cookshelf's numbers are right. Steamed Lobster with Saffron Butter is on 52 and Salmon with Honey and Soy is on 100.
 - Cook This Book, the "Zhoozh It!" sauces and toppings: yes, they're their own recipes. The 33 the index names (Kimchi Ranch, Chile Crisp, Lemony Yog, Craggy Croutons, and so on) are added with `add` in `intake/cook-this-book/overrides.json`, in a "Zhoozh It!" chapter at their index pages. The book now has 128 recipes.
 - In Bibi's Kitchen, grandmothers' names in titles: no change. Titles keep the index's form without the "Ma ___'s" ("Kicha (Eritrean Flatbreads)", not "Ma Gehennet's Kicha"), apart from Ma Vicky's Famous Lasagna, which the index prints that way.
 

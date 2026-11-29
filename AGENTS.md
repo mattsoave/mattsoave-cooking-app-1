@@ -35,7 +35,8 @@ needs is in this file; it doesn't rely on anyone's personal steering.
 One folder per book, `intake/<book-id>/`:
 
 - `book.json`: `{ id, title, author?, source, groupBy? }`.
-- `index.tsv`: one row per printed index line, in order. Columns `photo`,
+- `index.tsv`: one row per printed index line, in order (optional when the book
+  has no index; see below). Columns `photo`,
   `level`, `text`, `pages`.
 - `toc.tsv` (optional): one row per TOC entry. Columns `photo`, `chapter`,
   `title`, `page` (the start page).
@@ -122,6 +123,11 @@ node scripts/build-book.js <book-id> --write    # replace the book in data/recip
 
 How the script decides what's a recipe:
 
+- **With `toc.tsv` and no `index.tsv`:** for a book with no index. The TOC
+  alone gives the titles, chapters, and pages, with no keywords. Set
+  `"source": "toc"`. If the book has no printed contents either, a recipe list
+  from a site like cookshelf.app can stand in (screenshots go in the photo
+  folder like any photo); say where it came from in the book's `notes.md`.
 - **With `toc.tsv`:** the TOC is the list of recipes and the source of titles,
   chapters, and start pages. An index entry printed with a TOC title (or the
   title minus its parenthetical) goes to that recipe; if its page span doesn't
