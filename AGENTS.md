@@ -51,8 +51,11 @@ public repo). They aren't backed up anywhere else.
 
 Photos often arrive as a Google Drive zip
 (`drive-download-*.zip`) dropped into the book's folder, or straight into
-`source-photos/` with the zip's name given in chat. Unzip it into that same
-folder without overwriting (`unzip -n`), check that every file in the zip is
+`source-photos/` with the zip's name given in chat. A zip in `source-photos/`
+with no book named is a new book: find the cover photo, make the book's id
+from its title, and unzip into `source-photos/<book-id>/`. Otherwise unzip it
+into the folder it was dropped in. Don't overwrite (`unzip -n`; on Windows,
+`Expand-Archive` into an empty folder), check that every file in the zip is
 there, then delete the zip. Drive zips list files out of order; the filenames
 still sort into page order.
 
@@ -78,6 +81,13 @@ bulk.
   book's photos at once. Rotate the original in place with `sips -r 90|180|270`
   (degrees clockwise), then make the reading copy. Note which photos were
   rotated in the book's `notes.md`.
+- **On Windows** there's no `sips` or `unzip`. In PowerShell, use
+  `Expand-Archive` to unzip, and `System.Drawing` (`Add-Type -A System.Drawing`)
+  to make downsized reading copies: load with `[Drawing.Image]::FromFile`,
+  draw onto a smaller `Drawing.Bitmap`, and save as JPEG. Rotate with
+  `$img.RotateFlip('Rotate90FlipNone')` (or `Rotate180`, `Rotate270`) and save
+  over the original. PowerShell reports git's normal progress output as an
+  error; check the text, not the exit code.
 - **Index rows, exactly as printed:**
   - `level` is the indent: 0 flush left, 1 indented once, 2 twice. A row with
     no pages is a heading; a row with pages is an entry.
@@ -97,7 +107,10 @@ bulk.
   parenthetical that only repeats the title ("BRIAMI (briami)" is "Briami").
   `chapter` is the chapter name from the main contents page.
 - Both the TOC and the index get photographed for every book. The agent decides
-  whether the TOC is useful: skip it if it lists only chapters.
+  whether the TOC is useful. When the main contents page lists only chapters,
+  check whether each chapter's opening page lists its recipes (In Bibi's
+  Kitchen does); if so, those pages are the TOC, with the chapter name from the
+  main contents page. Otherwise use `chapters.tsv`, or skip the TOC.
 
 ## Building a book
 
@@ -128,6 +141,10 @@ How the script decides what's a recipe:
     any of them ("Tenkasu › about, 117, 149") is dropped.
   - A capitalized entry naming a dish that isn't the recipe's title ("Zaru
     Soba" in Cold Soba Variations) becomes a keyword.
+  - People ("Vicky, Ma", "Winfrey, Oprah") aren't guessed in this mode. A
+    person whose name shares a word with a title attaches to that recipe ("Ma"
+    put every grandmother on Ma Vicky's Famous Lasagna), so put every person
+    the index lists in `exclude`.
 - **Without a TOC, `groupBy: "title"` (default):** one recipe per
   (title + page). For indexes that print each recipe under the same name
   everywhere (the Greek book).
