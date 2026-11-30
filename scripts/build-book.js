@@ -653,6 +653,22 @@ const out = {
   recipes: recipes.map((r) => ({ title: r.title, page: r.page, ...(r.chapter ? { chapter: r.chapter } : {}), keywords: r.keywords }))
 };
 
+// Notes in data/additions.json are keyed by book id + title, so a rebuild that
+// retitles or drops a recipe leaves its notes attached to nothing. List them,
+// with the new recipe on the same page as a likely rename.
+const orphanedNotes = [];
+{
+  const addPath = path.join(ROOT, "data", "additions.json");
+  if (fs.existsSync(addPath)) {
+    const titles = new Set(recipes.map((r) => r.title));
+    for (const [key, e] of Object.entries(readJson(addPath).recipes || {})) {
+      if (e.cookbookId !== book.id || titles.has(e.title)) continue;
+      const samePage = recipes.filter((r) => String(r.page) === String(e.page)).map((r) => `"${r.title}"`);
+      orphanedNotes.push(`\`${key}\` (p. ${e.page})` + (samePage.length ? `: same page now has ${samePage.join(", ")}` : ": no recipe on that page now"));
+    }
+  }
+}
+
 const photos = hasIndex ? [...new Set(rows.map((r) => r.photo))] : [...new Set(readToc().map((r) => r.photo).filter(Boolean))];
 const appliedList = [...new Set(applied)];
 const section = (title, items) => [`## ${title} (${items.length})`, ...(items.length ? items.map((x) => `- ${x}`) : ["- none"]), ""];
@@ -674,6 +690,7 @@ const review = [
         ...section("Index entries matching no TOC recipe (dropped: notes, gear, people, components)", tocReport.unmatched)
       ]
     : section("Excluded automatically (add to \"keep\" to include)", autoExcluded)),
+  ...section("Notes left without a recipe (rename the key and title in data/additions.json)", orphanedNotes),
   ...section("Overrides applied", appliedList),
   ...(groupBy === "page" ? section("Titles built from a heading or an inverted entry (spot-check)", derivedTitles) : []),
   ...section("Carry-overs between photos", info)
@@ -683,6 +700,7 @@ fs.writeFileSync(path.join(dir, "review.md"), review);
 console.log(`${book.title}: ${rows.length} rows -> ${entries.length} entries -> ${recipes.length} recipes`);
 console.log(`errors: ${errors.length}, open flags: ${flags.length}, auto-excluded: ${autoExcluded.length}, overrides applied: ${appliedList.length}`);
 console.log(`review: ${path.relative(ROOT, path.join(dir, "review.md"))}`);
+if (orphanedNotes.length) console.log(`warning: ${orphanedNotes.length} note(s) in data/additions.json would have no recipe; see review.md`);
 
 if (doCompare) compare(out);
 if (doWrite) {

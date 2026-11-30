@@ -285,8 +285,12 @@ search for a full one. The list resets on reload.
   that browser. Uninstalling the app or clearing site data erases them, so
   export first.
 - **Key:** `<cookbook id>::<recipe title>`. A rebuild that retitles a recipe
-  orphans its additions; `node scripts/import-notes.js --check` lists those.
-  Fix by renaming the key (and `title`) in `additions.json`.
+  orphans its additions. The build script warns and lists them in
+  `review.md` ("Notes left without a recipe", with the recipe now on the same
+  page as the likely new title); `node scripts/import-notes.js --check` lists
+  them for every book. Fix by renaming the key (and `title`) in
+  `additions.json`. A phone that still holds a copy under the old title can
+  bring the old key back on its next export; `--check` catches that too.
 - **A phone's copy holds the recipe's full state**, not a diff. Clearing
   everything on a recipe imports as an empty record.
 - **The rules** (all logic in `notes.js`, no DOM, tested in
