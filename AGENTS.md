@@ -250,6 +250,14 @@ two.
 - `app.js` is the shell: load, render, highlight, recipe detail, export,
   service worker.
 
+## App notes
+
+The icon next to the app title opens an "App notes" sheet, a scratch pad for
+ideas about changing the app. It saves as the user types (`localStorage`,
+`cooking.appNotes`), on that phone only: it isn't exported, imported, or
+committed. Copy puts the text on the clipboard so the user can paste it to
+their agent; Clear empties it after a confirm.
+
 ## My notes (the users' additions to a recipe)
 
 Tapping a recipe opens a detail screen where the user marks it as a favorite

@@ -1,5 +1,5 @@
 // Cookbook Recipe Finder - app shell. Bump VERSION with CACHE in sw.js on release.
-const VERSION = "31";
+const VERSION = "32";
 
 const $ = (id) => document.getElementById(id);
 const els = {
@@ -508,6 +508,68 @@ els.dlg.addEventListener("close", () => {
 });
 window.addEventListener("popstate", () => {
   if (els.dlg.open) els.dlg.close();
+});
+
+// ---- App notes: ideas for changing the app, kept on this phone only ----
+
+const APP_NOTES_KEY = "cooking.appNotes";
+const an = {
+  dlg: $("app-notes"),
+  open: $("app-notes-open"),
+  close: $("an-close"),
+  text: $("an-text"),
+  copy: $("an-copy"),
+  clear: $("an-clear"),
+  status: $("an-status")
+};
+let anStatusTimer = 0;
+
+function anSay(msg) {
+  an.status.textContent = msg;
+  clearTimeout(anStatusTimer);
+  anStatusTimer = setTimeout(() => { an.status.textContent = ""; }, 2500);
+}
+function anSave() {
+  localStorage.setItem(APP_NOTES_KEY, an.text.value);
+}
+
+an.open.addEventListener("click", () => {
+  an.text.value = localStorage.getItem(APP_NOTES_KEY) || "";
+  an.status.textContent = "";
+  history.pushState({ appNotes: true }, "");
+  an.dlg.showModal();
+});
+an.close.addEventListener("click", () => an.dlg.close());
+// Tapping the dimmed area outside the sheet closes it.
+an.dlg.addEventListener("click", (e) => { if (e.target === an.dlg) an.dlg.close(); });
+an.dlg.addEventListener("close", () => {
+  anSave();
+  if (history.state && history.state.appNotes) history.back();
+});
+window.addEventListener("popstate", () => {
+  if (an.dlg.open) an.dlg.close();
+});
+an.text.addEventListener("input", anSave);
+
+an.copy.addEventListener("click", async () => {
+  const t = an.text.value;
+  if (!t.trim()) { anSay("Nothing to copy."); return; }
+  try {
+    await navigator.clipboard.writeText(t);
+  } catch (e) {
+    // Older browsers, or clipboard access refused: copy the selection instead.
+    an.text.select();
+    if (!document.execCommand("copy")) { anSay("Couldn't copy. Select the text and copy it."); return; }
+  }
+  anSay("Copied.");
+});
+
+an.clear.addEventListener("click", () => {
+  if (!an.text.value) return;
+  if (!confirm("Clear all app notes? This can't be undone.")) return;
+  an.text.value = "";
+  anSave();
+  anSay("Cleared.");
 });
 
 // ---- Wiring ----

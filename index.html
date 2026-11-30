@@ -67,6 +67,15 @@
       margin-bottom: 10px;
     }
     h1 { font-size: 1.15rem; margin: 0; font-weight: 650; }
+    .title-left { display: flex; align-items: center; gap: 4px; min-width: 0; }
+    .icon-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 34px; height: 34px; padding: 0; margin: -6px 0;
+      background: none; border: none; border-radius: 999px;
+      color: var(--muted); cursor: pointer;
+    }
+    .icon-btn:hover, .icon-btn:focus-visible { background: var(--surface-2); color: var(--text); }
+    .icon-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
     .version { font-size: 0.72rem; color: var(--muted); }
     .search-wrap { position: relative; }
     #search {
@@ -216,7 +225,25 @@
     .want-mark { color: var(--accent); margin-right: 4px; }
     .want-btn svg { fill: none; }
     .want-btn[aria-pressed="true"] svg { fill: currentColor; }
-    #d-close {
+    /* App notes: a sheet from the bottom of the screen */
+    dialog#app-notes {
+      width: 100%; max-width: 680px; margin: auto auto 0; padding: 0; border: none;
+      border-radius: var(--radius) var(--radius) 0 0; corner-shape: var(--corner);
+      background: var(--bg); color: var(--text); box-shadow: var(--shadow);
+    }
+    dialog#app-notes::backdrop { background: rgba(0, 0, 0, 0.4); }
+    .an-sheet { padding: 12px 16px max(20px, env(safe-area-inset-bottom)); }
+    #an-title { font-size: 1.1rem; margin: 0; }
+    .an-hint { font-size: 0.82rem; color: var(--muted); margin: 2px 0 10px; }
+    #an-text {
+      display: block; width: 100%; min-height: 180px; max-height: 55vh; resize: vertical;
+      font: inherit; font-size: 1rem; padding: 10px 12px; margin-bottom: 12px;
+      border: 1px solid var(--border); border-radius: var(--radius-sm); corner-shape: var(--corner);
+      background: var(--surface); color: var(--text); outline: none;
+    }
+    #an-text:focus { border-color: var(--accent); }
+    .an-status { font-size: 0.82rem; color: var(--muted); }
+    #d-close, .x-btn {
       font-size: 1.6rem; line-height: 1; padding: 4px 10px;
       background: none; border: none; color: var(--muted); cursor: pointer;
     }
@@ -266,7 +293,12 @@
 <body>
   <header>
     <div class="title-row">
-      <h1>Cookbook Recipe Finder</h1>
+      <div class="title-left">
+        <h1>Cookbook Recipe Finder</h1>
+        <button id="app-notes-open" class="icon-btn" aria-label="App notes" title="App notes">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h5"/></svg>
+        </button>
+      </div>
       <span class="version" id="version"></span>
     </div>
     <div class="search-wrap">
@@ -357,6 +389,22 @@
       </section>
 
       <div id="d-status"></div>
+    </div>
+  </dialog>
+
+  <dialog id="app-notes" aria-labelledby="an-title">
+    <div class="an-sheet">
+      <div class="sheet-head">
+        <h2 id="an-title">App notes</h2>
+        <button id="an-close" class="x-btn" aria-label="Close">&times;</button>
+      </div>
+      <p class="an-hint">Ideas for changing the app. Saved on this phone as you type.</p>
+      <textarea id="an-text" rows="10" placeholder="What would you change about the app?"></textarea>
+      <div class="actions">
+        <button class="btn" id="an-copy">Copy</button>
+        <button class="btn secondary" id="an-clear">Clear</button>
+        <span class="an-status" id="an-status" aria-live="polite"></span>
+      </div>
     </div>
   </dialog>
 
