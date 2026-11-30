@@ -100,7 +100,8 @@ bulk.
     on to the next photo.** A sub-entry list can continue across a column or
     photo break; keep its level and don't invent a heading. The script carries
     the last heading over and lists each carry-over between photos in
-    `review.md`.
+    `review.md`. So skip a repeated heading printed at the break ("Beef
+    (cont.)"), and skip "see also" lines that have no page.
   - Copy printed typos as they are and fix them in `overrides.json`, so the fix
     is visible.
 - **Capitalization:** keep a title's capitalization as its source prints it
@@ -192,7 +193,10 @@ vinegar" as well as "vinegar").
   belongs to or its own section. Don't ask again.
 - `keywords`: `{ "title": ["keyword", ...] }`, extra keywords for a recipe,
   such as the names of variations the index doesn't list.
-- `exclude`: titles or index text that aren't recipes.
+- `exclude`: titles or index text that aren't recipes. With `toc.tsv`, it
+  matches an entry's printed text only ("shredding, for soups and stews"),
+  not a "Heading › text" key, and drops every entry printed that way. Use it
+  for cooking notes that would add a wrong keyword to a recipe on that page.
 - `excludeChapters`: TOC chapters to leave out entirely.
 - `keep`: undo an automatic non-recipe guess.
 - `reviewed`: flag keys from `review.md` that have been checked.

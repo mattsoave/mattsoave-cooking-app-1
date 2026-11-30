@@ -1,0 +1,165 @@
+{
+  "titles": {
+    "Curried dishes › Curried Chicken Soup": "Curried Chickpea Soup"
+  },
+  "pages": {
+    "Old-Fashioned Chicken and Dumplings": "28",
+    "Braised Brisket and Onions": "56",
+    "White Chicken Chili": "72",
+    "Chicken Divan": "96",
+    "Big-Batch Bolognese Sauce": "110",
+    "Ratatouille": "126"
+  },
+  "add": [
+    {
+      "chapter": "Soups and Stews",
+      "title": "Buttery Croutons",
+      "page": 19
+    },
+    {
+      "chapter": "Soups and Stews",
+      "title": "Saffron Rouille",
+      "page": 30
+    },
+    {
+      "chapter": "Soups and Stews",
+      "title": "Garlic Toasts",
+      "page": 39
+    },
+    {
+      "chapter": "Soups and Stews",
+      "title": "Easy White Rice",
+      "page": 41
+    },
+    {
+      "chapter": "Braises",
+      "title": "Easy Mashed Potatoes",
+      "page": 52
+    },
+    {
+      "chapter": "Braises",
+      "title": "Quick Polenta",
+      "page": 57
+    },
+    {
+      "chapter": "Chilis and Barbecue Favorites",
+      "title": "No-Cook Pantry Barbecue Sauce",
+      "page": 83
+    },
+    {
+      "chapter": "Casseroles",
+      "title": "Homemade Mashed Potato Topping",
+      "page": 88
+    },
+    {
+      "chapter": "Casseroles",
+      "title": "Easy Poached Chicken",
+      "page": 93
+    },
+    {
+      "chapter": "Casseroles",
+      "title": "Toasted Bread Crumbs",
+      "page": 100
+    },
+    {
+      "chapter": "Casseroles",
+      "title": "Gingery Fruit Salad",
+      "page": 103
+    },
+    {
+      "chapter": "Pasta Sauces",
+      "title": "Cheese Toasties",
+      "page": 120
+    }
+  ],
+  "exclude": [
+    "shredding, for soups and stews",
+    "paste",
+    "best slow-cooker cuts",
+    "best beef cuts for",
+    "cooking chicken in",
+    "slow-cooking, tips for",
+    "Peelers, Vegetable, rating of",
+    "vegetable peeler"
+  ],
+  "reviewed": [
+    "spans:chicken curry in a hurry",
+    "spans:chicken with white wine, tarragon, and cream",
+    "spans:curried chicken breasts",
+    "spans:balsamic-braised chicken with swiss chard",
+    "spans:moroccan beef chili with chickpeas and raisins",
+    "spans:smoky sausage and bean chili",
+    "spans:beginner's pulled pork",
+    "spans:chicken, tomato, and olive sauce",
+    "spans:garden vegetable sauce with chickpeas",
+    "spans:chicken and broccoli sauce",
+    "spans:classic marinara sauce",
+    "spans:orange-glazed carrots",
+    "spans:parmesan risotto"
+  ],
+  "keywords": {
+    "French Onion Soup": [
+      "easy prep"
+    ],
+    "Thai-Style Chicken Soup": [
+      "easy prep"
+    ],
+    "Old-Fashioned Beef and Noodle Soup": [
+      "easy prep"
+    ],
+    "Japanese Pork and Ramen Soup": [
+      "easy prep"
+    ],
+    "Curried Chickpea Soup": [
+      "easy prep"
+    ],
+    "Chicken Curry in a Hurry": [
+      "easy prep"
+    ],
+    "Bachelor Beef Stew": [
+      "easy prep"
+    ],
+    "Red Lentil Stew": [
+      "easy prep"
+    ],
+    "Curried Chicken Breasts": [
+      "easy prep"
+    ],
+    "Aloha Pork Chops": [
+      "easy prep"
+    ],
+    "Smoky Sausage and Bean Chili": [
+      "easy prep"
+    ],
+    "Beginner's Pulled Pork": [
+      "easy prep"
+    ],
+    "Easy Barbecued Ribs": [
+      "easy prep"
+    ],
+    "Jerk Chicken": [
+      "easy prep"
+    ],
+    "Old-Fashioned Tamale Pie": [
+      "easy prep"
+    ],
+    "Chicken, Tomato, and Olive Sauce": [
+      "easy prep"
+    ],
+    "Chicken and Broccoli Sauce": [
+      "easy prep"
+    ],
+    "Orange-Glazed Carrots": [
+      "easy prep"
+    ],
+    "Cider-Braised Squash Puree": [
+      "easy prep"
+    ],
+    "Barbecued Beans": [
+      "easy prep"
+    ],
+    "Easy Polenta": [
+      "easy prep"
+    ]
+  }
+}
