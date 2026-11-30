@@ -199,6 +199,13 @@ vinegar" as well as "vinegar").
   such as the names of variations the index doesn't list, or a label the
   TOC prints next to recipes ("EASY PREP" in Slow Cooker Revolution became
   the keyword "easy prep").
+- `pageShift`: `{ "from": 114, "by": -2 }`, for an index whose page numbers
+  are off by a fixed amount from some page on (Magnificent Meals in a Bowl).
+  Every index page at or after `from` moves by `by`. Confirm where the shift
+  starts with the user before relying on it.
+- `indexPages`: `{ "text" or "Heading › text": "pages" }`, the corrected pages
+  for one index line, as they should have been printed. It replaces the
+  printed pages and isn't shifted by `pageShift`.
 - `exclude`: titles or index text that aren't recipes. With `toc.tsv`, it
   matches an entry's printed text only ("shredding, for soups and stews"),
   not a "Heading › text" key, and drops every entry printed that way. Use it

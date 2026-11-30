@@ -1,0 +1,430 @@
+{
+  "titles": {
+    "Mixed Fruit Smoothie Bowls": "Mixed Fruit Smoothie Bowl",
+    "Greens & Pineapple Smoothie Bowls": "Greens & Pineapple Smoothie Bowl",
+    "Orange-Peach Smoothie Bowls": "Orange-Peach Smoothie Bowl",
+    "PB & Banana Smoothie Bowls": "PB & Banana Smoothie Bowl"
+  },
+  "pages": {},
+  "add": [
+    {
+      "chapter": "Combo Salads",
+      "title": "Asian Ginger Vinaigrette",
+      "page": 48
+    },
+    {
+      "chapter": "Pasta & Noodles",
+      "title": "Avocado Coconut-Lime Dressing",
+      "page": 86
+    },
+    {
+      "chapter": "Breakfast",
+      "title": "Bacon-Maple Vinaigrette",
+      "page": 20
+    },
+    {
+      "chapter": "Combo Salads",
+      "title": "Bacon-Poppy Seed Dressing",
+      "page": 54
+    },
+    {
+      "chapter": "All-Green Salads",
+      "title": "Balsamic Vinaigrette",
+      "page": 74
+    },
+    {
+      "chapter": "All-Green Salads",
+      "title": "Balsamic-Herb Vinaigrette",
+      "page": 68
+    },
+    {
+      "chapter": "All-Green Salads",
+      "title": "Basil Vinaigrette",
+      "page": 64
+    },
+    {
+      "chapter": "All-Green Salads",
+      "title": "Blueberry Dressing",
+      "page": 71
+    },
+    {
+      "chapter": "Grain Bowls",
+      "title": "Buttermilk Dressing",
+      "page": 102
+    },
+    {
+      "chapter": "Combo Salads",
+      "title": "Caesar Dressing",
+      "page": 55
+    },
+    {
+      "chapter": "Rice Bowls",
+      "title": "Cheese Sauce",
+      "page": 136
+    },
+    {
+      "chapter": "Combo Salads",
+      "title": "Chipotle-Lime Vinaigrette",
+      "page": 46
+    },
+    {
+      "chapter": "Combo Salads",
+      "title": "Classic Blue Cheese Dressing",
+      "page": 43
+    },
+    {
+      "chapter": "Combo Salads",
+      "title": "Cowboy Dressing",
+      "page": 32
+    },
+    {
+      "chapter": "Combo Salads",
+      "title": "Creamy Avocado Dressing",
+      "page": 52
+    },
+    {
+      "chapter": "Combo Salads",
+      "title": "Creamy Buttermilk Dressing",
+      "page": 38
+    },
+    {
+      "chapter": "Breakfast",
+      "title": "Creamy Dijonnaise",
+      "page": 18
+    },
+    {
+      "chapter": "Pasta & Noodles",
+      "title": "Creamy Oregano Dressing",
+      "page": 80
+    },
+    {
+      "chapter": "Combo Salads",
+      "title": "Creamy Parmesan Dressing",
+      "page": 50
+    },
+    {
+      "chapter": "Grain Bowls",
+      "title": "Creamy Pesto Sauce",
+      "page": 116
+    },
+    {
+      "chapter": "Combo Salads",
+      "title": "Creamy Russian Dressing",
+      "page": 33
+    },
+    {
+      "chapter": "Combo Salads",
+      "title": "Creamy Taco Dressing",
+      "page": 26
+    },
+    {
+      "chapter": "Pasta & Noodles",
+      "title": "Creamy Tarragon Dressing",
+      "page": 84
+    },
+    {
+      "chapter": "Grain Bowls",
+      "title": "Dijon Vinaigrette",
+      "page": 98
+    },
+    {
+      "chapter": "Combo Salads",
+      "title": "Easy Blue Cheese Dressing",
+      "page": 42
+    },
+    {
+      "chapter": "Combo Salads",
+      "title": "French Dressing",
+      "page": 27
+    },
+    {
+      "chapter": "Combo Salads",
+      "title": "Garlic Vinaigrette",
+      "page": 40
+    },
+    {
+      "chapter": "Grain Bowls",
+      "title": "Green Goddess Dressing",
+      "page": 104
+    },
+    {
+      "chapter": "Combo Salads",
+      "title": "Herbed Buttermilk Dressing",
+      "page": 56
+    },
+    {
+      "chapter": "Combo Salads",
+      "title": "Honey-Mustard Dressing",
+      "page": 28
+    },
+    {
+      "chapter": "Combo Salads",
+      "title": "Honey-Mustard Vinaigrette",
+      "page": 36
+    },
+    {
+      "chapter": "Combo Salads",
+      "title": "Italian Dressing",
+      "page": 39
+    },
+    {
+      "chapter": "Pasta & Noodles",
+      "title": "Italian Vinaigrette",
+      "page": 82
+    },
+    {
+      "chapter": "All-Green Salads",
+      "title": "Kale Pesto",
+      "page": 78
+    },
+    {
+      "chapter": "Combo Salads",
+      "title": "Lemon Vinaigrette",
+      "page": 49
+    },
+    {
+      "chapter": "Combo Salads",
+      "title": "Light Creamy Dressing",
+      "page": 55
+    },
+    {
+      "chapter": "Combo Salads",
+      "title": "Lime & Cilantro Vinaigrette",
+      "page": 30
+    },
+    {
+      "chapter": "All-Green Salads",
+      "title": "Maple-Balsamic Vinaigrette",
+      "page": 72
+    },
+    {
+      "chapter": "Rice Bowls",
+      "title": "Pineapple Sauce",
+      "page": 122
+    },
+    {
+      "chapter": "Combo Salads",
+      "title": "Ranch Dressing",
+      "page": 37
+    },
+    {
+      "chapter": "Combo Salads",
+      "title": "Raspberry Vinaigrette",
+      "page": 23
+    },
+    {
+      "chapter": "Combo Salads",
+      "title": "Red Wine Vinaigrette",
+      "page": 24
+    },
+    {
+      "chapter": "All-Green Salads",
+      "title": "Salsa-Style Dressing",
+      "page": 76
+    },
+    {
+      "chapter": "Rice Bowls",
+      "title": "Special Sauce",
+      "page": 134
+    },
+    {
+      "chapter": "Grain Bowls",
+      "title": "Spicy Lemon Vinaigrette",
+      "page": 114
+    },
+    {
+      "chapter": "Pasta & Noodles",
+      "title": "Sriracha-Honey Vinaigrette",
+      "page": 88
+    },
+    {
+      "chapter": "Pasta & Noodles",
+      "title": "Sweet & Sour Dressing",
+      "page": 85
+    },
+    {
+      "chapter": "All-Green Salads",
+      "title": "Sweet Poppy Seed Dressing",
+      "page": 66
+    },
+    {
+      "chapter": "Grain Bowls",
+      "title": "Tahini Sauce",
+      "page": 106
+    },
+    {
+      "chapter": "Rice Bowls",
+      "title": "Tahini-Lime Dressing",
+      "page": 126
+    },
+    {
+      "chapter": "Rice Bowls",
+      "title": "Tangerine Dressing",
+      "page": 128
+    },
+    {
+      "chapter": "Combo Salads",
+      "title": "Thousand Island Dressing",
+      "page": 29
+    },
+    {
+      "chapter": "All-Green Salads",
+      "title": "Western Dressing",
+      "page": 76
+    },
+    {
+      "chapter": "Grain Bowls",
+      "title": "White Wine Vinaigrette",
+      "page": 111
+    },
+    {
+      "chapter": "Rice Bowls",
+      "title": "Whole Lemon Dressing",
+      "page": 118
+    }
+  ],
+  "keywords": {
+    "Autumn Fruit & Greens": [
+      "vegetarian"
+    ],
+    "Black-Eyed Peas & Rice": [
+      "vegetarian"
+    ],
+    "Cabbage, Eggs & Lo Mein": [
+      "vegetarian"
+    ],
+    "Chocolate Toasted Quinoa": [
+      "vegetarian"
+    ],
+    "Chopped Veggie Bliss": [
+      "vegetarian"
+    ],
+    "Cozy Warm Chia": [
+      "vegetarian"
+    ],
+    "Crispy Tofu & Rice": [
+      "vegetarian"
+    ],
+    "Cumin Hummus": [
+      "vegan",
+      "vegetarian"
+    ],
+    "Easy Turmeric Oatmeal": [
+      "vegetarian"
+    ],
+    "Egg Salad with Kale Pesto": [
+      "vegetarian"
+    ],
+    "Green Bean-Basil Combo": [
+      "vegetarian"
+    ],
+    "Green Goddess & Farro": [
+      "vegetarian"
+    ],
+    "Greens & Pineapple Smoothie Bowl": [
+      "vegetarian"
+    ],
+    "Grilled Corn & Jicama Salad": [
+      "vegan",
+      "vegetarian"
+    ],
+    "Grilled Romaine & Veggies": [
+      "vegan",
+      "vegetarian"
+    ],
+    "Homemade Pita Chips": [
+      "vegan",
+      "vegetarian"
+    ],
+    "Huevos Rancheros Salad": [
+      "vegetarian"
+    ],
+    "Kale Chips": [
+      "vegan",
+      "vegetarian"
+    ],
+    "Kale Pesto": [
+      "vegetarian"
+    ],
+    "Kale-Blueberry Combo": [
+      "vegetarian"
+    ],
+    "Mango, Black Beans & Rice": [
+      "vegan",
+      "vegetarian"
+    ],
+    "Mixed Fruit Smoothie Bowl": [
+      "vegetarian"
+    ],
+    "Orange-Peach Smoothie Bowl": [
+      "vegetarian"
+    ],
+    "PB & Banana Smoothie Bowl": [
+      "vegetarian"
+    ],
+    "Power Salad": [
+      "vegan",
+      "vegetarian"
+    ],
+    "Quick Greek Rice Bowls": [
+      "vegetarian"
+    ],
+    "Quick-Pickled Carrots": [
+      "vegan",
+      "vegetarian"
+    ],
+    "Salad in a Jar": [
+      "vegan",
+      "vegetarian"
+    ],
+    "Spinach, Squash & Brown Rice": [
+      "vegetarian"
+    ],
+    "Steel-Cut PB&J": [
+      "vegetarian"
+    ],
+    "Sweet & Crunchy Sprouts Slaw": [
+      "vegetarian"
+    ],
+    "Sweet & Salty Chickpeas": [
+      "vegan",
+      "vegetarian"
+    ],
+    "Sweet Fried Plantains": [
+      "vegan",
+      "vegetarian"
+    ],
+    "Vegan Burrito Bowls": [
+      "vegan",
+      "vegetarian"
+    ],
+    "Veggies & Brown Rice": [
+      "vegan",
+      "vegetarian"
+    ],
+    "Pesto, Greens & Grains": [
+      "pesto",
+      "basil"
+    ],
+    "Sweet Potato & Farro": [
+      "sweet potatoes",
+      "farro"
+    ]
+  },
+  "exclude": [],
+  "reviewed": [
+    "index-page:quick greek rice bowls:117",
+    "spans:strawberry-avocado greens",
+    "not-in-index:sweet potato & farro",
+    "not-in-index:pesto, greens & grains"
+  ],
+  "pageShift": {
+    "from": 114,
+    "by": -2
+  },
+  "indexPages": {
+    "sauces and dressings › Creamy Pesto Sauce": "116–17",
+    "basil": "64–65, 74, 116–17",
+    "pesto": "78, 116–17"
+  }
+}

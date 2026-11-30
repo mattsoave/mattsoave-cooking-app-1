@@ -26,6 +26,10 @@
 //                     pages:      { "title": "page" }   corrected or display page
 //                     add:        [ { chapter, title, page } ]  (with toc.tsv) recipes the TOC doesn't list
 //                     keywords:   { "title": ["keyword", ...] }  extra keywords the index doesn't give
+//                     pageShift:  { "from": 114, "by": -2 }  index pages printed off by a fixed amount
+//                                 from some page on; shifts every index page >= from
+//                     indexPages: { "text" | "Heading › text": "pages" }  corrected pages for one
+//                                 index line (as printed, before pageShift; not shifted)
 //                     exclude:    [ "text or title", ... ]  non-recipes
 //                     keep:       [ "text or title", ... ]  undo an automatic exclusion
 //                     reviewed:   [ "flag key", ... ]       silence a flag after checking it
@@ -49,7 +53,7 @@ const dir = path.join(ROOT, "intake", bookId);
 const book = readJson(path.join(dir, "book.json"));
 const groupBy = book.groupBy || "title";
 const overrides = Object.assign(
-  { titles: {}, pageTitles: {}, pages: {}, keywords: {}, exclude: [], excludeChapters: [], keep: [], reviewed: [] },
+  { titles: {}, pageTitles: {}, pages: {}, keywords: {}, indexPages: {}, pageShift: null, exclude: [], excludeChapters: [], keep: [], reviewed: [] },
   fs.existsSync(path.join(dir, "overrides.json")) ? readJson(path.join(dir, "overrides.json")) : {}
 );
 
@@ -100,6 +104,25 @@ function parsePages(raw) {
   return lo === hi ? lo : `${lo}-${hi}`;
 }
 
+// pageShift: "114–15, 124" with { from: 114, by: -2 } -> "112-113, 122".
+// Short ranges are expanded first so the shift can't misread them.
+function shiftPages(raw, shift) {
+  const s = (raw || "").replace(/[–—]/g, "-").trim();
+  if (!s || !shift) return raw;
+  const out = [];
+  for (const part of s.split(",")) {
+    const m = part.trim().match(/^(\d+)(?:-(\d+))?$/);
+    if (!m) return raw; // parsePages reports it
+    let a = Number(m[1]);
+    let b = m[2];
+    if (b && b.length < m[1].length) b = m[1].slice(0, m[1].length - b.length) + b;
+    b = b ? Number(b) : null;
+    const sh = (n) => (n >= shift.from ? n + shift.by : n);
+    out.push(b == null ? String(sh(a)) : `${sh(a)}-${sh(b)}`);
+  }
+  return out.join(", ");
+}
+
 // Headings become keywords: "Cheese. See also Parmesan; Pecorino" -> "cheese",
 // "Artichoke(s)" -> "artichoke".
 function cleanHeading(h) {
@@ -118,6 +141,9 @@ const header = lines.shift().split("\t");
 const col = (name) => header.indexOf(name);
 const rows = [];
 const errors = [];
+const pageNotes = []; // indexPages / pageShift, reported under "Overrides applied"
+let lastHeading = null;
+let shiftedCount = 0;
 lines.forEach((line, i) => {
   if (!line.trim()) return;
   const f = line.split("\t");
@@ -129,6 +155,17 @@ lines.forEach((line, i) => {
     pagesRaw: (f[col("pages")] || "").trim()
   };
   if (overrides.titles[row.text]) row.text = overrides.titles[row.text];
+  if (row.level === 0) lastHeading = cleanHeading(row.text);
+  const ipKey = row.level > 0 && lastHeading ? `${lastHeading} › ${row.text}` : null;
+  const fixed = (ipKey && overrides.indexPages[ipKey]) || overrides.indexPages[row.text];
+  if (fixed != null) {
+    if (String(fixed) !== row.pagesRaw) pageNotes.push(`index pages: "${ipKey || row.text}" ${row.pagesRaw} -> ${fixed}`);
+    row.pagesRaw = String(fixed);
+  } else if (overrides.pageShift && row.pagesRaw) {
+    const shifted = shiftPages(row.pagesRaw, overrides.pageShift);
+    if (shifted !== row.pagesRaw) shiftedCount++;
+    row.pagesRaw = shifted;
+  }
   if (!Number.isInteger(row.level) || row.level < 0) errors.push(`line ${row.line}: bad level "${f[col("level")]}"`);
   if (!row.text) errors.push(`line ${row.line}: empty text`);
   if (row.pagesRaw && parsePages(row.pagesRaw) === undefined) errors.push(`line ${row.line}: can't read pages "${row.pagesRaw}"`);
@@ -185,6 +222,8 @@ const exclude = new Set(overrides.exclude.map(norm));
 const keep = new Set(overrides.keep.map(norm));
 const reviewed = new Set(overrides.reviewed);
 const applied = titleOverridesUsed.map((t) => `title: "${t}" -> "${overrides.titles[t]}"`);
+if (shiftedCount) applied.push(`page shift: ${shiftedCount} index lines with pages from ${overrides.pageShift.from} on moved by ${overrides.pageShift.by}`);
+applied.push(...pageNotes);
 const autoExcluded = [];
 
 function addFlag(key, kind, message) {
