@@ -12,8 +12,9 @@ source-photos/
 
 # Notes exported from the app. Imported into data/additions.json, which is tracked.
 cooking-notes-*.json
+cooking-notes-*.txt
+notes-to-import/
 
 # Scratch / node
 node_modules/
 scratch/
-cooking-notes-*.txt

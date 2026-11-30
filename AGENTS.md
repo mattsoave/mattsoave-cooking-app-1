@@ -326,10 +326,14 @@ search for a full one. The list resets on reload.
      is lost if the users want to decide later.
   4. Ship: bump the version, commit, push. Each phone then drops what the app
      has.
-- Export files are gitignored (`cooking-notes-*.json` and `.txt`); the data
-  lives on in `additions.json`. Share gives a `.txt` file (Android Chrome won't
-  share `.json`) and Download gives `.json`; both hold the same JSON, and the
-  import script reads either. Users may drop them in `notes-to-import/`.
+  5. Delete the imported files from `notes-to-import/`. This is safe even with
+     a conflict left for later: the phone keeps its copy and the next export
+     sends it again.
+- Export files are gitignored (`cooking-notes-*.json` and `.txt`, and
+  everything in `notes-to-import/`); the data lives on in `additions.json`.
+  Share gives a `.txt` file (Android Chrome won't share `.json`) and Download
+  gives `.json`; both hold the same JSON, and the import script reads either.
+  Users usually drop them in `notes-to-import/`.
 
 ## Version rule
 
