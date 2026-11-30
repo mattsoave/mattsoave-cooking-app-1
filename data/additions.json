@@ -197,16 +197,19 @@
       "favorite": false,
       "made": false,
       "want": false,
+      "hidden": false,
       "notes": "",
       "ingredients": [
-        "Anchovy"
+        "Anchovy",
+        "Mozzarella cheese"
       ],
       "keywords": [],
-      "updatedAt": "2026-11-30T01:10:34.765Z",
-      "version": 1,
-      "lastFrom": "1awpu7sx",
+      "updatedAt": "2026-11-30T21:19:07.891Z",
+      "version": 2,
+      "lastFrom": "vxzjm3bl",
       "absorbed": {
-        "1awpu7sx": "2026-11-30T00:57:09.265Z"
+        "1awpu7sx": "2026-11-30T00:57:09.265Z",
+        "vxzjm3bl": "2026-11-30T16:50:49.163Z"
       }
     },
     "cook-this-book::Crispy McCrisperson Chicken Thighs with Herby Peas & Fennel": {
@@ -424,6 +427,24 @@
       "lastFrom": "1awpu7sx",
       "absorbed": {
         "1awpu7sx": "2026-11-29T07:26:34.356Z"
+      }
+    },
+    "japanese-soul-cooking::Osaka-Style Okonomiyaki": {
+      "cookbookId": "japanese-soul-cooking",
+      "title": "Osaka-Style Okonomiyaki",
+      "page": "131-132",
+      "favorite": true,
+      "made": true,
+      "want": false,
+      "hidden": false,
+      "notes": "",
+      "ingredients": [],
+      "keywords": [],
+      "updatedAt": "2026-11-30T21:19:07.893Z",
+      "version": 1,
+      "lastFrom": "vxzjm3bl",
+      "absorbed": {
+        "vxzjm3bl": "2026-11-30T21:16:53.228Z"
       }
     },
     "my-big-fat-greek-cookbook::Batter-Fried Zucchini / Eggplant (kolokythakia tiganita / melitzanes tiganites)": {
