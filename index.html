@@ -270,6 +270,12 @@
     .add-row input:focus, #d-notes:focus { border-color: var(--accent); }
     #d-notes { width: 100%; resize: vertical; min-height: 120px; }
     #d-status { font-size: 0.8rem; color: var(--muted); margin-top: 16px; }
+    .d-hide-note { font-size: 0.8rem; color: var(--muted); margin-top: 6px; }
+    .hidden-mark {
+      display: inline-block; font-size: 0.7rem; font-weight: 600; color: var(--muted);
+      background: var(--surface-2); border-radius: 999px; padding: 1px 7px; margin-right: 6px;
+      vertical-align: 1px;
+    }
     .warn { color: var(--accent); font-size: 0.82rem; margin-top: 4px; }
     .recipe-title { font-weight: 600; font-size: 1rem; }
     .recipe-sub { font-size: 0.85rem; color: var(--muted); margin-top: 3px; }
@@ -318,6 +324,10 @@
     <label class="kw-toggle">
       <input type="checkbox" id="kw-toggle" />
       <span>Also search ingredients &amp; categories</span>
+    </label>
+    <label class="kw-toggle" id="hidden-toggle-wrap" hidden>
+      <input type="checkbox" id="hidden-toggle" />
+      <span id="hidden-toggle-label">Include hidden recipes</span>
     </label>
   </header>
   <main>
@@ -386,6 +396,11 @@
       <section id="d-index-wrap">
         <h3>From the book's index</h3>
         <div class="chips" id="d-index-kw"></div>
+      </section>
+
+      <section>
+        <button class="btn secondary" id="d-hide" aria-pressed="false">Hide this recipe</button>
+        <div class="d-hide-note" id="d-hide-note"></div>
       </section>
 
       <div id="d-status"></div>

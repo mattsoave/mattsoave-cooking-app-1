@@ -308,6 +308,17 @@ search looks only inside the list (`searchRecipes(..., { list })`). The banner
 count line, and the no-results hint all say so, so nobody mistakes a list
 search for a full one. The list resets on reload.
 
+**Hidden.** "Hide this recipe" at the bottom of the detail screen sets
+`hidden: true`, for a recipe nobody will make. It's saved, exported, imported,
+and merged like made it. Hidden recipes stay out of search and the lists
+unless "Include hidden recipes (N)" in the header is on; that checkbox only
+appears once something is hidden, starts off, and isn't saved, so hidden
+recipes stay hidden after a reload. While it's off, the count line says how
+many hidden recipes were left out ("2 recipes (1 hidden)"), and the
+no-results hint says when only hidden recipes match. A hidden recipe shows a
+"hidden" pill on its card. `searchRecipes` and `listRecipes` take
+`{ includeHidden }`.
+
 - **Two layers.** Edits are saved on the phone first (`localStorage`,
   `cooking.myNotes`). The permanent copy is `data/additions.json`, committed
   and loaded alongside `recipes.json`. It's separate from `recipes.json` so
@@ -355,7 +366,7 @@ search for a full one. The list resets on reload.
   2. For each conflict, show the user the app's copy and the incoming one,
      propose a merge (usually keeping both notes), and agree on it with them.
      Put the agreed results in a scratch JSON file keyed by recipe key, each
-     value holding `favorite`, `made`, `want`, `notes`, `ingredients`, and
+     value holding `favorite`, `made`, `want`, `hidden`, `notes`, `ingredients`, and
      `keywords`.
   3. Rerun with the same files, `--resolve <that file>` and `--write`. A
      conflict left out stays unresolved and comes back next time, so nothing

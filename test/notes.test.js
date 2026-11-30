@@ -321,4 +321,40 @@ t("a list shows its recipes by book, and search with a list looks only inside it
   assert.strictEqual(searchRecipes(index, "chicken").length, 3, "no list searches everything");
 });
 
+t("hidden is saved, exported, imported, and merged like made it", () => {
+  const s = phone("matt"), a = N.emptyAdditions();
+  edit(s, a, { hidden: true });
+  assert.strictEqual(N.effective(s, a, key).hidden, true);
+  const f = exp(s);
+  assert.strictEqual(f.entries[0].hidden, true);
+  imp(a, [f]);
+  assert.strictEqual(a.recipes[key].hidden, true);
+  assert.strictEqual(N.reconcile(s, a), 1);
+  assert.strictEqual(N.cleanFields({ made: true }).hidden, false, "older records read as not hidden");
+  assert.strictEqual(N.isEmpty(N.cleanFields({ hidden: true })), false);
+  // One person hides it while the other marks it made: both survive.
+  const b = N.emptyAdditions(), m = phone("matt"), k = phone("kim");
+  edit(m, b, { hidden: true });
+  edit(k, b, { made: true });
+  imp(b, [exp(m), exp(k)]);
+  assert.strictEqual(b.recipes[key].hidden, true);
+  assert.strictEqual(b.recipes[key].made, true);
+});
+
+t("hidden recipes stay out of search and lists unless includeHidden is on", () => {
+  const { listRecipes } = require("../search.js");
+  const index = flattenRecipes({ cookbooks: [
+    { id: "a", title: "Apple Book", recipes: [{ title: "Lemon Chicken", page: 2 }, { title: "Chicken Soup", page: 3 }] }
+  ] });
+  const byTitle = (x) => index.find((r) => r.title === x);
+  byTitle("Chicken Soup").mine = { hidden: true, made: true, ingredients: [], keywords: [] };
+  byTitle("Lemon Chicken").mine = { made: true, ingredients: [], keywords: [] };
+  assert.deepStrictEqual(searchRecipes(index, "chicken").map((r) => r.title), ["Lemon Chicken"]);
+  assert.strictEqual(searchRecipes(index, "chicken", { includeHidden: true }).length, 2);
+  assert.deepStrictEqual(listRecipes(index, "made").map((r) => r.title), ["Lemon Chicken"]);
+  assert.strictEqual(listRecipes(index, "made", { includeHidden: true }).length, 2);
+  assert.strictEqual(searchRecipes(index, "soup", { list: "made" }).length, 0);
+  assert.strictEqual(searchRecipes(index, "soup", { list: "made", includeHidden: true }).length, 1);
+});
+
 console.log(`\n${pass} passed`);

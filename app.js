@@ -1,5 +1,5 @@
 // Cookbook Recipe Finder - app shell. Bump VERSION with CACHE in sw.js on release.
-const VERSION = "38";
+const VERSION = "39";
 
 const $ = (id) => document.getElementById(id);
 const els = {
@@ -25,6 +25,11 @@ const els = {
   dMadeLabel: $("d-made-label"),
   dWant: $("d-want"),
   dWantLabel: $("d-want-label"),
+  dHide: $("d-hide"),
+  dHideNote: $("d-hide-note"),
+  hiddenToggle: $("hidden-toggle"),
+  hiddenToggleWrap: $("hidden-toggle-wrap"),
+  hiddenToggleLabel: $("hidden-toggle-label"),
   // Favorites / Made / Want to try buttons under the search box
   listBtns: document.querySelectorAll(".list-btn"),
   listBanner: $("list-banner"),
@@ -57,6 +62,10 @@ let reconcileMsg = "";
 const KW_KEY = "cooking.includeKeywords";
 let includeKeywords = localStorage.getItem(KW_KEY) === "1";
 els.kwToggle.checked = includeKeywords;
+
+// Whether search and lists include recipes marked hidden. Always starts off,
+// and isn't saved, so hidden recipes stay hidden after a reload.
+let includeHidden = false;
 
 // This phone's additions that the app doesn't have yet. See notes.js.
 const NOTES_KEY = "cooking.myNotes";
@@ -130,7 +139,8 @@ function wantMark(m) {
 }
 
 function marks(m) {
-  return (m && m.favorite ? `<span class="fav-star" aria-label="Favorite">&#9733;</span>` : "") +
+  return (m && m.hidden ? `<span class="hidden-mark">hidden</span>` : "") +
+    (m && m.favorite ? `<span class="fav-star" aria-label="Favorite">&#9733;</span>` : "") +
     madeMark(m) + wantMark(m);
 }
 
@@ -165,8 +175,15 @@ let activeList = null;
 
 // How many recipes are on a list. With a search typed, only those that match it.
 function listCount(list, q) {
-  if (q) return CookingSearch.searchRecipes(index, q, { includeKeywords, list }).length;
-  return index.reduce((n, row) => n + (CookingSearch.inList(row, list) ? 1 : 0), 0);
+  if (q) return CookingSearch.searchRecipes(index, q, { includeKeywords, list, includeHidden }).length;
+  return CookingSearch.listRecipes(index, list, { includeHidden }).length;
+}
+
+// The "Include hidden recipes" checkbox only shows once something is hidden.
+function renderHiddenToggle() {
+  const n = index.reduce((c, row) => c + (row.mine && row.mine.hidden ? 1 : 0), 0);
+  els.hiddenToggleWrap.hidden = n === 0 && !includeHidden;
+  els.hiddenToggleLabel.textContent = `Include hidden recipes (${n})`;
 }
 
 function renderLists(q) {
@@ -205,6 +222,7 @@ function render(query) {
   const q = query.trim();
   els.clear.style.display = q ? "block" : "none";
   renderLists(q);
+  renderHiddenToggle();
 
   if (!q && !activeList) {
     els.results.innerHTML = "";
@@ -222,27 +240,34 @@ function render(query) {
   els.hint.style.display = "none";
   const names = activeList && LIST_NAMES[activeList];
   const matches = q
-    ? CookingSearch.searchRecipes(index, q, { includeKeywords, list: activeList })
-    : CookingSearch.listRecipes(index, activeList);
+    ? CookingSearch.searchRecipes(index, q, { includeKeywords, list: activeList, includeHidden })
+    : CookingSearch.listRecipes(index, activeList, { includeHidden });
+  // Hidden recipes that would match, so the count line can say they're left out.
+  const hiddenOut = includeHidden ? 0 : (q
+    ? CookingSearch.searchRecipes(index, q, { includeKeywords, list: activeList, includeHidden: true })
+    : CookingSearch.listRecipes(index, activeList, { includeHidden: true })).length - matches.length;
+  const hiddenNote = hiddenOut ? ` (${hiddenOut} hidden)` : "";
 
   if (!activeList) {
     els.meta.textContent = matches.length
-      ? `${matches.length} recipe${matches.length === 1 ? "" : "s"}`
+      ? `${matches.length} recipe${matches.length === 1 ? "" : "s"}${hiddenNote}`
       : "";
   } else if (!q) {
     els.meta.textContent = matches.length
-      ? `${matches.length} ${matches.length === 1 ? names.one : names.many}, by book`
+      ? `${matches.length} ${matches.length === 1 ? names.one : names.many}, by book${hiddenNote}`
       : "";
   } else {
     els.meta.textContent = matches.length
-      ? `${matches.length} of ${names.the} ${names.many} ${matches.length === 1 ? "matches" : "match"}`
+      ? `${matches.length} of ${names.the} ${names.many} ${matches.length === 1 ? "matches" : "match"}${hiddenNote}`
       : "";
   }
 
   if (!matches.length) {
     els.results.innerHTML = "";
     els.hint.style.display = "block";
-    if (activeList && !q) {
+    if (hiddenOut) {
+      els.hint.textContent = `Only hidden recipes match. Turn on "Include hidden recipes" to see ${hiddenOut === 1 ? "it" : "them"}.`;
+    } else if (activeList && !q) {
       els.hint.textContent = `No ${names.many} yet. Open a recipe and tap ${names.button}.`;
     } else if (activeList) {
       els.hint.textContent = `None of ${names.the} ${names.many} match "${q}". Tap Search all recipes to look in every book.`;
@@ -370,7 +395,7 @@ function download(file) {
 // ---- Recipe detail dialog ----
 
 let current = null; // the row being edited
-let draft = null;   // { favorite, made, want, notes, ingredients, keywords } shown in the dialog
+let draft = null;   // { favorite, made, want, hidden, notes, ingredients, keywords } shown in the dialog
 
 function rowForKey(key) {
   if (rowsByKey.has(key)) return rowsByKey.get(key);
@@ -390,7 +415,7 @@ function openDetail(row) {
   current = row;
   refreshMine(row);
   const m = row.mine;
-  draft = { favorite: m.favorite, made: m.made, want: m.want, notes: m.notes, ingredients: m.ingredients.slice(), keywords: m.keywords.slice() };
+  draft = { favorite: m.favorite, made: m.made, want: m.want, hidden: m.hidden, notes: m.notes, ingredients: m.ingredients.slice(), keywords: m.keywords.slice() };
   renderFav();
 
   els.dTitle.textContent = row.title;
@@ -418,7 +443,18 @@ function renderFav() {
   els.dMadeLabel.textContent = "Made it";
   els.dWant.setAttribute("aria-pressed", draft.want ? "true" : "false");
   els.dWantLabel.textContent = "Want to try";
+  els.dHide.setAttribute("aria-pressed", draft.hidden ? "true" : "false");
+  els.dHide.textContent = draft.hidden ? "Unhide this recipe" : "Hide this recipe";
+  els.dHideNote.textContent = draft.hidden
+    ? "Hidden from search and lists unless \u201cInclude hidden recipes\u201d is on."
+    : "Keeps it out of search and lists, for recipes you'll never make.";
 }
+
+els.dHide.addEventListener("click", () => {
+  draft.hidden = !draft.hidden;
+  renderFav();
+  saveDraft();
+});
 
 els.dWant.addEventListener("click", () => {
   draft.want = !draft.want;
@@ -589,6 +625,10 @@ els.clear.addEventListener("click", () => {
   els.search.value = "";
   els.search.focus();
   render("");
+});
+els.hiddenToggle.addEventListener("change", () => {
+  includeHidden = els.hiddenToggle.checked;
+  render(els.search.value);
 });
 els.kwToggle.addEventListener("change", () => {
   includeKeywords = els.kwToggle.checked;

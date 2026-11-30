@@ -76,21 +76,28 @@
     return !!(row.mine && row.mine[list]);
   }
 
+  // Hidden recipes (row.mine.hidden) stay out of search and lists unless
+  // opts.includeHidden is set.
+  function visible(row, opts) {
+    return !(row.mine && row.mine.hidden) || !!(opts && opts.includeHidden);
+  }
+
   // Every recipe on one list, by book then title (for browsing a list with no
   // search words).
-  function listRecipes(index, list) {
-    return index.filter((row) => inList(row, list)).sort((a, b) =>
+  function listRecipes(index, list, opts) {
+    return index.filter((row) => inList(row, list) && visible(row, opts)).sort((a, b) =>
       norm(a.cookbook).localeCompare(norm(b.cookbook)) ||
       norm(a.title).localeCompare(norm(b.title)));
   }
 
   // opts.list ("favorite", "made" or "want") searches only inside that list.
+  // opts.includeHidden also searches recipes marked hidden.
   function searchRecipes(index, query, opts) {
     const includeKeywords = !!(opts && opts.includeKeywords);
     const list = opts && opts.list;
     const terms = norm(query).split(/\s+/).filter(Boolean);
     if (terms.length === 0) return [];
-    const pool = list ? index.filter((row) => inList(row, list)) : index;
+    const pool = index.filter((row) => (!list || inList(row, list)) && visible(row, opts));
     const found = matchesTerm;
     const results = pool.filter((row) => {
       const title = norm(row.title);
@@ -238,7 +245,7 @@
     return false;
   }
 
-  const api = { flattenRecipes, searchRecipes, listRecipes, inList, LISTS, extraTerms, matchesTerm, SAME, _norm: norm };
+  const api = { flattenRecipes, searchRecipes, listRecipes, inList, visible, LISTS, extraTerms, matchesTerm, SAME, _norm: norm };
   if (typeof module !== "undefined" && module.exports) {
     module.exports = api;
   } else {

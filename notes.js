@@ -21,10 +21,11 @@
 //
 // Local (the phone's localStorage):
 //   { schemaVersion: 2, deviceId, deviceName, entries: { key: { cookbookId,
-//     title, page, favorite, made, want, notes, ingredients, keywords,
+//     title, page, favorite, made, want, hidden, notes, ingredients, keywords,
 //     editedAt, base } } }
 //   `made` means someone has cooked the recipe; `want` means someone wants to
-//   try it. Files from before either existed read as false.
+//   try it. `hidden` keeps it out of search and lists unless the user asks
+//   for hidden recipes. Files from before any of these existed read as false.
 //   `base` is the app's version of the recipe when this phone started editing
 //   it (null if the app had none). It's how the import tells "the app hasn't
 //   changed since" from "someone else changed it too". `baseFields` is that
@@ -99,6 +100,7 @@
       favorite: !!(f && f.favorite),
       made: !!(f && f.made),
       want: !!(f && f.want),
+      hidden: !!(f && f.hidden),
       notes: String((f && f.notes) || "").replace(/\s+$/, ""),
       ingredients: cleanList(f && f.ingredients),
       keywords: cleanList(f && f.keywords)
@@ -106,12 +108,12 @@
   }
 
   function isEmpty(f) {
-    return !f.favorite && !f.made && !f.want && !f.notes && !f.ingredients.length && !f.keywords.length;
+    return !f.favorite && !f.made && !f.want && !f.hidden && !f.notes && !f.ingredients.length && !f.keywords.length;
   }
 
   function sameFields(a, b) {
     const x = cleanFields(a), y = cleanFields(b);
-    return x.favorite === y.favorite && x.made === y.made && x.want === y.want && x.notes === y.notes &&
+    return x.favorite === y.favorite && x.made === y.made && x.want === y.want && x.hidden === y.hidden && x.notes === y.notes &&
       JSON.stringify(x.ingredients) === JSON.stringify(y.ingredients) &&
       JSON.stringify(x.keywords) === JSON.stringify(y.keywords);
   }
@@ -144,7 +146,7 @@
   // is kept. Notes merge only when one side left them alone or both wrote the
   // same thing. Returns the merged fields, or null when the notes clash (or
   // the base is unknown) and a person has to decide.
-  const MARKS = ["favorite", "made", "want"];
+  const MARKS = ["favorite", "made", "want", "hidden"];
   function merge3(baseRaw, appRaw, incomingRaw) {
     if (!baseRaw) return null;
     const base = cleanFields(baseRaw), a = cleanFields(appRaw), b = cleanFields(incomingRaw);
@@ -276,7 +278,7 @@
         const e = store.entries[k];
         return {
           key: k, cookbookId: e.cookbookId, title: e.title, page: e.page,
-          favorite: !!e.favorite, made: !!e.made, want: !!e.want, notes: e.notes, ingredients: e.ingredients, keywords: e.keywords,
+          favorite: !!e.favorite, made: !!e.made, want: !!e.want, hidden: !!e.hidden, notes: e.notes, ingredients: e.ingredients, keywords: e.keywords,
           editedAt: e.editedAt, base: e.base, baseFields: e.baseFields || null
         };
       })
@@ -319,7 +321,7 @@
   }
 
   // Merge export files into the permanent additions, oldest export first.
-  // `resolutions` is { key: { favorite, made, want, notes, ingredients, keywords } }: the
+  // `resolutions` is { key: { favorite, made, want, hidden, notes, ingredients, keywords } }: the
   // merged result the users agreed on for a conflicted recipe.
   // Returns { applied, skipped, conflicts, resolved }. Conflicts not covered by
   // a resolution are left alone: the app keeps its copy, and each phone keeps
