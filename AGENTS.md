@@ -199,6 +199,9 @@ vinegar" as well as "vinegar").
   such as the names of variations the index doesn't list, or a label the
   TOC prints next to recipes ("EASY PREP" in Slow Cooker Revolution became
   the keyword "easy prep").
+- `matchLowercase`: `true`, with `toc.tsv`, for an index that prints every
+  recipe in lowercase ("coffee Stout pancakes", Cooking with Beer). Lowercase
+  entries then match a TOC title and set its page span like any title.
 - `pageShift`: `{ "from": 114, "by": -2 }`, for an index whose page numbers
   are off by a fixed amount from some page on (Magnificent Meals in a Bowl).
   Every index page at or after `from` moves by `by`. Confirm where the shift

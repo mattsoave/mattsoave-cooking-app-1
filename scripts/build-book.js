@@ -28,6 +28,8 @@
 //                     keywords:   { "title": ["keyword", ...] }  extra keywords the index doesn't give
 //                     pageShift:  { "from": 114, "by": -2 }  index pages printed off by a fixed amount
 //                                 from some page on; shifts every index page >= from
+//                     matchLowercase: true  (with toc.tsv) let lowercase index entries match a
+//                                 TOC title, for an index that prints every recipe in lowercase
 //                     indexPages: { "text" | "Heading › text": "pages" }  corrected pages for one
 //                                 index line (as printed, before pageShift; not shifted)
 //                     exclude:    [ "text or title", ... ]  non-recipes
@@ -339,10 +341,11 @@ function buildWithToc(list) {
     if (excludedTitles.has(norm(e.row.text))) continue;
     // A lowercase entry ("Sauces › yakisoba", "Korokke › about") is a note or
     // an ingredient, never a recipe title, even when its words match one.
-    const r = /^[a-z]/.test(e.row.text) ? null : byTitle.get(norm(e.row.text));
+    // matchLowercase: for an index that prints every recipe in lowercase.
+    const r = !overrides.matchLowercase && /^[a-z]/.test(e.row.text) ? null : byTitle.get(norm(e.row.text));
     if (!r) { rest.push(e); continue; }
     const span = String(parsePages(e.row.pagesRaw));
-    assign(r, e, span);
+    assign(r, e, span, true);
     if (!spanHas(span, r.tocPage)) {
       const k = `${norm(r.title)}\u0000${span}`;
       if (!misprints.has(k)) misprints.set(k, { r, span, lines: [] });
@@ -397,10 +400,11 @@ function buildWithToc(list) {
     }
   }
 
-  function assign(target, m, span) {
+  function assign(target, m, span, titled) {
     // Lowercase entries are notes ("about", "cooking"): they add keywords but
-    // don't decide the recipe's page span.
-    if (!/^[a-z]/.test(m.row.text)) target.spans.set(span, (target.spans.get(span) || 0) + 1);
+    // don't decide the recipe's page span. With matchLowercase, one printed
+    // with the recipe's title (`titled`) does.
+    if (titled || !/^[a-z]/.test(m.row.text)) target.spans.set(span, (target.spans.get(span) || 0) + 1);
     mergeKeywords(target, m.keywords);
     // A flush-left entry printed under another name is indexed under its
     // first term ("Pine Nuts, Marinated, ..." is listed under "pine nuts").
