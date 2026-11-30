@@ -169,7 +169,11 @@ How the script decides what's a recipe:
   the book's notes that the titles are reconstructed.
 
 Pages are collapsed to first–last (`68, 69–70` becomes `68-70`), as decided
-early on.
+early on. The exception: when an extra index page is far from the recipe and
+isn't part of it (a photo on a chapter opener made Old-Fashioned Chicken and
+Dumplings "8, 28"), set the recipe's own page in `pages`. When it's unclear
+whether a page belongs to the recipe, keep the range and add it to
+`open-questions.md`, or ask the user.
 Sub-headings keep their parent as a keyword ("vinegar › white" gives "white
 vinegar" as well as "vinegar").
 
@@ -192,7 +196,9 @@ vinegar" as well as "vinegar").
   Sauce, Easy" is Easy Hollandaise Sauce), and the chapter of the recipe it
   belongs to or its own section. Don't ask again.
 - `keywords`: `{ "title": ["keyword", ...] }`, extra keywords for a recipe,
-  such as the names of variations the index doesn't list.
+  such as the names of variations the index doesn't list, or a label the
+  TOC prints next to recipes ("EASY PREP" in Slow Cooker Revolution became
+  the keyword "easy prep").
 - `exclude`: titles or index text that aren't recipes. With `toc.tsv`, it
   matches an entry's printed text only ("shredding, for soups and stews"),
   not a "Heading › text" key, and drops every entry printed that way. Use it
@@ -350,6 +356,13 @@ search for a full one. The list resets on reload.
   Share gives a `.txt` file (Android Chrome won't share `.json`) and Download
   gives `.json`; both hold the same JSON, and the import script reads either.
   Users usually drop them in `notes-to-import/`.
+- **Marking recipes for a user in chat** ("mark these as made"): don't edit
+  `additions.json` by hand. Build an export in Node with `notes.js`: an
+  `emptyStore()` with a device name like "Matt (via agent)", one `setEntry`
+  per recipe with its full state (start from the app's current record so
+  existing notes and tags are kept), then `buildExport`. Save the file in
+  `notes-to-import/` and import it as above, so the usual merge and conflict
+  checks run. Then delete the file.
 
 ## Version rule
 
