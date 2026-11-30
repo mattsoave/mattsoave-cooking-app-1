@@ -17,6 +17,25 @@
         "1awpu7sx": "2026-11-29T07:27:05.924Z"
       }
     },
+    "cook-this-book::Golden Get-Well Soup": {
+      "cookbookId": "cook-this-book",
+      "title": "Golden Get-Well Soup",
+      "page": "238-239",
+      "favorite": false,
+      "made": false,
+      "want": false,
+      "notes": "",
+      "ingredients": [
+        "Chicken thighs"
+      ],
+      "keywords": [],
+      "updatedAt": "2026-11-30T00:57:21.673Z",
+      "version": 1,
+      "lastFrom": "vxzjm3bl",
+      "absorbed": {
+        "vxzjm3bl": "2026-11-30T00:46:54.963Z"
+      }
+    },
     "cook-this-book::Perfect Poached Eggs with Spiced Chickpeas & Smothered Pita Chips": {
       "cookbookId": "cook-this-book",
       "title": "Perfect Poached Eggs with Spiced Chickpeas & Smothered Pita Chips",
@@ -115,6 +134,23 @@
       "lastFrom": "1awpu7sx",
       "absorbed": {
         "1awpu7sx": "2026-11-29T07:44:06.382Z"
+      }
+    },
+    "umma::Iced Corn Latte": {
+      "cookbookId": "umma",
+      "title": "Iced Corn Latte",
+      "page": "356-357",
+      "favorite": false,
+      "made": false,
+      "want": true,
+      "notes": "",
+      "ingredients": [],
+      "keywords": [],
+      "updatedAt": "2026-11-30T00:57:21.675Z",
+      "version": 1,
+      "lastFrom": "vxzjm3bl",
+      "absorbed": {
+        "vxzjm3bl": "2026-11-29T21:55:22.143Z"
       }
     }
   }

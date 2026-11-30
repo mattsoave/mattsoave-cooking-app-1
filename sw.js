@@ -1,5 +1,5 @@
 // Service worker. Bump CACHE with VERSION in app.js on every release.
-const CACHE = "cooking-app-v29";
+const CACHE = "cooking-app-v30";
 const SHELL = [
   "./",
   "./index.html",
