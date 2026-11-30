@@ -1,0 +1,720 @@
+{
+    "add":  [
+                {
+                    "chapter":  "Last-Minute Sides (inside cover)",
+                    "title":  "Skillet-Steamed Green Beans",
+                    "page":  0
+                },
+                {
+                    "chapter":  "Last-Minute Sides (inside cover)",
+                    "title":  "Foolproof Green Salad",
+                    "page":  0
+                },
+                {
+                    "chapter":  "Last-Minute Sides (inside cover)",
+                    "title":  "Stir-Fried Edamame with Ginger",
+                    "page":  0
+                },
+                {
+                    "chapter":  "Last-Minute Sides (inside cover)",
+                    "title":  "Black Beans with Chipotle",
+                    "page":  0
+                },
+                {
+                    "chapter":  "Last-Minute Sides (inside cover)",
+                    "title":  "Classic Rice Pilaf",
+                    "page":  0
+                },
+                {
+                    "chapter":  "Last-Minute Sides (inside cover)",
+                    "title":  "Garlic Bread",
+                    "page":  0
+                },
+                {
+                    "chapter":  "Casserole Favorites",
+                    "title":  "Asian-Inspired Chicken and Rice Casserole",
+                    "page":  100
+                },
+                {
+                    "chapter":  "Casserole Favorites",
+                    "title":  "Chicken Divan Rice Casserole",
+                    "page":  100
+                },
+                {
+                    "chapter":  "Casserole Favorites",
+                    "title":  "Chicken and Rice Enchilada Casserole",
+                    "page":  100
+                },
+                {
+                    "chapter":  "Casserole Favorites",
+                    "title":  "Creole Shrimp Rice Casserole",
+                    "page":  100
+                },
+                {
+                    "chapter":  "Pasta",
+                    "title":  "Fried Tortellini Appetizer",
+                    "page":  142
+                },
+                {
+                    "chapter":  "Pasta",
+                    "title":  "Tortellini with Fennel, Peas, and Spinach",
+                    "page":  142
+                },
+                {
+                    "chapter":  "Pasta",
+                    "title":  "Tortellini Gratin with Fire-Roasted Tomatoes",
+                    "page":  142
+                },
+                {
+                    "chapter":  "Pasta",
+                    "title":  "Tomato Florentine Tortellini Soup",
+                    "page":  142
+                },
+                {
+                    "chapter":  "Poultry",
+                    "title":  "Sautéed Chicken with Cherry Tomatoes, Zucchini, and Squash",
+                    "page":  157
+                },
+                {
+                    "chapter":  "Poultry",
+                    "title":  "Aloha Kebabs",
+                    "page":  168
+                },
+                {
+                    "chapter":  "Poultry",
+                    "title":  "Campanelle with Roasted Garlic, Chicken Sausage, and Arugula",
+                    "page":  168
+                },
+                {
+                    "chapter":  "Poultry",
+                    "title":  "Chicken Sausage, Escarole, and Orzo Soup",
+                    "page":  168
+                },
+                {
+                    "chapter":  "Poultry",
+                    "title":  "Smoky Sausage and Polenta Bake",
+                    "page":  168
+                },
+                {
+                    "chapter":  "Poultry",
+                    "title":  "Street Vendor\u0027s Sausage and Peppers",
+                    "page":  168
+                },
+                {
+                    "chapter":  "Poultry",
+                    "title":  "Buffalo Chicken Wraps",
+                    "page":  174
+                },
+                {
+                    "chapter":  "Poultry",
+                    "title":  "Chicken Caesar Salad",
+                    "page":  174
+                },
+                {
+                    "chapter":  "Poultry",
+                    "title":  "Chinese-Style Spicy Orange Glazed Chicken",
+                    "page":  174
+                },
+                {
+                    "chapter":  "Poultry",
+                    "title":  "Chicken Piccata Pasta",
+                    "page":  174
+                },
+                {
+                    "chapter":  "Poultry",
+                    "title":  "Chicken Satay with Peanut Sauce",
+                    "page":  174
+                },
+                {
+                    "chapter":  "Appetizers \u0026 Snacks",
+                    "title":  "Artichoke Dip",
+                    "page":  20
+                },
+                {
+                    "chapter":  "Appetizers \u0026 Snacks",
+                    "title":  "Crab Rangoon",
+                    "page":  20
+                },
+                {
+                    "chapter":  "Appetizers \u0026 Snacks",
+                    "title":  "Crispy Mexican Bites",
+                    "page":  20
+                },
+                {
+                    "chapter":  "Appetizers \u0026 Snacks",
+                    "title":  "Jalapeño Poppers",
+                    "page":  20
+                },
+                {
+                    "chapter":  "Appetizers \u0026 Snacks",
+                    "title":  "Cream Cheese with Red Pepper Jelly",
+                    "page":  20
+                },
+                {
+                    "chapter":  "Meat",
+                    "title":  "Roasted Pork Tenderloins with Fennel, Artichokes, and Olives",
+                    "page":  206
+                },
+                {
+                    "chapter":  "Meat",
+                    "title":  "Stuffed Pickled Sweet Peppers",
+                    "page":  207
+                },
+                {
+                    "chapter":  "Meat",
+                    "title":  "Corned Beef Hand Pies",
+                    "page":  207
+                },
+                {
+                    "chapter":  "Meat",
+                    "title":  "Ham and Swiss Biscuit Roll-Ups",
+                    "page":  207
+                },
+                {
+                    "chapter":  "Meat",
+                    "title":  "Quick Beef Enchiladas",
+                    "page":  207
+                },
+                {
+                    "chapter":  "Meat",
+                    "title":  "Spaghetti with Capicola and Arugula",
+                    "page":  207
+                },
+                {
+                    "chapter":  "Seafood",
+                    "title":  "Tartar Sauce",
+                    "page":  218
+                },
+                {
+                    "chapter":  "Seafood",
+                    "title":  "Last-Minute Ceviche",
+                    "page":  233
+                },
+                {
+                    "chapter":  "Seafood",
+                    "title":  "Cheesy Shrimp and Grits",
+                    "page":  233
+                },
+                {
+                    "chapter":  "Seafood",
+                    "title":  "Quick Jambalaya",
+                    "page":  233
+                },
+                {
+                    "chapter":  "Seafood",
+                    "title":  "Mediterranean Pasta Salad with Shrimp",
+                    "page":  233
+                },
+                {
+                    "chapter":  "Seafood",
+                    "title":  "Shrimp Fried Rice",
+                    "page":  233
+                },
+                {
+                    "chapter":  "Appetizers \u0026 Snacks",
+                    "title":  "Brie and Jam Phyllo Cups",
+                    "page":  24
+                },
+                {
+                    "chapter":  "Appetizers \u0026 Snacks",
+                    "title":  "Queso Fundido",
+                    "page":  24
+                },
+                {
+                    "chapter":  "Appetizers \u0026 Snacks",
+                    "title":  "Goat Cheese with Pink Peppercorns and Herbs",
+                    "page":  24
+                },
+                {
+                    "chapter":  "Appetizers \u0026 Snacks",
+                    "title":  "Herbed Ricotta Spread",
+                    "page":  24
+                },
+                {
+                    "chapter":  "Appetizers \u0026 Snacks",
+                    "title":  "Spicy Whipped Feta",
+                    "page":  24
+                },
+                {
+                    "chapter":  "Vegetarian Mains",
+                    "title":  "Hearty Vegetable Chili",
+                    "page":  247
+                },
+                {
+                    "chapter":  "Vegetarian Mains",
+                    "title":  "Spaghetti with Meatless Meat Sauce",
+                    "page":  247
+                },
+                {
+                    "chapter":  "Vegetarian Mains",
+                    "title":  "Spicy Asian Rice Lettuce Wraps",
+                    "page":  247
+                },
+                {
+                    "chapter":  "Vegetarian Mains",
+                    "title":  "Stuffed Zucchini",
+                    "page":  247
+                },
+                {
+                    "chapter":  "Vegetarian Mains",
+                    "title":  "Vegetarian Shepherd\u0027s Pie",
+                    "page":  247
+                },
+                {
+                    "chapter":  "Dinner Off the Grill",
+                    "title":  "Grilled Chicken-Pita Salad",
+                    "page":  280
+                },
+                {
+                    "chapter":  "Dinner Off the Grill",
+                    "title":  "Pasta with Grilled Chicken and Cilantro-Lime Pesto",
+                    "page":  280
+                },
+                {
+                    "chapter":  "Dinner Off the Grill",
+                    "title":  "Waldorf Chicken Salad",
+                    "page":  280
+                },
+                {
+                    "chapter":  "Dinner Off the Grill",
+                    "title":  "Grilled Chicken Soft Tacos",
+                    "page":  280
+                },
+                {
+                    "chapter":  "Dinner Off the Grill",
+                    "title":  "Grilled Italian Chicken Sandwiches",
+                    "page":  280
+                },
+                {
+                    "chapter":  "Eggs for Dinner",
+                    "title":  "Baked Breakfast Eggs in Biscuits",
+                    "page":  299
+                },
+                {
+                    "chapter":  "Eggs for Dinner",
+                    "title":  "Egg Salad with Radishes and Tarragon",
+                    "page":  299
+                },
+                {
+                    "chapter":  "Eggs for Dinner",
+                    "title":  "Pan Bagnat Sandwiches",
+                    "page":  299
+                },
+                {
+                    "chapter":  "Eggs for Dinner",
+                    "title":  "Scotch Eggs",
+                    "page":  299
+                },
+                {
+                    "chapter":  "Eggs for Dinner",
+                    "title":  "Smoked Salmon Deviled Eggs",
+                    "page":  299
+                },
+                {
+                    "chapter":  "Appetizers \u0026 Snacks",
+                    "title":  "Cheese Straws",
+                    "page":  31
+                },
+                {
+                    "chapter":  "Appetizers \u0026 Snacks",
+                    "title":  "Easy Tomato Tartlettes",
+                    "page":  31
+                },
+                {
+                    "chapter":  "Appetizers \u0026 Snacks",
+                    "title":  "Ham and Cheese Spirals",
+                    "page":  31
+                },
+                {
+                    "chapter":  "Appetizers \u0026 Snacks",
+                    "title":  "Kielbasa Bites",
+                    "page":  31
+                },
+                {
+                    "chapter":  "Appetizers \u0026 Snacks",
+                    "title":  "Spinach-Boursin Turnovers",
+                    "page":  31
+                },
+                {
+                    "chapter":  "Kid Friendly",
+                    "title":  "Chocolate-Peanut Butter Crunchies",
+                    "page":  330
+                },
+                {
+                    "chapter":  "Kid Friendly",
+                    "title":  "Peanut Butter Dip for Fruit",
+                    "page":  330
+                },
+                {
+                    "chapter":  "Kid Friendly",
+                    "title":  "PB\u0026J Mini Muffins",
+                    "page":  330
+                },
+                {
+                    "chapter":  "Kid Friendly",
+                    "title":  "Peanut-y Chicken Salad Pockets",
+                    "page":  330
+                },
+                {
+                    "chapter":  "Kid Friendly",
+                    "title":  "Stir-Fried Broccoli and Red Peppers with Peanut Sauce",
+                    "page":  330
+                },
+                {
+                    "chapter":  "Kid Friendly",
+                    "title":  "Sausage Subs with Apples and Onions",
+                    "page":  334
+                },
+                {
+                    "chapter":  "Kid Friendly",
+                    "title":  "Red-Hot Candied Apples",
+                    "page":  334
+                },
+                {
+                    "chapter":  "Kid Friendly",
+                    "title":  "Apple-Fennel Slaw",
+                    "page":  334
+                },
+                {
+                    "chapter":  "Kid Friendly",
+                    "title":  "Easy Apple, Sausage, and Cheddar Strata",
+                    "page":  334
+                },
+                {
+                    "chapter":  "Kid Friendly",
+                    "title":  "Sautéed Apples over Vanilla Ice Cream",
+                    "page":  334
+                },
+                {
+                    "chapter":  "Appetizers \u0026 Snacks",
+                    "title":  "Naan Tarts with Artichokes, Pesto, and Goat Cheese",
+                    "page":  34
+                },
+                {
+                    "chapter":  "Appetizers \u0026 Snacks",
+                    "title":  "Naan Tarts with Roasted Red Peppers, Feta, and Olives",
+                    "page":  34
+                },
+                {
+                    "chapter":  "Simple Sides",
+                    "title":  "Spinach and Bacon Phyllo Cups",
+                    "page":  348
+                },
+                {
+                    "chapter":  "Simple Sides",
+                    "title":  "Israeli Couscous with Spinach and Feta",
+                    "page":  348
+                },
+                {
+                    "chapter":  "Simple Sides",
+                    "title":  "Spinach Pesto",
+                    "page":  348
+                },
+                {
+                    "chapter":  "Simple Sides",
+                    "title":  "Spinach Salad with Strawberries",
+                    "page":  348
+                },
+                {
+                    "chapter":  "Simple Sides",
+                    "title":  "Spinach Smoothie",
+                    "page":  348
+                },
+                {
+                    "chapter":  "Quick Baked Goods",
+                    "title":  "Braided Dinner Loaf",
+                    "page":  365
+                },
+                {
+                    "chapter":  "Quick Baked Goods",
+                    "title":  "Buttery Mall-Style Pretzels",
+                    "page":  365
+                },
+                {
+                    "chapter":  "Quick Baked Goods",
+                    "title":  "Carnival Fried Dough",
+                    "page":  365
+                },
+                {
+                    "chapter":  "Quick Baked Goods",
+                    "title":  "Rosemary-Olive Focaccia",
+                    "page":  365
+                },
+                {
+                    "chapter":  "Quick Baked Goods",
+                    "title":  "Salt and Pepper Grissini",
+                    "page":  365
+                },
+                {
+                    "chapter":  "Cookies \u0026 Bars",
+                    "title":  "Chocolate-Cherry Almond Bars",
+                    "page":  389
+                },
+                {
+                    "chapter":  "Cookies \u0026 Bars",
+                    "title":  "Chocolate Hazelnut Swirls",
+                    "page":  389
+                },
+                {
+                    "chapter":  "Cookies \u0026 Bars",
+                    "title":  "Coconut Snowman Cookies",
+                    "page":  389
+                },
+                {
+                    "chapter":  "Cookies \u0026 Bars",
+                    "title":  "Dulce de Leche Sandwich Cookies",
+                    "page":  389
+                },
+                {
+                    "chapter":  "Cookies \u0026 Bars",
+                    "title":  "Jam Sandwiches",
+                    "page":  389
+                },
+                {
+                    "chapter":  "Shortcut Desserts",
+                    "title":  "Tropical Pineapple and Banana Milkshakes",
+                    "page":  399
+                },
+                {
+                    "chapter":  "Shortcut Desserts",
+                    "title":  "Caramel Turtle Ice Cream Pie",
+                    "page":  399
+                },
+                {
+                    "chapter":  "Shortcut Desserts",
+                    "title":  "Carnival Ice Cream Truffles",
+                    "page":  399
+                },
+                {
+                    "chapter":  "Shortcut Desserts",
+                    "title":  "Pistachio Ice Cream with Limoncello and Pizzelle",
+                    "page":  399
+                },
+                {
+                    "chapter":  "Shortcut Desserts",
+                    "title":  "Ice Cream Social Sandwiches",
+                    "page":  399
+                },
+                {
+                    "chapter":  "Soups \u0026 Stews",
+                    "title":  "Broccoli-Cheddar Soup",
+                    "page":  41
+                },
+                {
+                    "chapter":  "Soups \u0026 Stews",
+                    "title":  "Carrot-Ginger Soup",
+                    "page":  41
+                },
+                {
+                    "chapter":  "Soups \u0026 Stews",
+                    "title":  "Loaded Baked Potato Soup",
+                    "page":  41
+                },
+                {
+                    "chapter":  "Soups \u0026 Stews",
+                    "title":  "Green Pea Soup with Mint",
+                    "page":  41
+                },
+                {
+                    "chapter":  "Soups \u0026 Stews",
+                    "title":  "Curried Cauliflower Soup",
+                    "page":  41
+                },
+                {
+                    "chapter":  "Shopping Guide",
+                    "title":  "Easy Poached Chicken",
+                    "page":  420
+                },
+                {
+                    "chapter":  "Soups \u0026 Stews",
+                    "title":  "Easy 3-Bean Chili",
+                    "page":  54
+                },
+                {
+                    "chapter":  "Soups \u0026 Stews",
+                    "title":  "BBQ Chicken Chili",
+                    "page":  54
+                },
+                {
+                    "chapter":  "Soups \u0026 Stews",
+                    "title":  "Cajun Black-Eyed Pea Soup",
+                    "page":  54
+                },
+                {
+                    "chapter":  "Soups \u0026 Stews",
+                    "title":  "Red Bean and Rice Soup",
+                    "page":  54
+                },
+                {
+                    "chapter":  "Soups \u0026 Stews",
+                    "title":  "Tuscan White Bean Soup",
+                    "page":  54
+                },
+                {
+                    "chapter":  "Salad for Supper",
+                    "title":  "Wedge Salad",
+                    "page":  60
+                },
+                {
+                    "chapter":  "Salad for Supper",
+                    "title":  "Butter Braised Lettuce with Tarragon",
+                    "page":  60
+                },
+                {
+                    "chapter":  "Salad for Supper",
+                    "title":  "Iceberg Slaw with Chow Mein Noodles",
+                    "page":  60
+                },
+                {
+                    "chapter":  "Salad for Supper",
+                    "title":  "Shrimp and Iceberg Stir-Fry",
+                    "page":  60
+                },
+                {
+                    "chapter":  "Salad for Supper",
+                    "title":  "Lettuce Soup with Potatoes and Dill",
+                    "page":  60
+                },
+                {
+                    "chapter":  "Salad for Supper",
+                    "title":  "Cajun Coleslaw",
+                    "page":  68
+                },
+                {
+                    "chapter":  "Salad for Supper",
+                    "title":  "Classic Creamy Coleslaw",
+                    "page":  68
+                },
+                {
+                    "chapter":  "Salad for Supper",
+                    "title":  "Curried Coleslaw",
+                    "page":  68
+                },
+                {
+                    "chapter":  "Salad for Supper",
+                    "title":  "Sweet and Sour Red Cabbage and Apple Coleslaw",
+                    "page":  68
+                },
+                {
+                    "chapter":  "Salad for Supper",
+                    "title":  "Broccoli and Feta Slaw",
+                    "page":  68
+                },
+                {
+                    "chapter":  "Sandwiches, Pizzas \u0026 Calzones",
+                    "title":  "Asian Tuna Cakes",
+                    "page":  80
+                },
+                {
+                    "chapter":  "Sandwiches, Pizzas \u0026 Calzones",
+                    "title":  "Mediterranean Tuna Melt",
+                    "page":  80
+                },
+                {
+                    "chapter":  "Sandwiches, Pizzas \u0026 Calzones",
+                    "title":  "Stuffed Cherry Tomatoes",
+                    "page":  80
+                },
+                {
+                    "chapter":  "Sandwiches, Pizzas \u0026 Calzones",
+                    "title":  "Curried Tuna Salad",
+                    "page":  80
+                },
+                {
+                    "chapter":  "Sandwiches, Pizzas \u0026 Calzones",
+                    "title":  "Lemon-Pepper Spaghetti with Tuna",
+                    "page":  80
+                }
+            ],
+    "pages":  {
+                  "Tartar Sauce":  "218-219",
+                  "Skillet Broccoli with Olive Oil and Garlic":  "338 (also inside cover, p. 0)",
+                  "Fast Buttery Peas":  "345 (also inside cover, p. 0)",
+                  "Creamy Orzo with Peas and Parmesan":  "351 (also inside cover, p. 0)",
+                  "Easy Couscous with Lemon and Parsley":  "354 (also inside cover, p. 0)",
+                  "Glazed Baby Carrots":  "339 (also inside cover, p. 0)",
+                  "Fastest-Ever Baked Potatoes":  "347 (also inside cover, p. 0)"
+              },
+    "reviewed":  [
+                     "index-page:barbecued wood-grilled salmon with asparagus:287",
+                     "index-page:chinese-style wood-grilled salmon with asparagus:287",
+                     "index-page:deep-dish sausage and pepper pizza:86",
+                     "index-page:sausage and broccoli rabe calzones:90",
+                     "index-page:skillet paella:126-127",
+                     "not-in-index:black bean and corn quesadillas",
+                     "not-in-index:black beans with chipotle",
+                     "not-in-index:buttery peas with shallot",
+                     "not-in-index:cajun shrimp and corn chowder",
+                     "not-in-index:cheddar drop biscuits",
+                     "not-in-index:chicken and rice enchilada casserole",
+                     "not-in-index:classic rice pilaf",
+                     "not-in-index:creamy orzo with parmesan",
+                     "not-in-index:deep-dish pepperoni pizza",
+                     "not-in-index:drive-thru southwestern burgers",
+                     "not-in-index:easy toasted couscous",
+                     "not-in-index:easy vegetarian black bean soup",
+                     "not-in-index:foolproof green salad",
+                     "not-in-index:garlic and herb popcorn",
+                     "not-in-index:garlic bread",
+                     "not-in-index:gnocchi with mushrooms and cream sauce",
+                     "not-in-index:hands-off baked saffron rice",
+                     "not-in-index:hearty egg and black bean burritos",
+                     "not-in-index:ravioli with squash and pancetta",
+                     "not-in-index:savory boursin and sun-dried tomato muffins",
+                     "not-in-index:savory feta and spinach muffins",
+                     "not-in-index:simple cranberry-orange cream scones",
+                     "not-in-index:simple ginger cream scones",
+                     "not-in-index:simple maple-pecan cream scones",
+                     "not-in-index:skillet-braised cod veracruz",
+                     "not-in-index:skillet-steamed green beans",
+                     "not-in-index:sloppy joses",
+                     "not-in-index:spaghetti with fried eggs and bread crumbs",
+                     "not-in-index:stir-fried broccoli with garlic",
+                     "not-in-index:stir-fried edamame with ginger",
+                     "spans:cheesy polenta with eggplant and tomato ragu",
+                     "spans:chicken blt salad",
+                     "spans:chocolate mousse parfaits",
+                     "spans:classic corn muffins",
+                     "spans:easy parmesan risotto",
+                     "spans:grilled caribbean chicken breasts with couscous salad",
+                     "spans:honey-lime glazed salmon",
+                     "spans:individual ricotta and egg casseroles with spinach and tomato",
+                     "spans:maple-orange glazed chicken breasts",
+                     "spans:meaty skillet lasagna",
+                     "spans:mojo grilled pork chops with black bean and orange salad",
+                     "spans:naan tarts with artichokes, pesto, and goat cheese",
+                     "spans:naan tarts with ricotta and sun-dried tomato and olive tapenade",
+                     "spans:pad thai",
+                     "spans:pan-roasted chicken breasts with artichokes and cherry tomatoes",
+                     "spans:quick risotto primavera",
+                     "spans:rustic peach-raspberry tart",
+                     "spans:sauteed chicken with cherry tomatoes, zucchini, and squash",
+                     "spans:sauteed chicken with tomatoes, olives, feta, and mint",
+                     "spans:shrimp fra diavolo with linguine",
+                     "spans:simple cream scones",
+                     "spans:simple skillet pizzas",
+                     "spans:skillet apple pie",
+                     "spans:skillet chicken and orzo with tomatoes and parmesan",
+                     "spans:skillet paella pasta",
+                     "spans:skillet-roasted butterflied chicken",
+                     "spans:spanish tapas salad",
+                     "spans:spice-rubbed pork chops with warm pineapple relish",
+                     "spans:spinach strudel",
+                     "spans:turkey cutlets with cranberries and red wine",
+                     "spans:wild mushroom ragout with farro"
+                 ],
+    "keywords":  {
+                     "Skillet Broccoli with Olive Oil and Garlic":  [
+                                                                        "Stir-Fried Broccoli with Garlic"
+                                                                    ],
+                     "Fast Buttery Peas":  [
+                                               "Buttery Peas with Shallot"
+                                           ],
+                     "Creamy Orzo with Peas and Parmesan":  [
+                                                                "Creamy Orzo with Parmesan"
+                                                            ],
+                     "Easy Couscous with Lemon and Parsley":  [
+                                                                  "Easy Toasted Couscous"
+                                                              ]
+                 }
+}
