@@ -172,18 +172,22 @@
     "atk-quick-family-cookbook::Skillet Tamale Pie": {
       "cookbookId": "atk-quick-family-cookbook",
       "title": "Skillet Tamale Pie",
-      "page": "108",
+      "page": 108,
       "favorite": true,
       "made": false,
       "want": false,
+      "hidden": false,
       "notes": "",
-      "ingredients": [],
+      "ingredients": [
+        "Corn bread"
+      ],
       "keywords": [],
-      "updatedAt": "2026-11-30T03:00:30.671Z",
-      "version": 1,
-      "lastFrom": "tvwm2hkc",
+      "updatedAt": "2026-11-30T16:38:12.975Z",
+      "version": 2,
+      "lastFrom": "vxzjm3bl",
       "absorbed": {
-        "tvwm2hkc": "2026-11-30T03:00:14.815Z"
+        "tvwm2hkc": "2026-11-30T03:00:14.815Z",
+        "vxzjm3bl": "2026-11-30T03:37:30.074Z"
       }
     },
     "cook-this-book::Big Shells with Escarole, 'Chovies & Mozz": {
@@ -463,14 +467,18 @@
       "favorite": true,
       "made": true,
       "want": false,
+      "hidden": false,
       "notes": "",
-      "ingredients": [],
+      "ingredients": [
+        "Ground beef"
+      ],
       "keywords": [],
-      "updatedAt": "2026-11-30T02:28:42.075Z",
-      "version": 1,
-      "lastFrom": "no2qaogu",
+      "updatedAt": "2026-11-30T16:38:12.977Z",
+      "version": 2,
+      "lastFrom": "vxzjm3bl",
       "absorbed": {
-        "no2qaogu": "2026-11-30T02:28:33.839Z"
+        "no2qaogu": "2026-11-30T02:28:33.839Z",
+        "vxzjm3bl": "2026-11-30T03:27:26.471Z"
       }
     },
     "slow-cooker-revolution::Tomatillo Chili with Pork and Hominy": {
@@ -480,14 +488,18 @@
       "favorite": true,
       "made": true,
       "want": false,
-      "notes": "",
-      "ingredients": [],
+      "hidden": false,
+      "notes": "Also good with chicken thighs instead of pork shoulder",
+      "ingredients": [
+        "Pork shoulder"
+      ],
       "keywords": [],
-      "updatedAt": "2026-11-30T02:28:42.075Z",
-      "version": 1,
-      "lastFrom": "no2qaogu",
+      "updatedAt": "2026-11-30T16:38:12.977Z",
+      "version": 2,
+      "lastFrom": "vxzjm3bl",
       "absorbed": {
-        "no2qaogu": "2026-11-30T02:28:33.840Z"
+        "no2qaogu": "2026-11-30T02:28:33.840Z",
+        "vxzjm3bl": "2026-11-30T03:28:02.965Z"
       }
     },
     "slow-cooker-revolution::White Chicken Chili": {
