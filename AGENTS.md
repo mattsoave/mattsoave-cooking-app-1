@@ -174,6 +174,10 @@ isn't part of it (a photo on a chapter opener made Old-Fashioned Chicken and
 Dumplings "8, 28"), set the recipe's own page in `pages`. When it's unclear
 whether a page belongs to the recipe, keep the range and add it to
 `open-questions.md`, or ask the user.
+With `toc.tsv`, an index line whose page groups belong to different recipes
+("mushrooms, 38–39, 58, 68, 123") also gives its keyword to the recipe that
+starts on each group's first page, when exactly one does. It doesn't change
+any recipe's pages. Groups a page apart ("313, 314") count as one.
 Sub-headings keep their parent as a keyword ("vinegar › white" gives "white
 vinegar" as well as "vinegar").
 

@@ -365,6 +365,36 @@ function buildWithToc(list) {
     if (!groups.has(span)) groups.set(span, []);
     groups.get(span).push(e);
   }
+  // A line whose page groups belong to different recipes ("mushrooms, 38–39,
+  // 58, 68, 123") collapses to a span covering many recipes, so below it lands
+  // on one recipe or is dropped. The recipe each page group starts on also
+  // gets the line's keywords. Pages and titles don't change.
+  const spread = (m, already) => {
+    const parts = m.row.pagesRaw.split(",").map((x) => x.trim()).filter(Boolean);
+    if (parts.length < 2) return;
+    // Groups a page apart are one recipe (a photo page and the recipe page,
+    // "313, 314"), so merge them into blocks first.
+    const blocks = [];
+    for (const part of parts) {
+      const [plo, phi] = String(parsePages(part)).split("-").map(Number);
+      const ptop = Number.isNaN(phi) || phi === undefined ? plo : phi;
+      const last = blocks[blocks.length - 1];
+      if (last && plo <= last.hi + 1) last.hi = Math.max(last.hi, ptop);
+      else blocks.push({ lo: plo, hi: ptop });
+    }
+    if (blocks.length < 2) return;
+    for (const b of blocks) {
+      if (already && already.tocPage >= b.lo && already.tocPage <= b.hi) continue;
+      // Only when exactly one recipe starts on the block's first page: an
+      // index span starts on its recipe's first page, and a page shared by
+      // two recipes (a bowl and its dressing) can't say which one is meant.
+      const starts = recs.filter((r) => r.tocPage === b.lo);
+      if (starts.length !== 1) continue;
+      const terms = ownTerms(m);
+      if (m.row.level === 0 && m.row.text.includes(",")) terms.push(m.row.text.split(",")[0].trim().toLowerCase());
+      mergeKeywords(starts[0], terms.filter((t) => !isSubset(words(t), words(starts[0].title))));
+    }
+  };
   for (const [span, members] of groups) {
     const [lo, hi] = span.split("-").map(Number).concat([Number(span)]).slice(0, 2);
     const top = Number.isNaN(hi) ? lo : hi;
@@ -376,6 +406,7 @@ function buildWithToc(list) {
         const texts = [...new Set(members.map((m) => (m.parent ? `${m.parent} › ` : "") + m.row.text))];
         tocReport.unmatched.push(`p.${span}: ${texts.map((t) => `"${t}"`).join(", ")}`);
       }
+      for (const m of members) spread(m, null);
       continue;
     }
     for (const m of members) {
@@ -393,19 +424,29 @@ function buildWithToc(list) {
         // a note spanning several recipes, not part of one.
         if (best === 0) {
           tocReport.unmatched.push(`p.${span}: "${(m.parent ? `${m.parent} › ` : "") + m.row.text}" (spans several recipes, matches none by name)`);
+          spread(m, null);
           continue;
         }
       }
       assign(target, m, span);
+      if (cands.length > 1) spread(m, target);
     }
   }
 
+  // An entry's keywords: its headings, plus its own text when it's a
+  // flush-left lowercase ingredient line with no heading ("mushrooms, 38–39").
+  function ownTerms(m) {
+    const t = m.row.text;
+    if (m.row.level === 0 && /^[a-z]/.test(t) && !t.includes(",")) return m.keywords.concat([cleanHeading(t).toLowerCase()]);
+    return m.keywords;
+  }
   function assign(target, m, span, titled) {
     // Lowercase entries are notes ("about", "cooking"): they add keywords but
     // don't decide the recipe's page span. With matchLowercase, one printed
     // with the recipe's title (`titled`) does.
     if (titled || !/^[a-z]/.test(m.row.text)) target.spans.set(span, (target.spans.get(span) || 0) + 1);
     mergeKeywords(target, m.keywords);
+    mergeKeywords(target, ownTerms(m).slice(m.keywords.length).filter((t) => !isSubset(words(t), words(target.title))));
     // A flush-left entry printed under another name is indexed under its
     // first term ("Pine Nuts, Marinated, ..." is listed under "pine nuts").
     // Skip it when the title already contains every word.
