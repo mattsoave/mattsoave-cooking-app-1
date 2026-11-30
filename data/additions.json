@@ -1,6 +1,158 @@
 {
   "schemaVersion": 2,
   "recipes": {
+    "5-in-5::Angel Hair with Corn, Feta & Tomato": {
+      "cookbookId": "5-in-5",
+      "title": "Angel Hair with Corn, Feta & Tomato",
+      "page": "38-39",
+      "favorite": false,
+      "made": false,
+      "want": true,
+      "notes": "",
+      "ingredients": [],
+      "keywords": [],
+      "updatedAt": "2026-11-30T01:10:34.763Z",
+      "version": 1,
+      "lastFrom": "1awpu7sx",
+      "absorbed": {
+        "1awpu7sx": "2026-11-29T23:10:22.716Z"
+      }
+    },
+    "5-in-5::Cavatelli with Cauliflower & Red Pepper Flakes": {
+      "cookbookId": "5-in-5",
+      "title": "Cavatelli with Cauliflower & Red Pepper Flakes",
+      "page": "32-33",
+      "favorite": false,
+      "made": false,
+      "want": true,
+      "notes": "",
+      "ingredients": [
+        "Anchovies"
+      ],
+      "keywords": [],
+      "updatedAt": "2026-11-30T01:10:34.765Z",
+      "version": 1,
+      "lastFrom": "1awpu7sx",
+      "absorbed": {
+        "1awpu7sx": "2026-11-29T23:12:40.071Z"
+      }
+    },
+    "5-in-5::Chicken Thighs in Tomato & Olive Sauce": {
+      "cookbookId": "5-in-5",
+      "title": "Chicken Thighs in Tomato & Olive Sauce",
+      "page": "146-147",
+      "favorite": false,
+      "made": false,
+      "want": true,
+      "notes": "",
+      "ingredients": [
+        "Oranges"
+      ],
+      "keywords": [],
+      "updatedAt": "2026-11-30T01:10:34.765Z",
+      "version": 1,
+      "lastFrom": "1awpu7sx",
+      "absorbed": {
+        "1awpu7sx": "2026-11-29T23:06:56.579Z"
+      }
+    },
+    "5-in-5::Chicken with Snow Peas & Red Pepper Flakes": {
+      "cookbookId": "5-in-5",
+      "title": "Chicken with Snow Peas & Red Pepper Flakes",
+      "page": "170-171",
+      "favorite": false,
+      "made": false,
+      "want": false,
+      "notes": "",
+      "ingredients": [
+        "Chicken thighs",
+        "Oranges"
+      ],
+      "keywords": [],
+      "updatedAt": "2026-11-30T01:10:34.765Z",
+      "version": 1,
+      "lastFrom": "1awpu7sx",
+      "absorbed": {
+        "1awpu7sx": "2026-11-29T23:06:38.221Z"
+      }
+    },
+    "5-in-5::Garlic Chicken with Asparagus": {
+      "cookbookId": "5-in-5",
+      "title": "Garlic Chicken with Asparagus",
+      "page": "160-161",
+      "favorite": false,
+      "made": false,
+      "want": false,
+      "notes": "",
+      "ingredients": [
+        "Chicken thighs",
+        "Parsley",
+        "Lemon"
+      ],
+      "keywords": [],
+      "updatedAt": "2026-11-30T01:10:34.765Z",
+      "version": 1,
+      "lastFrom": "1awpu7sx",
+      "absorbed": {
+        "1awpu7sx": "2026-11-29T23:05:13.212Z"
+      }
+    },
+    "5-in-5::Orecchiette with Mushrooms, Spinach & Goat Cheese": {
+      "cookbookId": "5-in-5",
+      "title": "Orecchiette with Mushrooms, Spinach & Goat Cheese",
+      "page": 35,
+      "favorite": false,
+      "made": false,
+      "want": true,
+      "notes": "",
+      "ingredients": [],
+      "keywords": [],
+      "updatedAt": "2026-11-30T01:10:34.765Z",
+      "version": 1,
+      "lastFrom": "1awpu7sx",
+      "absorbed": {
+        "1awpu7sx": "2026-11-29T23:11:53.562Z"
+      }
+    },
+    "5-in-5::Pork Saltimbocca": {
+      "cookbookId": "5-in-5",
+      "title": "Pork Saltimbocca",
+      "page": "156-157",
+      "favorite": false,
+      "made": false,
+      "want": false,
+      "notes": "",
+      "ingredients": [
+        "Pork tenderloin",
+        "Sage"
+      ],
+      "keywords": [],
+      "updatedAt": "2026-11-30T01:10:34.765Z",
+      "version": 1,
+      "lastFrom": "1awpu7sx",
+      "absorbed": {
+        "1awpu7sx": "2026-11-29T23:03:51.131Z"
+      }
+    },
+    "5-in-5::Salisbury Steak": {
+      "cookbookId": "5-in-5",
+      "title": "Salisbury Steak",
+      "page": "158-159",
+      "favorite": false,
+      "made": false,
+      "want": false,
+      "notes": "",
+      "ingredients": [
+        "Ground beef"
+      ],
+      "keywords": [],
+      "updatedAt": "2026-11-30T01:10:34.765Z",
+      "version": 1,
+      "lastFrom": "1awpu7sx",
+      "absorbed": {
+        "1awpu7sx": "2026-11-29T23:04:15.967Z"
+      }
+    },
     "anythings-pastable::Tortellini in Kimchi Parmesan Brodo": {
       "cookbookId": "anythings-pastable",
       "title": "Tortellini in Kimchi Parmesan Brodo",
@@ -17,6 +169,42 @@
         "1awpu7sx": "2026-11-29T07:27:05.924Z"
       }
     },
+    "cook-this-book::Big Shells with Escarole, 'Chovies & Mozz": {
+      "cookbookId": "cook-this-book",
+      "title": "Big Shells with Escarole, 'Chovies & Mozz",
+      "page": "156-157",
+      "favorite": false,
+      "made": false,
+      "want": false,
+      "notes": "",
+      "ingredients": [
+        "Anchovy"
+      ],
+      "keywords": [],
+      "updatedAt": "2026-11-30T01:10:34.765Z",
+      "version": 1,
+      "lastFrom": "1awpu7sx",
+      "absorbed": {
+        "1awpu7sx": "2026-11-30T00:57:09.265Z"
+      }
+    },
+    "cook-this-book::Crispy McCrisperson Chicken Thighs with Herby Peas & Fennel": {
+      "cookbookId": "cook-this-book",
+      "title": "Crispy McCrisperson Chicken Thighs with Herby Peas & Fennel",
+      "page": "62-63",
+      "favorite": false,
+      "made": false,
+      "want": true,
+      "notes": "",
+      "ingredients": [],
+      "keywords": [],
+      "updatedAt": "2026-11-30T01:10:34.765Z",
+      "version": 1,
+      "lastFrom": "1awpu7sx",
+      "absorbed": {
+        "1awpu7sx": "2026-11-30T00:21:20.758Z"
+      }
+    },
     "cook-this-book::Golden Get-Well Soup": {
       "cookbookId": "cook-this-book",
       "title": "Golden Get-Well Soup",
@@ -26,14 +214,112 @@
       "want": false,
       "notes": "",
       "ingredients": [
-        "Chicken thighs"
+        "Chicken thighs",
+        "Scallions",
+        "Ginger",
+        "Lime",
+        "Cilantro"
       ],
       "keywords": [],
-      "updatedAt": "2026-11-30T00:57:21.673Z",
-      "version": 1,
-      "lastFrom": "vxzjm3bl",
+      "updatedAt": "2026-11-30T01:10:34.765Z",
+      "version": 2,
+      "lastFrom": "merge",
       "absorbed": {
-        "vxzjm3bl": "2026-11-30T00:46:54.963Z"
+        "vxzjm3bl": "2026-11-30T00:46:54.963Z",
+        "1awpu7sx": "2026-11-30T00:48:59.036Z"
+      }
+    },
+    "cook-this-book::Hot 'n' Crispy Chicken Cutlets with Kimchi Ranch": {
+      "cookbookId": "cook-this-book",
+      "title": "Hot 'n' Crispy Chicken Cutlets with Kimchi Ranch",
+      "page": "66-67",
+      "favorite": false,
+      "made": false,
+      "want": true,
+      "notes": "",
+      "ingredients": [
+        "Greek yogurt",
+        "Chicken breast"
+      ],
+      "keywords": [],
+      "updatedAt": "2026-11-30T01:10:34.765Z",
+      "version": 1,
+      "lastFrom": "1awpu7sx",
+      "absorbed": {
+        "1awpu7sx": "2026-11-30T00:29:41.309Z"
+      }
+    },
+    "cook-this-book::Milk-Braised Chicken with Bacon, Beans & Kale": {
+      "cookbookId": "cook-this-book",
+      "title": "Milk-Braised Chicken with Bacon, Beans & Kale",
+      "page": "64-65",
+      "favorite": false,
+      "made": false,
+      "want": true,
+      "notes": "",
+      "ingredients": [],
+      "keywords": [],
+      "updatedAt": "2026-11-30T01:10:34.765Z",
+      "version": 1,
+      "lastFrom": "1awpu7sx",
+      "absorbed": {
+        "1awpu7sx": "2026-11-30T00:21:53.724Z"
+      }
+    },
+    "cook-this-book::One-Pot Chicken & Schmaltzy Rice with Lemony Yog": {
+      "cookbookId": "cook-this-book",
+      "title": "One-Pot Chicken & Schmaltzy Rice with Lemony Yog",
+      "page": "166-168",
+      "favorite": false,
+      "made": true,
+      "want": false,
+      "notes": "",
+      "ingredients": [],
+      "keywords": [],
+      "updatedAt": "2026-11-30T01:10:34.765Z",
+      "version": 1,
+      "lastFrom": "1awpu7sx",
+      "absorbed": {
+        "1awpu7sx": "2026-11-30T00:59:20.076Z"
+      }
+    },
+    "cook-this-book::Orzo al Limone": {
+      "cookbookId": "cook-this-book",
+      "title": "Orzo al Limone",
+      "page": "144-145",
+      "favorite": false,
+      "made": false,
+      "want": true,
+      "notes": "",
+      "ingredients": [
+        "Lemon",
+        "Parmesan"
+      ],
+      "keywords": [],
+      "updatedAt": "2026-11-30T01:10:34.765Z",
+      "version": 1,
+      "lastFrom": "1awpu7sx",
+      "absorbed": {
+        "1awpu7sx": "2026-11-30T00:53:35.268Z"
+      }
+    },
+    "cook-this-book::Paccheri with Pork & Lentil Ragù": {
+      "cookbookId": "cook-this-book",
+      "title": "Paccheri with Pork & Lentil Ragù",
+      "page": "152-153",
+      "favorite": false,
+      "made": false,
+      "want": true,
+      "notes": "",
+      "ingredients": [
+        "Ground pork"
+      ],
+      "keywords": [],
+      "updatedAt": "2026-11-30T01:10:34.765Z",
+      "version": 1,
+      "lastFrom": "1awpu7sx",
+      "absorbed": {
+        "1awpu7sx": "2026-11-30T00:56:02.266Z"
       }
     },
     "cook-this-book::Perfect Poached Eggs with Spiced Chickpeas & Smothered Pita Chips": {
