@@ -310,12 +310,11 @@ false.
 
 **Lists.** Under the search box, "★ Favorites", "✓ Made", and "⚑ Want to try"
 buttons (with counts) each show one list. One list is on at a time; tapping it
-again, or "Search all recipes" in the banner, turns it off. While a list is on,
-an empty search shows the whole list by book then title (`listRecipes`), and
-search looks only inside the list (`searchRecipes(..., { list })`). The banner
-("Only searching the 3 recipes you've made."), the search placeholder, the
-count line, and the no-results hint all say so, so nobody mistakes a list
-search for a full one. The list resets on reload.
+again turns it off. While a list is on, an empty search shows the whole list
+by book then title (`listRecipes`), and search looks only inside the list
+(`searchRecipes(..., { list })`). The pressed pill, the search placeholder,
+the count line, and the no-results hint say so; there's no separate banner
+(the pill already shows it). The list resets on reload.
 
 **Hidden.** "Hide this recipe" at the bottom of the detail screen sets
 `hidden: true`, for a recipe nobody will make. It's saved, exported, imported,
@@ -457,9 +456,12 @@ one.
 ## Working in git
 
 - Before starting work, `git fetch` and compare `main` with `origin/main`. The
-  other user may have pushed since your last session. If `main` is only
-  behind, fast-forward it (`git merge --ff-only origin/main`). If it also has
-  local commits that aren't on GitHub, flag them instead of merging.
+  other user may have pushed since your last session. If `main` is behind,
+  bring it up to date: fast-forward it (`git merge --ff-only origin/main`),
+  or, if it also has local commits, rebase them onto `origin/main`
+  (`git rebase origin/main`) and re-check the version. Local commits that
+  aren't on GitHub yet are normal (another chat on this machine may have made
+  them); build on top of them, and remember a push sends them too.
 - Run `git push` as its own command, not chained with others or inside a
   script. Kiro Crew's push rule refuses a push it can't check before it runs.
 - Before editing, check the branch (`git branch --show-current`) and

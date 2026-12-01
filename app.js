@@ -1,5 +1,5 @@
 // Cookbook Recipe Finder - app shell. Bump VERSION with CACHE in sw.js on release.
-const VERSION = "46";
+const VERSION = "47";
 
 const $ = (id) => document.getElementById(id);
 const els = {
@@ -32,9 +32,6 @@ const els = {
   hiddenToggleLabel: $("hidden-toggle-label"),
   // Favorites / Made / Want to try buttons under the search box
   listBtns: document.querySelectorAll(".list-btn"),
-  listBanner: $("list-banner"),
-  listBannerText: $("list-banner-text"),
-  listOff: $("list-off"),
   dTitle: $("d-title"),
   dSub: $("d-sub"),
   dIndexWrap: $("d-index-wrap"),
@@ -192,13 +189,14 @@ function mineLine(row) {
 
 // ---- Lists: Favorites / Made / Want to try ----
 // One list can be on at a time. While it's on, the list shows with no search
-// words, and search looks only inside it. The banner says so.
+// words, and search looks only inside it. The pressed pill, the search
+// placeholder, and the count line say so.
 
 // `the` + `many` reads as a phrase: "your favorites", "the recipes you've made".
 const LIST_NAMES = {
-  favorite: { the: "your", many: "favorites", one: "favorite", button: "Favorite" },
-  made: { the: "the", many: "recipes you've made", one: "recipe you've made", button: "Made it" },
-  want: { the: "the", many: "recipes you want to try", one: "recipe you want to try", button: "Want to try" }
+  favorite: { the: "your", many: "favorites", one: "favorite", button: "Favorite", pill: "Favorites" },
+  made: { the: "the", many: "recipes you've made", one: "recipe you've made", button: "Made it", pill: "Made" },
+  want: { the: "the", many: "recipes you want to try", one: "recipe you want to try", button: "Want to try", pill: "Want to try" }
 };
 let activeList = null;
 
@@ -223,14 +221,9 @@ function renderLists(q) {
     b.querySelector(".n").textContent = n ? `(${n})` : "";
   }
   if (!activeList) {
-    els.listBanner.hidden = true;
     els.search.placeholder = "Search recipe titles\u2026";
     return;
   }
-  const n = listCount(activeList); // banner keeps the whole list
-  const name = n === 1 ? LIST_NAMES[activeList].one : LIST_NAMES[activeList].many;
-  els.listBanner.hidden = false;
-  els.listBannerText.textContent = `Only searching ${LIST_NAMES[activeList].the} ${n} ${name}.`;
   els.search.placeholder = activeList === "favorite"
     ? "Search your favorites\u2026"
     : `Search ${LIST_NAMES[activeList].many}\u2026`;
@@ -242,10 +235,6 @@ for (const b of els.listBtns) {
     render(els.search.value);
   });
 }
-els.listOff.addEventListener("click", () => {
-  activeList = null;
-  render(els.search.value);
-});
 
 function render(query) {
   const q = query.trim();
@@ -300,7 +289,7 @@ function render(query) {
     } else if (activeList && !q) {
       els.hint.textContent = `No ${names.many} yet. Open a recipe and tap ${names.button}.`;
     } else if (activeList) {
-      els.hint.textContent = `None of ${names.the} ${names.many} match "${q}". Tap Search all recipes to look in every book.`;
+      els.hint.textContent = `None of ${names.the} ${names.many} match "${q}". Tap ${names.pill} again to look in every book.`;
     } else {
       els.hint.textContent = includeKeywords
         ? `No recipes or ingredients match "${q}".`
