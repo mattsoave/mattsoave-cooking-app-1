@@ -2655,6 +2655,44 @@
         { "title": "Whole Wheat Pasta", "page": "78-81", "chapter": "Pasta", "keywords": ["kitchen notes and tips", "pasta"] },
         { "title": "Zesty Orange and Calabrian Pepper Sauce", "page": "252-253", "chapter": "Down to Basics", "keywords": ["basic recipes", "chilies", "oranges and orange juice"] }
       ]
+    },
+    {
+      "id": "rancho-gordo-heirloom-bean-guide",
+      "title": "The Rancho Gordo Heirloom Bean Guide",
+      "author": "Steve Sando and Julia Newberry",
+      "source": "index",
+      "recipes": [
+        { "title": "Ayocote Morado Beans with Pickled Chiles", "page": "142-143", "keywords": ["ayocote morado beans", "jalapeños", "pickled jalapeños", "red onions"] },
+        { "title": "Ayocote Negro Beans with Wild Mushrooms", "page": "146-147", "keywords": ["ayocote negro beans", "chanterelle mushrooms", "mushrooms", "wild mushrooms"] },
+        { "title": "Beans on Toast with Poblanos and Queso Fresco", "page": "106-107", "keywords": ["bread", "farmer cheese", "moro beans", "poblano chiles", "queso fresco", "toast"] },
+        { "title": "Caballero Beans with Clams and Chorizo", "page": "58-59", "keywords": ["alubia blanca beans", "caballero beans", "chorizo", "clams", "red bell peppers", "sausage", "tomatoes"] },
+        { "title": "Carne en su Jugo", "page": "98-99", "keywords": ["bacon", "cilantro", "jalapeños", "mayocoba beans", "serrano chiles", "tomatillos"] },
+        { "title": "Cauliflower with Cassoulet beans and capers", "page": "62-63", "keywords": ["alubia blanca beans", "capers", "cassoulet (tarbais) beans", "paprika", "smoked paprika"] },
+        { "title": "Charro Beans", "page": "82-83", "keywords": ["bacon", "flor de junio beans", "red bell peppers", "serrano chiles"] },
+        { "title": "Christmas Lima, Sausage, and Fennel Stew", "page": "162-163", "keywords": ["christmas lima beans", "fennel", "sausage", "stews"] },
+        { "title": "Flageolet Salad with Lemon, Radishes, and Oven-roasted Tomatoes", "page": "78-79", "keywords": ["cherry tomatoes", "flageolet beans", "lemons", "parsley", "radishes", "red onions", "salads", "tomatoes"] },
+        { "title": "Frijoles Borrachos (Drunken Beans)", "page": "126-127", "keywords": ["bacon", "beer", "mushrooms", "serrano chiles", "vaquero beans"] },
+        { "title": "Garbanzo Beans, Spinach, and Smoked Paprika", "page": "158-159", "keywords": ["garbanzos/chickpeas (cicer arietinum)", "greens", "paprika", "smoked paprika", "spinach"] },
+        { "title": "Good Mother Stallards with Tomatillo Salsa", "page": "86-87", "keywords": ["good mother stallard beans", "salsa", "serrano chiles", "tomatillos"] },
+        { "title": "Heirloom Bean Pot Pie", "page": "74-75", "keywords": ["english peas", "eye of the goat beans", "fennel", "leeks", "mushrooms", "peas", "pie crust", "pot pie", "puff pastry"] },
+        { "title": "Italian White Bean and Tuna Salad", "page": "54-55", "keywords": ["alubia blanca beans", "cassoulet (tarbais) beans", "fish", "red bell peppers", "red onions", "royal corona beans", "salads", "tuna"] },
+        { "title": "Italian-Style Beans on Toast", "page": "94-95", "keywords": ["bread", "marcella beans", "toast"] },
+        { "title": "Lentil Stew with Mushrooms", "page": "170-171", "keywords": ["french-style green lentils", "green lentils", "lentils (lens culinaris)", "mushrooms", "potatoes", "stews"] },
+        { "title": "Lila Beans with Fried Ricotta", "page": "90-91", "keywords": ["epazote", "jalapeños", "lila beans", "ricotta", "serrano chiles"] },
+        { "title": "Marinated Royal Corona Beans", "page": "150-151", "keywords": ["lemons", "parsley", "royal corona beans", "shallots"] },
+        { "title": "Moros y Cristianos (Black Beans and Rice)", "page": "102-103", "keywords": ["bacon", "green bell peppers", "midnight black beans", "rice"] },
+        { "title": "New Orleans-Style Red Beans and Rice", "page": "70-71", "keywords": ["andouille sausage", "domingo rojo beans", "green bell peppers", "red beans", "rice", "sausage"] },
+        { "title": "Pasta e Fagioli", "page": "66-67", "keywords": ["cranberry beans", "pancetta", "soups"] },
+        { "title": "Rebosero Beans with Goat Cheese and Pickled Shallots", "page": "114-115", "keywords": ["goat cheese", "jalapeños", "pickled shallots", "rebosero beans", "shallots"] },
+        { "title": "Refried Beans", "page": "110-111", "keywords": ["pinto beans"] },
+        { "title": "Rio Zape Beans with Pickled Nopales", "page": "118-119", "keywords": ["chile de árbol", "jalapeños", "nopales", "rio zape beans", "serrano chiles"] },
+        { "title": "Salmon, Corn, and Yellow Eye Bean Chowder", "page": "130-131", "keywords": ["bacon", "chowder", "corn", "fish", "pancetta", "salmon", "soups", "yellow eye beans"] },
+        { "title": "Santa Maria Pinquito Beans with Chorizo and Chard", "page": "122-123", "keywords": ["chard", "chorizo", "greens", "queso fresco", "rainbow chard", "santa maria pinquito beans", "sausage"] },
+        { "title": "Shaved Carrot and Cilantro Salad with Scarlet Runner Beans", "page": "154-155", "keywords": ["carrots", "cilantro", "green onions", "pumpkin seeds", "radishes", "salads", "scarlet runner beans"] },
+        { "title": "Succotash Salad with White Lima Beans", "page": "166-167", "keywords": ["basil", "corn", "large white lima beans", "onions", "salads", "tomatoes"] },
+        { "title": "Tepary Beans with Smoked Salmon and Ricotta", "page": "138-139", "keywords": ["crème fraiche", "fish", "ricotta", "salmon", "smoked salmon", "tepary beans (phaseolus acutifolius)"] },
+        { "title": "Yellow Indian Woman Beans and Wild Rice Salad", "page": "134-135", "keywords": ["corn", "nopales", "radishes", "salads", "tomatoes", "wild rice", "yellow indian woman beans"] }
+      ]
     }
   ]
 }
