@@ -1,0 +1,87 @@
+{
+  "titles": {
+    "Kale › Caesar Salad": "Kale Caesar Salad",
+    "Mayonnaise › Caesar Salad": "Caesar Salad Dressing",
+    "Dressings › Caesar Salad": "Caesar Salad Dressing",
+    "Zucchini › and Corn, Pan-Seared": "Pan-Seared Zucchini and Corn",
+    "Corn › and Zucchini, Pan-Seared": "Pan-Seared Zucchini and Corn",
+    "Brussels Sprout › and Shallots, Roasted": "Roasted Brussels Sprouts and Shallots"
+  },
+  "pages": {
+    "Caesar Salad Dressing": "824",
+    "Honey-Miso Mayonnaise": "902-903",
+    "All-American Meat Loaf": "531-534",
+    "Beer-Battered Fried Cod": "892-894"
+  },
+  "add": [
+    {
+      "chapter": "Eggs, Dairy, and the Science of Breakfast",
+      "title": "Cream Cheese–Orange Glaze",
+      "page": 170
+    },
+    {
+      "chapter": "Greens, Emulsions, and the Science of Salads",
+      "title": "Garlic Mayonnaise",
+      "page": 808
+    },
+    {
+      "chapter": "Greens, Emulsions, and the Science of Salads",
+      "title": "Garlic-Herb Mayonnaise",
+      "page": 808
+    },
+    {
+      "chapter": "Greens, Emulsions, and the Science of Salads",
+      "title": "Horseradish Mayonnaise",
+      "page": 808
+    },
+    {
+      "chapter": "Greens, Emulsions, and the Science of Salads",
+      "title": "Roasted Red Pepper Mayonnaise",
+      "page": 808
+    },
+    {
+      "chapter": "Greens, Emulsions, and the Science of Salads",
+      "title": "Bacon Mayonnaise",
+      "page": 809
+    },
+    {
+      "chapter": "Greens, Emulsions, and the Science of Salads",
+      "title": "Chipotle-Lime Mayonnaise",
+      "page": 809
+    },
+    {
+      "chapter": "Greens, Emulsions, and the Science of Salads",
+      "title": "Spicy Garlic-Chili Mayonnaise",
+      "page": 809
+    },
+    {
+      "chapter": "Greens, Emulsions, and the Science of Salads",
+      "title": "Sun-Dried Tomato Mayonnaise",
+      "page": 809
+    },
+    {
+      "chapter": "Greens, Emulsions, and the Science of Salads",
+      "title": "Tartar Sauce",
+      "page": 809
+    },
+    {
+      "chapter": "Batter, Breadings, and the Science of Frying",
+      "title": "Joël Robuchon's Slow-Cooked French Fries",
+      "page": 913
+    }
+  ],
+  "keywords": {},
+  "exclude": [],
+  "excludeChapters": [],
+  "keep": [],
+  "reviewed": [
+    "not-in-index:hot buttered peas",
+    "spans:the best short-rib chili with beans",
+    "spans:tender italian meatballs with rich tomato sauce",
+    "spans:chopped greek salad",
+    "spans:eggplant parmesan casserole",
+    "index-page:caesar salad dressing:808",
+    "spans:caesar salad dressing",
+    "spans:honey-miso mayonnaise"
+  ]
+}

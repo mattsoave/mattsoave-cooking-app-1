@@ -4,7 +4,8 @@ Questions for the users that don't block the work. Agents add new ones here inst
 
 ## Open
 
-None right now.
+1. The Food Lab, page ranges that start on the science discussion before the recipe: the index cites the lead-in pages along with the recipe, so about 40 recipes show a range starting before the recipe's own start page. Examples: Light and Fluffy Buttermilk Pancakes 142-150 (recipe on 150), Foolproof Homemade Mayonnaise 801-807 (recipe on 807), Foolproof Hollandaise Sauce 107-111 (recipe on 111), Basic Almost-No-Stir Risotto 749-754 (recipe on 754). In the meantime the ranges are kept as printed, apart from All-American Meat Loaf (531-534, dropping 525) and Beer-Battered Fried Cod (892-894, dropping 850). If you'd rather every recipe start on its own page, the agent can set each one's chapter-page start in `pages` in `intake/the-food-lab/overrides.json` and rebuild.
+2. The Food Lab, Joël Robuchon's Slow-Cooked French Fries (p. 913): the index lists it under French Fries with a photo page, so it's added as a recipe in the frying chapter. If it's only a sidebar about his method rather than a recipe, remove it from `add` in `intake/the-food-lab/overrides.json` and rebuild.
 
 ## Answered
 
