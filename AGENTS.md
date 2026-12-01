@@ -270,6 +270,15 @@ two.
 - The toggle ("Also search ingredients & categories") is a checkbox in the
   header; `app.js` persists it in `localStorage` (`cooking.includeKeywords`,
   default off) and shows a "matches: …" hint on keyword-only hits.
+- Sort order: a "Sort: Standard | Random" toggle sits under the list pills.
+  Standard is the ranking above (or book then title for a list). Random
+  orders results with `shuffled(rows, seed)` in `search.js`, which hashes the
+  seed with each recipe's book and title, so the same seed gives the same
+  order and narrowing a search keeps recipes in the same relative order.
+  `app.js` saves the mode and seed in `localStorage` (`cooking.sort`,
+  `cooking.sortSeed`), so a random order survives closing the app. Choosing
+  Random, or tapping it again, picks a new seed. A list's count line says
+  "shuffled" instead of "by book".
 - `flattenRecipes` also dedupes by (title + page) within a book, as a backstop.
 - `app.js` is the shell: load, render, highlight, recipe detail, export,
   service worker.

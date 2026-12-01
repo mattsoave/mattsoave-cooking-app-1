@@ -245,7 +245,25 @@
     return false;
   }
 
-  const api = { flattenRecipes, searchRecipes, listRecipes, inList, visible, LISTS, extraTerms, matchesTerm, SAME, _norm: norm };
+  // Random order that stays the same for a given seed. Each recipe's place
+  // comes from a hash of the seed and the recipe (book + title), so a recipe
+  // keeps its relative place across searches until the seed changes.
+  function hash(str) {
+    let h = 2166136261; // FNV-1a, 32-bit
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+  function shuffled(rows, seed) {
+    const s = String(seed);
+    const keyed = rows.map((row) => [hash(`${s}\u0000${row.cookbookId}::${row.title}`), row]);
+    keyed.sort((a, b) => a[0] - b[0] || norm(a[1].title).localeCompare(norm(b[1].title)));
+    return keyed.map((k) => k[1]);
+  }
+
+  const api = { flattenRecipes, searchRecipes, listRecipes, inList, visible, shuffled, LISTS, extraTerms, matchesTerm, SAME, _norm: norm };
   if (typeof module !== "undefined" && module.exports) {
     module.exports = api;
   } else {

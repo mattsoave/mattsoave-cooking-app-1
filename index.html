@@ -129,6 +129,14 @@
     .list-btn[aria-pressed="true"] .fav-star,
     .list-btn[aria-pressed="true"] .made-mark,
     .list-btn[aria-pressed="true"] .want-mark { color: var(--accent-text); }
+    .sort-toggle { display: flex; align-items: center; gap: 4px; margin-top: 8px; font-size: 0.82rem; }
+    .sort-label { color: var(--muted); margin-right: 4px; }
+    .sort-btn {
+      font: inherit; font-size: 0.82rem; cursor: pointer;
+      background: var(--surface-2); color: var(--text);
+      border: none; border-radius: 999px; padding: 4px 12px;
+    }
+    .sort-btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); }
     .list-banner {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       margin-top: 8px; padding: 8px 10px 8px 12px; font-size: 0.85rem;
@@ -316,6 +324,11 @@
       <button class="list-btn" data-list="favorite" aria-pressed="false"><span class="fav-star" aria-hidden="true">&#9733;</span>Favorites <span class="n"></span></button>
       <button class="list-btn" data-list="made" aria-pressed="false"><span class="made-mark" aria-hidden="true">&#10003;</span>Made <span class="n"></span></button>
       <button class="list-btn" data-list="want" aria-pressed="false"><span class="want-mark" aria-hidden="true">&#9873;&#xFE0E;</span>Want to try <span class="n"></span></button>
+    </div>
+    <div class="sort-toggle" role="group" aria-label="Sort order">
+      <span class="sort-label">Sort</span>
+      <button class="sort-btn" data-sort="standard" aria-pressed="true">Standard</button>
+      <button class="sort-btn" data-sort="random" aria-pressed="false" title="Tap again to reshuffle">Random</button>
     </div>
     <div class="list-banner" id="list-banner" hidden>
       <span id="list-banner-text"></span>

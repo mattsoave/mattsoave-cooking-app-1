@@ -1,5 +1,5 @@
 // Cookbook Recipe Finder - app shell. Bump VERSION with CACHE in sw.js on release.
-const VERSION = "44";
+const VERSION = "45";
 
 const $ = (id) => document.getElementById(id);
 const els = {
@@ -66,6 +66,35 @@ els.kwToggle.checked = includeKeywords;
 // Whether search and lists include recipes marked hidden. Always starts off,
 // and isn't saved, so hidden recipes stay hidden after a reload.
 let includeHidden = false;
+
+// Sort order for results: "standard" (search.js's ranking, or book then title
+// for a list) or "random". Random uses a stored seed, so the order survives a
+// reload; choosing Random, or tapping it again, picks a new seed.
+const SORT_KEY = "cooking.sort";
+const SEED_KEY = "cooking.sortSeed";
+let sortMode = localStorage.getItem(SORT_KEY) === "random" ? "random" : "standard";
+let sortSeed = localStorage.getItem(SEED_KEY) || newSeed();
+if (sortMode === "random") localStorage.setItem(SEED_KEY, sortSeed);
+function newSeed() {
+  return String(Math.floor(Math.random() * 4294967296));
+}
+const sortBtns = document.querySelectorAll(".sort-btn");
+function renderSort() {
+  for (const b of sortBtns) b.setAttribute("aria-pressed", b.dataset.sort === sortMode ? "true" : "false");
+}
+for (const b of sortBtns) {
+  b.addEventListener("click", () => {
+    sortMode = b.dataset.sort;
+    if (sortMode === "random") {
+      sortSeed = newSeed();
+      localStorage.setItem(SEED_KEY, sortSeed);
+    }
+    localStorage.setItem(SORT_KEY, sortMode);
+    renderSort();
+    render(els.search.value);
+  });
+}
+renderSort();
 
 // This phone's additions that the app doesn't have yet. See notes.js.
 const NOTES_KEY = "cooking.myNotes";
@@ -239,9 +268,10 @@ function render(query) {
   els.mineBar.hidden = true;
   els.hint.style.display = "none";
   const names = activeList && LIST_NAMES[activeList];
-  const matches = q
+  let matches = q
     ? CookingSearch.searchRecipes(index, q, { includeKeywords, list: activeList, includeHidden })
     : CookingSearch.listRecipes(index, activeList, { includeHidden });
+  if (sortMode === "random") matches = CookingSearch.shuffled(matches, sortSeed);
   // Hidden recipes that would match, so the count line can say they're left out.
   const hiddenOut = includeHidden ? 0 : (q
     ? CookingSearch.searchRecipes(index, q, { includeKeywords, list: activeList, includeHidden: true })
@@ -254,7 +284,7 @@ function render(query) {
       : "";
   } else if (!q) {
     els.meta.textContent = matches.length
-      ? `${matches.length} ${matches.length === 1 ? names.one : names.many}, by book${hiddenNote}`
+      ? `${matches.length} ${matches.length === 1 ? names.one : names.many}${sortMode === "random" ? ", shuffled" : ", by book"}${hiddenNote}`
       : "";
   } else {
     els.meta.textContent = matches.length

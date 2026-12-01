@@ -187,4 +187,20 @@ t("favorites come first only inside a tier: a favorite eggplant stays below ever
     ["Jammy Eggs", "Fancy French Egg Salad", "Roasted Eggplant", "Eggplant Parmesan"]);
 });
 
+t("shuffled gives the same order for the same seed and a new one for another seed", () => {
+  const { shuffled } = require("../search.js");
+  const recipes = [];
+  for (let i = 0; i < 30; i++) recipes.push({ title: `Recipe ${i}`, page: i });
+  const idx = flattenRecipes({ cookbooks: [{ id: "b", title: "B", recipes }] });
+  const order = (seed) => shuffled(idx, seed).map((r) => r.title).join("|");
+  assert.strictEqual(order("123"), order("123"), "same seed, same order");
+  assert.notStrictEqual(order("123"), order("456"), "new seed, new order");
+  assert.notStrictEqual(order("123"), idx.map((r) => r.title).join("|"), "not the standard order");
+  assert.strictEqual(shuffled(idx, "123").length, idx.length);
+  // A subset keeps the same relative order, so narrowing a search doesn't reshuffle.
+  const sub = idx.filter((r, i) => i % 3 === 0);
+  const full = shuffled(idx, "123").filter((r) => sub.includes(r)).map((r) => r.title);
+  assert.deepStrictEqual(shuffled(sub, "123").map((r) => r.title), full);
+});
+
 console.log(`\n${pass} tests passed`);
