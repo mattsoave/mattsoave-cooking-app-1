@@ -1,5 +1,5 @@
 // Cookbook Recipe Finder - app shell. Bump VERSION with CACHE in sw.js on release.
-const VERSION = "43";
+const VERSION = "44";
 
 const $ = (id) => document.getElementById(id);
 const els = {
