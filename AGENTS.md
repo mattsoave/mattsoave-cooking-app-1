@@ -77,11 +77,27 @@ bulk.
   original.
 - **Rotated photos:** some photos come in sideways or upside down, and they
   carry no EXIF orientation tag, so check them by eye. A landscape photo
-  (4080×3072 instead of 3072×4080) is the usual sign, but a portrait photo can
-  still be upside down. A contact sheet of 400px thumbnails shows all of a
-  book's photos at once. Rotate the original in place with `sips -r 90|180|270`
-  (degrees clockwise), then make the reading copy. Once a photo is rotated,
-  nothing else depends on it, so don't record rotations in `notes.md`.
+  (4080×3072 instead of 3072×4080) is either a sideways page or an upright
+  two-page spread, and a portrait photo can still be upside down. A contact
+  sheet of 400px thumbnails shows all of a book's photos at once: make each
+  thumbnail with `sips -Z 400`, pad it to a square with
+  `sips -p 400 400 --padColor FFFFFF`, name them `01.jpg`, `02.jpg`, … in
+  filename order, then tile them with
+  `ffmpeg -i %02d.jpg -vf tile=6x6 -frames:v 1 sheet.jpg` (there's no
+  ImageMagick on the Mac). Rotate the original in place with
+  `sips -r 90|180|270` (degrees clockwise), then make the reading copy. Once a
+  photo is rotated, nothing else depends on it, so don't record rotations in
+  `notes.md`.
+- **Two-page spreads:** a whole spread downsized to 1568px is too small to read
+  reliably. Crop each half into its own reading copy first, for example
+  `ffmpeg -i <in> -vf "crop=2200:3072:0:0,scale=-2:1568" <scratch>/<n>-L.jpg`
+  and the same with `crop=2200:3072:1880:0` for the right page (the halves
+  overlap a little so nothing at the gutter is lost). Rows still use the
+  original photo's filename in the `photo` column.
+- **A long index (20+ pages):** split it across helper agents, each taking a
+  run of consecutive pages and writing its own TSV from one shared brief that
+  repeats the rules below. Join the files in page order, then check each seam:
+  the last row of one file should lead into the first row of the next.
 - **On Windows** there's no `sips` or `unzip`. In PowerShell, use
   `Expand-Archive` to unzip, and `System.Drawing` (`Add-Type -A System.Drawing`)
   to make downsized reading copies: load with `[Drawing.Image]::FromFile`,
@@ -101,7 +117,8 @@ bulk.
     photo break; keep its level and don't invent a heading. The script carries
     the last heading over and lists each carry-over between photos in
     `review.md`. So skip a repeated heading printed at the break ("Beef
-    (cont.)"), and skip "see also" lines that have no page.
+    (cont.)" or "Beef (continued)"), and skip "see also" lines that have no
+    page.
   - Copy printed typos as they are and fix them in `overrides.json`, so the fix
     is visible.
 - **Capitalization:** keep a title's capitalization as its source prints it
