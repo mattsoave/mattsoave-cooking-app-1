@@ -153,6 +153,118 @@
         "1awpu7sx": "2026-11-29T23:04:15.967Z"
       }
     },
+    "anythings-pastable::Cacio e Pepe e Chili Crisp": {
+      "cookbookId": "anythings-pastable",
+      "title": "Cacio e Pepe e Chili Crisp",
+      "page": "68-70",
+      "favorite": false,
+      "made": false,
+      "want": true,
+      "hidden": false,
+      "notes": "",
+      "ingredients": [],
+      "keywords": [],
+      "updatedAt": "2026-12-02T20:14:14.270Z",
+      "version": 1,
+      "lastFrom": "1awpu7sx",
+      "absorbed": {
+        "1awpu7sx": "2026-12-01T18:19:50.970Z"
+      }
+    },
+    "anythings-pastable::Green Fettuccine with Chorizo Verde": {
+      "cookbookId": "anythings-pastable",
+      "title": "Green Fettuccine with Chorizo Verde",
+      "page": "48-50",
+      "favorite": false,
+      "made": false,
+      "want": true,
+      "hidden": false,
+      "notes": "",
+      "ingredients": [
+        "Ground pork",
+        "Poblano peppers",
+        "Jalapeno"
+      ],
+      "keywords": [],
+      "updatedAt": "2026-12-02T20:14:14.272Z",
+      "version": 1,
+      "lastFrom": "1awpu7sx",
+      "absorbed": {
+        "1awpu7sx": "2026-12-01T18:17:22.143Z"
+      }
+    },
+    "anythings-pastable::Kimchi Carbonara": {
+      "cookbookId": "anythings-pastable",
+      "title": "Kimchi Carbonara",
+      "page": "124-127",
+      "favorite": false,
+      "made": false,
+      "want": true,
+      "hidden": false,
+      "notes": "",
+      "ingredients": [],
+      "keywords": [],
+      "updatedAt": "2026-12-02T20:14:14.272Z",
+      "version": 1,
+      "lastFrom": "1awpu7sx",
+      "absorbed": {
+        "1awpu7sx": "2026-12-02T04:54:48.007Z"
+      }
+    },
+    "anythings-pastable::Linguine with Miso Clam Sauce": {
+      "cookbookId": "anythings-pastable",
+      "title": "Linguine with Miso Clam Sauce",
+      "page": "138-140",
+      "favorite": false,
+      "made": false,
+      "want": true,
+      "hidden": false,
+      "notes": "",
+      "ingredients": [],
+      "keywords": [],
+      "updatedAt": "2026-12-02T20:14:14.272Z",
+      "version": 1,
+      "lastFrom": "1awpu7sx",
+      "absorbed": {
+        "1awpu7sx": "2026-12-02T05:04:54.538Z"
+      }
+    },
+    "anythings-pastable::Pappardelle with Arugula and Olives": {
+      "cookbookId": "anythings-pastable",
+      "title": "Pappardelle with Arugula and Olives",
+      "page": "117-119",
+      "favorite": false,
+      "made": false,
+      "want": true,
+      "hidden": false,
+      "notes": "",
+      "ingredients": [],
+      "keywords": [],
+      "updatedAt": "2026-12-02T20:14:14.272Z",
+      "version": 1,
+      "lastFrom": "1awpu7sx",
+      "absorbed": {
+        "1awpu7sx": "2026-12-02T04:51:21.586Z"
+      }
+    },
+    "anythings-pastable::Shells with Miso Butter and Scallions": {
+      "cookbookId": "anythings-pastable",
+      "title": "Shells with Miso Butter and Scallions",
+      "page": "42-44",
+      "favorite": false,
+      "made": false,
+      "want": true,
+      "hidden": false,
+      "notes": "",
+      "ingredients": [],
+      "keywords": [],
+      "updatedAt": "2026-12-02T20:14:14.272Z",
+      "version": 1,
+      "lastFrom": "1awpu7sx",
+      "absorbed": {
+        "1awpu7sx": "2026-12-01T18:14:39.424Z"
+      }
+    },
     "anythings-pastable::Tortellini in Kimchi Parmesan Brodo": {
       "cookbookId": "anythings-pastable",
       "title": "Tortellini in Kimchi Parmesan Brodo",
@@ -167,6 +279,24 @@
       "lastFrom": "1awpu7sx",
       "absorbed": {
         "1awpu7sx": "2026-11-29T07:27:05.924Z"
+      }
+    },
+    "anythings-pastable::Zucchini and Feta Pasta with Za'atar Pangrattato": {
+      "cookbookId": "anythings-pastable",
+      "title": "Zucchini and Feta Pasta with Za'atar Pangrattato",
+      "page": "99-101",
+      "favorite": false,
+      "made": false,
+      "want": true,
+      "hidden": false,
+      "notes": "",
+      "ingredients": [],
+      "keywords": [],
+      "updatedAt": "2026-12-02T20:14:14.272Z",
+      "version": 1,
+      "lastFrom": "1awpu7sx",
+      "absorbed": {
+        "1awpu7sx": "2026-12-01T18:11:33.162Z"
       }
     },
     "atk-quick-family-cookbook::Skillet Tamale Pie": {
@@ -398,6 +528,80 @@
       "lastFrom": "1awpu7sx",
       "absorbed": {
         "1awpu7sx": "2026-11-30T01:08:21.565Z"
+      }
+    },
+    "fabios-30-minute-italian::Baby Spinach and Mozzarella Tortellini “in Brodo”": {
+      "cookbookId": "fabios-30-minute-italian",
+      "title": "Baby Spinach and Mozzarella Tortellini “in Brodo”",
+      "page": "70-71",
+      "favorite": false,
+      "made": false,
+      "want": true,
+      "hidden": false,
+      "notes": "",
+      "ingredients": [
+        "Thyme"
+      ],
+      "keywords": [],
+      "updatedAt": "2026-12-02T20:14:14.272Z",
+      "version": 1,
+      "lastFrom": "1awpu7sx",
+      "absorbed": {
+        "1awpu7sx": "2026-12-01T06:51:41.714Z"
+      }
+    },
+    "fabios-30-minute-italian::Cavatappi with “Italian Chorizo” and Braised Beans": {
+      "cookbookId": "fabios-30-minute-italian",
+      "title": "Cavatappi with “Italian Chorizo” and Braised Beans",
+      "page": "92-93",
+      "favorite": false,
+      "made": false,
+      "want": true,
+      "hidden": false,
+      "notes": "",
+      "ingredients": [],
+      "keywords": [],
+      "updatedAt": "2026-12-02T20:14:14.272Z",
+      "version": 1,
+      "lastFrom": "1awpu7sx",
+      "absorbed": {
+        "1awpu7sx": "2026-12-01T07:00:12.284Z"
+      }
+    },
+    "fabios-30-minute-italian::Stewed Cauliflower Soup with Turmeric and Pepperoncini": {
+      "cookbookId": "fabios-30-minute-italian",
+      "title": "Stewed Cauliflower Soup with Turmeric and Pepperoncini",
+      "page": "58-59",
+      "favorite": false,
+      "made": false,
+      "want": true,
+      "hidden": false,
+      "notes": "",
+      "ingredients": [],
+      "keywords": [],
+      "updatedAt": "2026-12-02T20:14:14.272Z",
+      "version": 1,
+      "lastFrom": "1awpu7sx",
+      "absorbed": {
+        "1awpu7sx": "2026-12-01T05:36:15.234Z"
+      }
+    },
+    "fabios-30-minute-italian::Three-Pepper Chicken with Roasted Carrots and Cauliflower": {
+      "cookbookId": "fabios-30-minute-italian",
+      "title": "Three-Pepper Chicken with Roasted Carrots and Cauliflower",
+      "page": "164-165",
+      "favorite": false,
+      "made": false,
+      "want": true,
+      "hidden": false,
+      "notes": "",
+      "ingredients": [],
+      "keywords": [],
+      "updatedAt": "2026-12-02T20:14:14.272Z",
+      "version": 1,
+      "lastFrom": "1awpu7sx",
+      "absorbed": {
+        "1awpu7sx": "2026-12-01T07:05:18.671Z"
       }
     },
     "in-bibis-kitchen::Kunde (Black-Eyed Peas and Tomatoes in Peanut Sauce)": {
