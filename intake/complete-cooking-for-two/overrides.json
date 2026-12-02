@@ -1,0 +1,2478 @@
+{
+  "titles": {
+    "Pepper(s) (Bell)": "Bell Pepper(s)"
+  },
+  "pages": {
+    "Creamy Butternut Squash Soup with Coconut and Chai": "35",
+    "Curried Lentil Soup": "40",
+    "Southwestern-Style Corn Chowder with Chorizo and Chiles": "42",
+    "Provençal-Style Beef Stew": "47",
+    "Indian-Style Chicken Curry with Chickpeas and Green Beans": "54",
+    "Thai-Style Red Curry with Shrimp, Asparagus, and Carrots": "56",
+    "Tequila and Lime Turkey Chili": "60",
+    "Wilted Spinach Salad with Cherries, Goat Cheese, and Almonds": "67",
+    "Poached Shrimp Salad with Avocado, Orange, and Arugula": "78",
+    "Mediterranean Tuna Salad with Carrot, Radishes, and Cilantro": "81",
+    "Garlicky Potato Salad with Tomatoes and Basil": "82",
+    "Juicy Pub-Style Burgers with Peppered Bacon and Aged Cheddar": "87",
+    "Juicy Pub-Style Burgers with Crispy Shallots and Blue Cheese": "87",
+    "Grilled Cheese Sandwiches with Asiago and Dates": "90",
+    "Grilled Cheese Sandwiches with Gruyère and Chives": "90",
+    "Spa Chicken with Apricot-Orange Chipotle Sauce": "107",
+    "Spa Chicken with Caramelized Onion and Whole-Grain Mustard Sauce": "107",
+    "Pan-Roasted Chicken Breasts with Pomegranate and Balsamic Sauce": "115",
+    "Chicken en Papillote with Artichokes, Lemon, and Tomatoes": "127",
+    "Goat Cheese and Olive–Stuffed Chicken with Roasted Carrots": "129",
+    "Sautéed Pork Cutlets with Lemon-Caper Sauce": "146",
+    "Crispy Cornflake Pork Chops with Latin Spice Rub": "150",
+    "Crispy Cornflake Pork Chops with Five-Spice Rub": "150",
+    "Maple-Glazed Pork Tenderloin with Orange and Chipotle": "155",
+    "Maple-Glazed Pork Tenderloin with Smoked Paprika and Ginger": "155",
+    "Pan-Roasted Thick-Cut Fish Fillets with Roasted Red Pepper, Hazelnut, and Thyme Relish": "175",
+    "Salmon Fillets with Pomegranate-Balsamic Glaze": "182",
+    "Salmon Fillets with Asian Barbecue Glaze": "182",
+    "Broiled Salmon with Mango Salsa": "183",
+    "Broiled Salmon with Honeydew and Radish Salsa": "183",
+    "Crispy Salmon Cakes with Smoked Salmon, Capers, and Dill": "184",
+    "Pan-Seared Shrimp with Ginger-Hoisin Glaze": "186",
+    "Pan-Seared Scallops with Lemon Browned Butter": "190",
+    "Pan-Seared Scallops with Tomato-Ginger Sauce": "190",
+    "Steamed Mussels in Coconut Milk with Cilantro": "193",
+    "Steamed Mussels in White Wine with Tomato and Basil": "193",
+    "Spanish-Style Skillet Brown Rice and Chickpeas": "204",
+    "Farro Risotto with Fennel, Radicchio, and Balsamic Vinegar": "205",
+    "Black Bean Burgers with Corn and Chipotle": "209",
+    "Pasta with Eggplant, Olives, and Capers": "221",
+    "Pasta with Roasted Broccoli, Garlic, and Almonds": "223",
+    "Pasta with Roasted Mushrooms, Garlic, and Pine Nuts": "223",
+    "Orecchiette with Broccoli Rabe and White Beans": "227",
+    "Grilled Beef and Vegetable Kebabs with North African Marinade": "255",
+    "Grilled Beef and Vegetable Kebabs with Red Curry Marinade": "255",
+    "Spicy Lemon-Garlic Sauce": "267",
+    "Chermoula Sauce": "267",
+    "Pan-Roasted Asparagus with Toasted Garlic and Parmesan": "293",
+    "Lemony Green Beans with Toasted Almonds": "295",
+    "Roasted Brussels Sprouts with Garlic, Red Pepper Flakes, and Parmesan": "297",
+    "Roasted Brussels Sprouts with Bacon and Pecans": "297",
+    "Roasted Carrots and Fennel with Toasted Almonds and Parsley": "299",
+    "Roasted Carrots and Shallots with Lemon and Thyme": "299",
+    "Roasted Cauliflower with Lemon and Capers": "300",
+    "Roasted Cauliflower with Chorizo and Smoked Paprika": "300",
+    "Braised Hearty Greens with Pancetta and Pine Nuts": "302",
+    "Braised Hearty Greens with White Beans": "302",
+    "Sautéed Snow Peas with Cumin and Cilantro": "304",
+    "30-Minute Baked Potatoes": "306",
+    "Belgian-Style Dipping Sauce": "307",
+    "Garlic Mayonnaise": "307",
+    "Classic Rice Pilaf with Pine Nuts, Basil, and Lemon": "317",
+    "Classic Rice Pilaf with Saffron and Toasted Almonds": "317",
+    "Hands-Off Baked Brown Rice with Parmesan, Lemon, and Herbs": "318",
+    "Hands-Off Baked Brown Rice with Peas, Feta, and Mint": "318",
+    "Pesto Risotto": "319",
+    "Quinoa Pilaf with Goat Cheese and Chives": "322",
+    "Lentil Salad with Goat Cheese": "327",
+    "Soft-Cooked Eggs with Salad": "332",
+    "Mushroom and Thyme Omelet Filling": "334",
+    "Bacon, Onion, and Scallion Omelet Filling": "334",
+    "Bell Pepper, Mushroom, and Onion Omelet Filling": "334",
+    "Skillet Strata with Sausage and Gruyère": "338",
+    "Pecan-Orange Granola with Dried Cranberries": "343",
+    "Tropical Granola with Dried Mango": "343",
+    "Hazelnut Granola with Dried Pear": "343",
+    "Crêpes with Banana and Nutella": "361",
+    "Crêpes with Honey and Toasted Almonds": "361",
+    "Crêpes with Chocolate and Orange": "361",
+    "Skillet Apple Crisp with Raspberries and Almonds": "367",
+    "Classic Single-Crust Pie Dough": "369",
+    "Vanilla Frosting": "400",
+    "Coffee Frosting": "400",
+    "Coconut Frosting": "400",
+    "Tiramisù with Cooked Eggs": "405",
+    "Banana Bread": "354",
+    "Beef Lo Mein with Broccoli and Bell Pepper": "241-242",
+    "Bold and Spicy Gingerbread Cakes": "395",
+    "Buttermilk Waffles": "341",
+    "Chicken Pot Pie": "122-123",
+    "Cinnamon Streusel Coffee Cake": "353",
+    "Classic Beef Stew": "46-47",
+    "Classic Caesar Salad": "64-65",
+    "Classic Lasagna": "231",
+    "Coffee-Toffee Cookies": "385-386",
+    "Creamless Creamy Tomato Soup": "35-36",
+    "Creamy Parmesan Polenta": "319",
+    "Crème Brûlée": "409",
+    "Easy Creamed Spinach": "310",
+    "Easy Skillet Pizza with Ricotta, Bacon, and Scallions": "94-95",
+    "Escarole, Sausage, and Orzo Soup": "30",
+    "Free-Form Summer Fruit Tartlets": "376-377",
+    "Grilled Herbed Chicken and Vegetable Kebabs": "247",
+    "Grilled Tuscan Steak with Olive Oil and Lemon": "258",
+    "Italian Vegetable Stew": "51-52",
+    "Key Lime Pie": "374",
+    "Lemon-Steamed Sole with Green Pea Sauce": "166-167",
+    "Lentil Salad with Olives, Mint, and Feta": "326-327",
+    "Pan-Seared Salmon with Braised Lentils and Swiss Chard": "178-179",
+    "Pan-Seared Scallops": "189-190",
+    "Parmesan and Basil–Stuffed Chicken with Roasted Carrots": "128",
+    "Pecan Tarts": "380",
+    "Portobello Panini": "90-91",
+    "Pot-Roasted Steaks with Root Vegetables": "139",
+    "Roast Rack of Lamb with Whiskey Sauce": "163",
+    "Roasted Artichoke Hearts with Lemon and Basil": "292",
+    "Roasted Carrots": "298-299",
+    "Roasted Sweet Potatoes": "312",
+    "Salmon Burgers with Tomato Chutney": "88-89",
+    "Sausage and Tortellini Florentine Soup": "33",
+    "Sautéed Boneless Pork Chops with Port Wine and Cherry Sauce": "146",
+    "Simple Currant Cream Scones": "347",
+    "Skillet Pasta with Fresh Tomato Sauce": "232-233",
+    "Slow-Cooker Asian-Style Braised Short Ribs": "287",
+    "Slow-Cooker Curried Chicken Breasts": "282",
+    "Slow-Cooker Tomatillo Chili with Pork and Hominy": "280",
+    "Soft-Cooked Eggs": "331",
+    "Stuffed Tomatoes with Goat Cheese and Zucchini": "198",
+    "Tabbouleh": "323",
+    "Tempeh Tacos": "209-210",
+    "Ten-Minute Steel-Cut Oatmeal": "341",
+    "Tortellini Salad with Bell Pepper, Pine Nuts, and Basil": "79",
+    "Turkey Chili": "59-60",
+    "Weeknight Roast Chicken": "115-116",
+    "Wilted Spinach Salad with Radishes, Feta, and Pistachios": "66"
+  },
+  "add": [
+    {
+      "chapter": "The Basics of Cooking for Two",
+      "title": "Garlic Croutons",
+      "page": 9
+    },
+    {
+      "chapter": "The Basics of Cooking for Two",
+      "title": "Individual Chocolate Bread Puddings",
+      "page": 9
+    },
+    {
+      "chapter": "The Basics of Cooking for Two",
+      "title": "Muffin Tin Doughnuts",
+      "page": 9
+    },
+    {
+      "chapter": "The Basics of Cooking for Two",
+      "title": "Ranch Dressing",
+      "page": 9
+    },
+    {
+      "chapter": "The Basics of Cooking for Two",
+      "title": "Summer Berry Gratin",
+      "page": 9
+    },
+    {
+      "chapter": "The Basics of Cooking for Two",
+      "title": "Very Berry Smoothie",
+      "page": 9
+    },
+    {
+      "chapter": "The Basics of Cooking for Two",
+      "title": "Butternut Squash Breakfast Hash",
+      "page": 10
+    },
+    {
+      "chapter": "The Basics of Cooking for Two",
+      "title": "Creamy New York Deli Coleslaw",
+      "page": 10
+    },
+    {
+      "chapter": "The Basics of Cooking for Two",
+      "title": "Crispy Spiced Chickpeas",
+      "page": 10
+    },
+    {
+      "chapter": "The Basics of Cooking for Two",
+      "title": "Kidney Bean Salad",
+      "page": 10
+    },
+    {
+      "chapter": "The Basics of Cooking for Two",
+      "title": "Quick Kimchi",
+      "page": 10
+    },
+    {
+      "chapter": "The Basics of Cooking for Two",
+      "title": "Roasted Butternut Squash Salad",
+      "page": 10
+    },
+    {
+      "chapter": "The Basics of Cooking for Two",
+      "title": "Roasted Cabbage Wedges",
+      "page": 10
+    },
+    {
+      "chapter": "The Basics of Cooking for Two",
+      "title": "Cream of Celery Soup",
+      "page": 11
+    },
+    {
+      "chapter": "The Basics of Cooking for Two",
+      "title": "Easy Tomato Chutney",
+      "page": 11
+    },
+    {
+      "chapter": "The Basics of Cooking for Two",
+      "title": "Garlicky Sautéed White Beans with Tomatoes",
+      "page": 11
+    },
+    {
+      "chapter": "The Basics of Cooking for Two",
+      "title": "Mexican Beer and Tomato Cocktail (Chavela)",
+      "page": 11
+    },
+    {
+      "chapter": "The Basics of Cooking for Two",
+      "title": "Quick Tomato Salsa",
+      "page": 11
+    },
+    {
+      "chapter": "The Basics of Cooking for Two",
+      "title": "Refried Beans",
+      "page": 11
+    },
+    {
+      "chapter": "The Basics of Cooking for Two",
+      "title": "Spicy Chipotle Barbecue Sauce",
+      "page": 11
+    },
+    {
+      "chapter": "The Basics of Cooking for Two",
+      "title": "Celery Salad with Red Onion and Orange",
+      "page": 12
+    },
+    {
+      "chapter": "The Basics of Cooking for Two",
+      "title": "Coconut Rice Pudding",
+      "page": 12
+    },
+    {
+      "chapter": "The Basics of Cooking for Two",
+      "title": "Easy Coconut Kulfi",
+      "page": 12
+    },
+    {
+      "chapter": "The Basics of Cooking for Two",
+      "title": "Easy Eggplant Dip",
+      "page": 12
+    },
+    {
+      "chapter": "The Basics of Cooking for Two",
+      "title": "Piña Coladas",
+      "page": 12
+    },
+    {
+      "chapter": "The Basics of Cooking for Two",
+      "title": "Simple Ratatouille",
+      "page": 12
+    },
+    {
+      "chapter": "The Basics of Cooking for Two",
+      "title": "Always-Fresh Herb Ice Cubes",
+      "page": 13
+    },
+    {
+      "chapter": "The Basics of Cooking for Two",
+      "title": "Creamy Feta Dressing",
+      "page": 13
+    },
+    {
+      "chapter": "The Basics of Cooking for Two",
+      "title": "Easy Dried Herbs",
+      "page": 13
+    },
+    {
+      "chapter": "The Basics of Cooking for Two",
+      "title": "Herbed Ricotta Spread",
+      "page": 13
+    },
+    {
+      "chapter": "The Basics of Cooking for Two",
+      "title": "Lemon and Herb Compound Butter",
+      "page": 13
+    },
+    {
+      "chapter": "The Basics of Cooking for Two",
+      "title": "Lemon-Herb Ricotta Fritters",
+      "page": 13
+    },
+    {
+      "chapter": "The Basics of Cooking for Two",
+      "title": "Spicy Whipped Feta",
+      "page": 13
+    },
+    {
+      "chapter": "The Basics of Cooking for Two",
+      "title": "Sweet Ricotta Cheese Dip",
+      "page": 13
+    },
+    {
+      "chapter": "The Basics of Cooking for Two",
+      "title": "Watermelon and Feta Salad with Mint",
+      "page": 13
+    }
+  ],
+  "keywords": {
+    "Hearty Chicken Noodle Soup": [
+      "hearty soups"
+    ],
+    "Hearty Chicken Noodle Soup with Leeks, Fennel, and Orzo": [
+      "hearty soups"
+    ],
+    "Hearty Chicken Noodle Soup with Tomatoes, Zucchini, and Shells": [
+      "hearty soups"
+    ],
+    "Thai Chicken and Coconut Soup": [
+      "hearty soups"
+    ],
+    "Beef and Barley Soup": [
+      "hearty soups"
+    ],
+    "Escarole, Sausage, and Orzo Soup": [
+      "hearty soups"
+    ],
+    "Potato and Leek Soup with Kielbasa": [
+      "hearty soups"
+    ],
+    "Mushroom-Miso Soup with Shrimp and Udon": [
+      "light",
+      "hearty soups"
+    ],
+    "Provençal Vegetable Soup with Pistou": [
+      "light",
+      "vegetable soups"
+    ],
+    "Farmhouse Vegetable and Barley Soup": [
+      "light",
+      "vegetable soups"
+    ],
+    "Tortellini Florentine Soup": [
+      "vegetable soups"
+    ],
+    "Sausage and Tortellini Florentine Soup": [
+      "vegetable soups"
+    ],
+    "Creamy Butternut Squash Soup": [
+      "vegetable soups"
+    ],
+    "Creamy Butternut Squash Soup with Coconut and Chai": [
+      "vegetable soups"
+    ],
+    "Creamy Curried Cauliflower Soup": [
+      "light",
+      "vegetable soups"
+    ],
+    "Creamless Creamy Tomato Soup": [
+      "fast",
+      "vegetable soups"
+    ],
+    "Chilled Fresh Tomato Soup": [
+      "light",
+      "vegetable soups"
+    ],
+    "Gazpacho": [
+      "light",
+      "vegetable soups"
+    ],
+    "Gazpacho with Shrimp": [
+      "light",
+      "vegetable soups"
+    ],
+    "Pasta e Fagioli": [
+      "bean soups"
+    ],
+    "Tuscan White Bean Soup": [
+      "fast",
+      "bean soups"
+    ],
+    "U.S. Senate Navy Bean Soup": [
+      "light",
+      "bean soups"
+    ],
+    "Lentil Soup": [
+      "bean soups"
+    ],
+    "Curried Lentil Soup": [
+      "bean soups"
+    ],
+    "Moroccan-Style Chickpea Soup": [
+      "fast",
+      "bean soups"
+    ],
+    "Corn Chowder": [
+      "chowders"
+    ],
+    "Maryland-Style Corn Chowder with Crabmeat": [
+      "chowders"
+    ],
+    "Southwestern-Style Corn Chowder with Chorizo and Chiles": [
+      "chowders"
+    ],
+    "Chicken Chowder": [
+      "chowders"
+    ],
+    "Cajun Chicken Chowder with Corn": [
+      "chowders"
+    ],
+    "New England Clam Chowder": [
+      "chowders"
+    ],
+    "Pantry Clam Chowder": [
+      "chowders"
+    ],
+    "Weeknight Beef Stew": [
+      "stews"
+    ],
+    "Classic Beef Stew": [
+      "stews"
+    ],
+    "Provençal-Style Beef Stew": [
+      "stews"
+    ],
+    "Catalan-Style Beef Stew with Mushrooms": [
+      "stews"
+    ],
+    "Brazilian-Style Pork and Black Bean Stew": [
+      "stews"
+    ],
+    "Pork Vindaloo": [
+      "stews"
+    ],
+    "Chicken Tagine": [
+      "light",
+      "stews"
+    ],
+    "Shrimp and Sausage Gumbo": [
+      "stews"
+    ],
+    "Mediterranean-Style Fish Stew": [
+      "stews"
+    ],
+    "Italian Vegetable Stew": [
+      "stews"
+    ],
+    "Quinoa and Vegetable Stew": [
+      "light",
+      "stews"
+    ],
+    "Indian-Style Chicken Curry with Cauliflower and Peas": [
+      "curries"
+    ],
+    "Indian-Style Chicken Curry with Chickpeas and Green Beans": [
+      "curries"
+    ],
+    "Indian-Style Vegetable Curry with Sweet Potato and Eggplant": [
+      "curries"
+    ],
+    "Thai-Style Red Curry with Beef and Eggplant": [
+      "curries"
+    ],
+    "Thai-Style Red Curry with Shrimp, Bell Pepper, and Snap Peas": [
+      "fast",
+      "curries"
+    ],
+    "Thai-Style Red Curry with Shrimp, Asparagus, and Carrots": [
+      "fast",
+      "curries"
+    ],
+    "Thai-Style Green Curry with Tofu, Snap Peas, and Mushrooms": [
+      "curries"
+    ],
+    "Classic Beef Chili": [
+      "chilis"
+    ],
+    "Beef Chili with Bacon": [
+      "chilis"
+    ],
+    "Beef Chili with Chipotle, Black Beans, and Corn": [
+      "chilis"
+    ],
+    "Beef Chili with Moroccan Spices and Chickpeas": [
+      "chilis"
+    ],
+    "Texas Chili": [
+      "chilis"
+    ],
+    "Five-Alarm Chili": [
+      "chilis"
+    ],
+    "Turkey Chili": [
+      "chilis"
+    ],
+    "Tequila and Lime Turkey Chili": [
+      "chilis"
+    ],
+    "White Chicken Chili": [
+      "light",
+      "chilis"
+    ],
+    "Vegetarian Chili": [
+      "light",
+      "chilis"
+    ],
+    "Foolproof Vinaigrette": [
+      "fast",
+      "green side salads"
+    ],
+    "Foolproof Lemon Vinaigrette": [
+      "fast",
+      "green side salads"
+    ],
+    "Foolproof Balsamic-Mustard Vinaigrette": [
+      "fast",
+      "green side salads"
+    ],
+    "Foolproof Walnut Vinaigrette": [
+      "fast",
+      "green side salads"
+    ],
+    "Foolproof Herb Vinaigrette": [
+      "fast",
+      "green side salads"
+    ],
+    "Classic Caesar Salad": [
+      "green side salads"
+    ],
+    "Greek Chopped Salad": [
+      "fast",
+      "green side salads"
+    ],
+    "Wilted Spinach Salad with Radishes, Feta, and Pistachios": [
+      "fast",
+      "green side salads"
+    ],
+    "Wilted Spinach Salad with Cherries, Goat Cheese, and Almonds": [
+      "fast",
+      "green side salads"
+    ],
+    "Roasted Beet Salad with Goat Cheese and Pistachios": [
+      "green side salads"
+    ],
+    "Roasted Beet Salad with Blood Orange and Almonds": [
+      "green side salads"
+    ],
+    "Cucumber Salad with Olives, Oregano, and Almonds": [
+      "fast",
+      "light",
+      "vegetable side salads"
+    ],
+    "Cucumber Salad with Chile, Mint, and Peanuts": [
+      "fast",
+      "light",
+      "vegetable side salads"
+    ],
+    "Cucumber Salad with Jalapeño, Cilantro, and Pepitas": [
+      "fast",
+      "light",
+      "vegetable side salads"
+    ],
+    "Cucumber Salad with Ginger, Sesame, and Scallions": [
+      "fast",
+      "light",
+      "vegetable side salads"
+    ],
+    "Broccoli Salad": [
+      "vegetable side salads"
+    ],
+    "Cherry Tomato Salad with Basil and Fresh Mozzarella": [
+      "vegetable side salads"
+    ],
+    "Cherry Tomato Salad with Tarragon and Blue Cheese": [
+      "vegetable side salads"
+    ],
+    "Italian Bread Salad (Panzanella)": [
+      "vegetable side salads"
+    ],
+    "Italian Bread Salad (Panzanella) with Garlic and Capers": [
+      "vegetable side salads"
+    ],
+    "Italian Bread Salad (Panzanella) with Olives and Feta": [
+      "vegetable side salads"
+    ],
+    "Fennel, Apple, and Chicken Chopped Salad": [
+      "light",
+      "main course salads"
+    ],
+    "Chinese Chicken Salad": [
+      "light",
+      "main course salads"
+    ],
+    "Chopped Cobb Salad": [
+      "main course salads"
+    ],
+    "Steak, Mushroom, and Blue Cheese Salad": [
+      "fast",
+      "main course salads"
+    ],
+    "Thai-Style Beef Salad": [
+      "main course salads"
+    ],
+    "Turkey Taco Salad": [
+      "main course salads"
+    ],
+    "Italian Chef's Salad": [
+      "fast",
+      "main course salads"
+    ],
+    "Poached Shrimp Salad with Avocado and Grapefruit": [
+      "light",
+      "main course salads"
+    ],
+    "Poached Shrimp Salad with Avocado, Orange, and Arugula": [
+      "light",
+      "main course salads"
+    ],
+    "Seared Scallop Salad with Snap Peas and Radishes": [
+      "fast",
+      "main course salads"
+    ],
+    "Pasta Salad with Arugula and Sun-Dried Tomatoes": [
+      "fast",
+      "light",
+      "main course salads"
+    ],
+    "Tortellini Salad with Bell Pepper, Pine Nuts, and Basil": [
+      "main course salads"
+    ],
+    "Classic Chicken Salad": [
+      "deli salads"
+    ],
+    "Mediterranean Tuna Salad": [
+      "fast",
+      "deli salads"
+    ],
+    "Mediterranean Tuna Salad with Carrot, Radishes, and Cilantro": [
+      "fast",
+      "deli salads"
+    ],
+    "Classic Shrimp Salad": [
+      "fast",
+      "deli salads"
+    ],
+    "All-American Potato Salad": [
+      "deli salads"
+    ],
+    "Garlicky Potato Salad with Tomatoes and Basil": [
+      "deli salads"
+    ],
+    "French Potato Salad": [
+      "deli salads"
+    ],
+    "French Potato Salad with Radishes and Cornichons": [
+      "deli salads"
+    ],
+    "Sweet and Tangy Coleslaw": [
+      "fast",
+      "light",
+      "deli salads"
+    ],
+    "Sweet and Tangy Coleslaw with Bell Pepper and Jalapeño": [
+      "fast",
+      "light",
+      "deli salads"
+    ],
+    "Sweet and Tangy Coleslaw with Apple and Tarragon": [
+      "fast",
+      "light",
+      "deli salads"
+    ],
+    "Juicy Pub-Style Burgers": [
+      "burgers"
+    ],
+    "Juicy Pub-Style Burgers with Peppered Bacon and Aged Cheddar": [
+      "burgers"
+    ],
+    "Juicy Pub-Style Burgers with Crispy Shallots and Blue Cheese": [
+      "burgers"
+    ],
+    "Turkey Burgers": [
+      "fast",
+      "burgers"
+    ],
+    "Turkey Burgers with Olives and Feta": [
+      "fast",
+      "burgers"
+    ],
+    "Shrimp Burgers": [
+      "light",
+      "burgers"
+    ],
+    "Salmon Burgers with Tomato Chutney": [
+      "burgers"
+    ],
+    "Grilled Cheese Sandwiches": [
+      "fast",
+      "sandwiches"
+    ],
+    "Grilled Cheese Sandwiches with Asiago and Dates": [
+      "fast",
+      "sandwiches"
+    ],
+    "Grilled Cheese Sandwiches with Gruyère and Chives": [
+      "fast",
+      "sandwiches"
+    ],
+    "Portobello Panini": [
+      "sandwiches"
+    ],
+    "Caprese Panini with Olive Tapenade": [
+      "sandwiches"
+    ],
+    "Greek-Style Lamb Pita Sandwiches": [
+      "sandwiches"
+    ],
+    "Simple Spicy Shrimp and Herb Salad Wraps": [
+      "fast",
+      "sandwiches"
+    ],
+    "Basic Pizza Dough": [
+      "pizzas, calzones, and stromboli"
+    ],
+    "Whole-Wheat Pizza Dough": [
+      "pizzas, calzones, and stromboli"
+    ],
+    "Easy Skillet Cheese Pizza": [
+      "pizzas, calzones, and stromboli"
+    ],
+    "Easy Skillet Pizza with Fontina, Arugula, and Prosciutto": [
+      "pizzas, calzones, and stromboli"
+    ],
+    "Easy Skillet Pizza with Goat Cheese, Olives, and Spicy Garlic Oil": [
+      "pizzas, calzones, and stromboli"
+    ],
+    "Easy Skillet Pizza with Ricotta, Bacon, and Scallions": [
+      "pizzas, calzones, and stromboli"
+    ],
+    "Ultimate Thin-Crust Pizza": [
+      "pizzas, calzones, and stromboli"
+    ],
+    "Shrimp and Artichoke Lavash Pizza": [
+      "fast",
+      "pizzas, calzones, and stromboli"
+    ],
+    "Spinach Calzone": [
+      "pizzas, calzones, and stromboli"
+    ],
+    "Sausage and Broccoli Rabe Calzone": [
+      "pizzas, calzones, and stromboli"
+    ],
+    "Meat Lover's Calzone": [
+      "pizzas, calzones, and stromboli"
+    ],
+    "Salami, Capicola, and Provolone Stromboli": [
+      "pizzas, calzones, and stromboli"
+    ],
+    "Ham and Cheddar Stromboli": [
+      "pizzas, calzones, and stromboli"
+    ],
+    "Chicken Saltimbocca": [
+      "stovetop chicken"
+    ],
+    "Sautéed Chicken Breasts with White Wine and Herb Pan Sauce": [
+      "stovetop chicken"
+    ],
+    "Sautéed Chicken Breasts with Creamy Whole-Grain Mustard and Dill Pan Sauce": [
+      "stovetop chicken"
+    ],
+    "Sautéed Chicken Breasts with Oranges and Feta": [
+      "fast",
+      "light",
+      "stovetop chicken"
+    ],
+    "Chicken Marsala": [
+      "stovetop chicken"
+    ],
+    "Chicken Piccata": [
+      "stovetop chicken"
+    ],
+    "Spa Chicken": [
+      "light",
+      "stovetop chicken"
+    ],
+    "Spa Chicken with Apricot-Orange Chipotle Sauce": [
+      "light",
+      "stovetop chicken"
+    ],
+    "Spa Chicken with Caramelized Onion and Whole-Grain Mustard Sauce": [
+      "light",
+      "stovetop chicken"
+    ],
+    "Crispy Chicken Breasts": [
+      "fast",
+      "stovetop chicken"
+    ],
+    "Chicken Parmesan": [
+      "stovetop chicken"
+    ],
+    "Chicken Tikka Masala": [
+      "stovetop chicken"
+    ],
+    "Moroccan Chicken with Green Olives": [
+      "light",
+      "stovetop chicken"
+    ],
+    "Chicken Mole": [
+      "stovetop chicken"
+    ],
+    "Orange-Glazed Chicken": [
+      "stovetop chicken"
+    ],
+    "Teriyaki Chicken": [
+      "stovetop chicken"
+    ],
+    "Tandoori Chicken with Yogurt Sauce": [
+      "baked chicken"
+    ],
+    "Weeknight Baked Chicken with Lemon and Thyme": [
+      "baked chicken"
+    ],
+    "Weeknight Baked Chicken with Ginger": [
+      "baked chicken"
+    ],
+    "Jamaican Jerk Weeknight Baked Chicken": [
+      "baked chicken"
+    ],
+    "Pan-Roasted Chicken Breasts with Garlic and Sherry Sauce": [
+      "baked chicken"
+    ],
+    "Pan-Roasted Chicken Breasts with Pomegranate and Balsamic Sauce": [
+      "baked chicken"
+    ],
+    "Weeknight Roast Chicken": [
+      "baked chicken"
+    ],
+    "Honey-Roasted Cornish Game Hens": [
+      "baked chicken"
+    ],
+    "Chicken Soft Tacos": [
+      "one-dish dinners"
+    ],
+    "Chicken Fajitas": [
+      "one-dish dinners"
+    ],
+    "Thai Chicken with Basil": [
+      "light",
+      "one-dish dinners"
+    ],
+    "Sweet-and-Sour Chicken with Pineapple and Red Onion": [
+      "light",
+      "one-dish dinners"
+    ],
+    "Sichuan Orange Chicken with Broccoli": [
+      "light",
+      "one-dish dinners"
+    ],
+    "Chicken Vesuvio": [
+      "one-dish dinners"
+    ],
+    "Chicken Pot Pie": [
+      "one-dish dinners"
+    ],
+    "Chicken and Couscous with Dried Fruit and Smoked Almonds": [
+      "one-dish dinners"
+    ],
+    "Chicken and Orzo with Spinach and Feta": [
+      "one-dish dinners"
+    ],
+    "Chicken and Chorizo Paella": [
+      "one-dish dinners"
+    ],
+    "Chicken and Rice": [
+      "one-dish dinners"
+    ],
+    "Chicken and Rice with Five-Spice and Scallions": [
+      "one-dish dinners"
+    ],
+    "Chicken and Rice with Smoked Paprika and Cilantro": [
+      "one-dish dinners"
+    ],
+    "Braised Chicken Thighs with Potatoes, Fennel, and Tarragon": [
+      "one-dish dinners"
+    ],
+    "Braised Chicken Thighs with Potatoes, Carrots, Asparagus, and Dill": [
+      "one-dish dinners"
+    ],
+    "Chicken en Papillote with Zucchini and Tomatoes": [
+      "light",
+      "one-dish dinners"
+    ],
+    "Chicken en Papillote with Artichokes, Lemon, and Tomatoes": [
+      "light",
+      "one-dish dinners"
+    ],
+    "Simple Chicken Bake with Fennel, Tomatoes, and Olives": [
+      "one-dish dinners"
+    ],
+    "Parmesan and Basil–Stuffed Chicken with Roasted Carrots": [
+      "one-dish dinners"
+    ],
+    "Goat Cheese and Olive–Stuffed Chicken with Roasted Carrots": [
+      "one-dish dinners"
+    ],
+    "Roasted Chicken Breasts with Red Potatoes and Brussels Sprouts": [
+      "one-dish dinners"
+    ],
+    "Roasted Chicken Breasts with Fennel and Parsnips": [
+      "one-dish dinners"
+    ],
+    "Pan-Seared Rib-Eye Steaks with Sweet-Tart Red Wine Sauce": [
+      "fast",
+      "beef"
+    ],
+    "Steak au Poivre with Brandied Cream Sauce": [
+      "beef"
+    ],
+    "Perfect Filets Mignons with Horseradish Sauce": [
+      "beef"
+    ],
+    "Minute (Cubed) Steaks with Garlic-Parsley Butter": [
+      "fast",
+      "beef"
+    ],
+    "Steak Tips with Red Wine Pan Sauce": [
+      "beef"
+    ],
+    "Teriyaki-Glazed Steak Tips": [
+      "fast",
+      "beef"
+    ],
+    "New York Strip Steaks with Crispy Potatoes and Parsley Sauce": [
+      "beef"
+    ],
+    "Sirloin Steak with Boursin Mashed Potatoes": [
+      "beef"
+    ],
+    "Spice-Rubbed Flank Steak with Spicy Corn and Black Bean Salad": [
+      "beef"
+    ],
+    "Pot-Roasted Steaks with Root Vegetables": [
+      "beef"
+    ],
+    "Classic Pot Roast": [
+      "beef"
+    ],
+    "Prime Rib for Two": [
+      "beef"
+    ],
+    "All-American Mini Meatloaves": [
+      "beef"
+    ],
+    "Beef and Broccoli Stir-Fry": [
+      "fast",
+      "beef"
+    ],
+    "Beef and Kimchi Stir-Fry": [
+      "fast",
+      "beef"
+    ],
+    "Beef Satay with Spicy Peanut Dipping Sauce": [
+      "beef"
+    ],
+    "Steak Fajitas": [
+      "fast",
+      "beef"
+    ],
+    "Sautéed Pork Cutlets with Mustard-Cider Sauce": [
+      "pork"
+    ],
+    "Sautéed Pork Cutlets with Lemon-Caper Sauce": [
+      "pork"
+    ],
+    "Sautéed Boneless Pork Chops with Sage-Butter Sauce": [
+      "pork"
+    ],
+    "Sautéed Boneless Pork Chops with Port Wine and Cherry Sauce": [
+      "pork"
+    ],
+    "Skillet-Glazed Pork Chops": [
+      "fast",
+      "light",
+      "pork"
+    ],
+    "Sautéed Boneless Pork Chops with Quick Apple-Ginger Chutney": [
+      "light",
+      "pork"
+    ],
+    "Pork Schnitzel": [
+      "pork"
+    ],
+    "Crispy Cornflake Pork Chops": [
+      "pork"
+    ],
+    "Crispy Cornflake Pork Chops with Latin Spice Rub": [
+      "pork"
+    ],
+    "Crispy Cornflake Pork Chops with Five-Spice Rub": [
+      "pork"
+    ],
+    "Crispy Sesame Pork Chops with Wilted Napa Cabbage Salad": [
+      "pork"
+    ],
+    "Smothered Pork Chops": [
+      "pork"
+    ],
+    "Sautéed Pork Chops with Pears and Blue Cheese": [
+      "pork"
+    ],
+    "Pan-Seared Pork Chops with Dirty Rice": [
+      "pork"
+    ],
+    "Bacon-Wrapped Pork Chops with Roasted Potatoes": [
+      "pork"
+    ],
+    "Maple-Glazed Pork Tenderloin": [
+      "light",
+      "pork"
+    ],
+    "Maple-Glazed Pork Tenderloin with Orange and Chipotle": [
+      "light",
+      "pork"
+    ],
+    "Maple-Glazed Pork Tenderloin with Smoked Paprika and Ginger": [
+      "light",
+      "pork"
+    ],
+    "Spice-Rubbed Pork Tenderloin with Mango Relish": [
+      "light",
+      "pork"
+    ],
+    "Herb-Rubbed Pork Tenderloin with Fennel and Artichokes": [
+      "pork"
+    ],
+    "Smoky Indoor Ribs": [
+      "pork"
+    ],
+    "Garlicky Pork with Eggplant": [
+      "pork"
+    ],
+    "Stir-Fried Pork with Shiitakes and Snow Peas": [
+      "pork"
+    ],
+    "Pork Fajitas": [
+      "fast",
+      "pork"
+    ],
+    "Pork Tacos with Mango Salsa": [
+      "fast",
+      "pork"
+    ],
+    "Mediterranean-Style Braised Lamb Chops": [
+      "lamb"
+    ],
+    "Pan-Roasted Lamb Chops with Mint Relish": [
+      "lamb"
+    ],
+    "Pan-Roasted Lamb Chops with Apricot Chutney": [
+      "lamb"
+    ],
+    "Roast Rack of Lamb with Whiskey Sauce": [
+      "lamb"
+    ],
+    "Fish Meunière": [
+      "fast",
+      "cod and other fish"
+    ],
+    "Lemon-Steamed Sole with Green Pea Sauce": [
+      "light",
+      "cod and other fish"
+    ],
+    "Steamed Sole and Vegetable Bundles with Tarragon": [
+      "light",
+      "cod and other fish"
+    ],
+    "Skillet-Braised Cod Provençal": [
+      "light",
+      "cod and other fish"
+    ],
+    "Braised Cod Peperonata": [
+      "light",
+      "cod and other fish"
+    ],
+    "Poached Cod with Miso, Shiitakes, and Edamame": [
+      "light",
+      "cod and other fish"
+    ],
+    "Baked Sole Fillets with Herbs and Bread Crumbs": [
+      "light",
+      "cod and other fish"
+    ],
+    "Baked Fish with Crisp Bread Crumbs": [
+      "cod and other fish"
+    ],
+    "Lemon-Herb Cod with Crispy Garlic Potatoes": [
+      "cod and other fish"
+    ],
+    "Baked Cod with Cherry Tomatoes and Artichokes": [
+      "fast",
+      "light",
+      "cod and other fish"
+    ],
+    "Baked Snapper with Roasted Ratatouille": [
+      "cod and other fish"
+    ],
+    "Pan-Roasted Thick-Cut Fish Fillets": [
+      "fast",
+      "cod and other fish"
+    ],
+    "Pan-Roasted Thick-Cut Fish Fillets with Green Olive, Almond, and Orange Relish": [
+      "fast",
+      "cod and other fish"
+    ],
+    "Pan-Roasted Thick-Cut Fish Fillets with Roasted Red Pepper, Hazelnut, and Thyme Relish": [
+      "fast",
+      "cod and other fish"
+    ],
+    "Moroccan Fish and Couscous Packets": [
+      "cod and other fish"
+    ],
+    "Thai-Style Fish and Creamy Coconut Rice Packets": [
+      "cod and other fish"
+    ],
+    "Spiced Swordfish with Avocado-Grapefruit Salsa": [
+      "fast",
+      "cod and other fish"
+    ],
+    "Sesame-Crusted Tuna with Wasabi Dressing": [
+      "fast",
+      "cod and other fish"
+    ],
+    "Sesame-Crusted Tuna with Ginger-Soy Sauce": [
+      "fast",
+      "cod and other fish"
+    ],
+    "Salmon with Asparagus and Herb Dressing": [
+      "salmon"
+    ],
+    "Pan-Seared Salmon with Braised Lentils and Swiss Chard": [
+      "salmon"
+    ],
+    "Chili-Glazed Salmon with Bok Choy": [
+      "fast",
+      "salmon"
+    ],
+    "Oven-Roasted Salmon with Fresh Tomato Relish": [
+      "fast",
+      "salmon"
+    ],
+    "Oven-Roasted Salmon with Spicy Cucumber Relish": [
+      "fast",
+      "salmon"
+    ],
+    "Oven-Roasted Salmon with Tangerine and Ginger Relish": [
+      "fast",
+      "salmon"
+    ],
+    "Miso-Glazed Salmon Fillets": [
+      "light",
+      "salmon"
+    ],
+    "Salmon Fillets with Soy-Mustard Glaze": [
+      "fast",
+      "salmon"
+    ],
+    "Salmon Fillets with Pomegranate-Balsamic Glaze": [
+      "fast",
+      "salmon"
+    ],
+    "Salmon Fillets with Asian Barbecue Glaze": [
+      "fast",
+      "salmon"
+    ],
+    "Broiled Salmon with Pineapple Salsa": [
+      "fast",
+      "light",
+      "salmon"
+    ],
+    "Broiled Salmon with Mango Salsa": [
+      "fast",
+      "light",
+      "salmon"
+    ],
+    "Broiled Salmon with Honeydew and Radish Salsa": [
+      "fast",
+      "light",
+      "salmon"
+    ],
+    "Crispy Salmon Cakes with Sweet and Tangy Tartar Sauce": [
+      "salmon"
+    ],
+    "Crispy Salmon Cakes with Smoked Salmon, Capers, and Dill": [
+      "salmon"
+    ],
+    "Greek-Style Shrimp with Tomatoes and Feta": [
+      "shellfish"
+    ],
+    "Pan-Seared Shrimp with Spicy Orange Glaze": [
+      "fast",
+      "light",
+      "shellfish"
+    ],
+    "Pan-Seared Shrimp with Ginger-Hoisin Glaze": [
+      "fast",
+      "light",
+      "shellfish"
+    ],
+    "Stir-Fried Shrimp with Lemon-Ginger Sauce": [
+      "fast",
+      "light",
+      "shellfish"
+    ],
+    "Kung Pao Shrimp": [
+      "fast",
+      "light",
+      "shellfish"
+    ],
+    "Shrimp and Grits": [
+      "shellfish"
+    ],
+    "Shrimp and Grits with Bacon": [
+      "shellfish"
+    ],
+    "Shrimp and Grits with Chipotle Chile": [
+      "shellfish"
+    ],
+    "South Carolina Shrimp Boil": [
+      "shellfish"
+    ],
+    "Pan-Seared Scallops": [
+      "fast",
+      "shellfish"
+    ],
+    "Pan-Seared Scallops with Lemon Browned Butter": [
+      "fast",
+      "shellfish"
+    ],
+    "Pan-Seared Scallops with Tomato-Ginger Sauce": [
+      "fast",
+      "shellfish"
+    ],
+    "Seared Scallops with Butternut Squash": [
+      "shellfish"
+    ],
+    "Clams with Israeli Couscous, Kielbasa, and Fennel": [
+      "shellfish"
+    ],
+    "Steamed Mussels in White Wine with Parsley": [
+      "shellfish"
+    ],
+    "Steamed Mussels in Coconut Milk with Cilantro": [
+      "shellfish"
+    ],
+    "Steamed Mussels in White Wine with Tomato and Basil": [
+      "shellfish"
+    ],
+    "Maryland Crab Cakes": [
+      "shellfish"
+    ],
+    "Stuffed Acorn Squash with Barley": [
+      "vegetables, rice, grains, and beans"
+    ],
+    "Stuffed Eggplant": [
+      "vegetables, rice, grains, and beans"
+    ],
+    "Stuffed Tomatoes with Goat Cheese and Zucchini": [
+      "vegetables, rice, grains, and beans"
+    ],
+    "Vegetable and Bean Tostadas": [
+      "vegetables, rice, grains, and beans"
+    ],
+    "Zucchini, Tomato, and Ricotta Tarts": [
+      "vegetables, rice, grains, and beans"
+    ],
+    "Fennel, Olive, and Goat Cheese Tarts": [
+      "vegetables, rice, grains, and beans"
+    ],
+    "Savory Spinach Strudel": [
+      "vegetables, rice, grains, and beans"
+    ],
+    "Risotto Primavera": [
+      "vegetables, rice, grains, and beans"
+    ],
+    "Skillet Brown Rice and Beans with Corn and Tomatoes": [
+      "light",
+      "vegetables, rice, grains, and beans"
+    ],
+    "Spanish-Style Skillet Brown Rice and Chickpeas": [
+      "light",
+      "vegetables, rice, grains, and beans"
+    ],
+    "Farro Risotto with Arugula, Cherry Tomatoes, and Lemon": [
+      "vegetables, rice, grains, and beans"
+    ],
+    "Farro Risotto with Fennel, Radicchio, and Balsamic Vinegar": [
+      "vegetables, rice, grains, and beans"
+    ],
+    "Mushroom and Farro Ragout": [
+      "light",
+      "vegetables, rice, grains, and beans"
+    ],
+    "Moroccan-Style Quinoa and Kale with Raisins and Pine Nuts": [
+      "vegetables, rice, grains, and beans"
+    ],
+    "Quinoa Cakes": [
+      "vegetables, rice, grains, and beans"
+    ],
+    "Chickpea Cakes with Cucumber-Yogurt Sauce": [
+      "fast",
+      "light",
+      "vegetables, rice, grains, and beans"
+    ],
+    "Black Bean Burgers": [
+      "fast",
+      "vegetables, rice, grains, and beans"
+    ],
+    "Black Bean Burgers with Corn and Chipotle": [
+      "fast",
+      "vegetables, rice, grains, and beans"
+    ],
+    "White Bean and Rosemary Gratin with Parmesan Croutons": [
+      "vegetables, rice, grains, and beans"
+    ],
+    "Tempeh Tacos": [
+      "tempeh and tofu"
+    ],
+    "Glazed Caribbean Tofu with Rice and Pigeon Peas": [
+      "tempeh and tofu"
+    ],
+    "Crispy Tofu with Sweet Chili Sauce": [
+      "tempeh and tofu"
+    ],
+    "Asian Braised Tofu with Butternut Squash and Eggplant": [
+      "tempeh and tofu"
+    ],
+    "Spicy Asian Soy and Rice Lettuce Wraps": [
+      "fast",
+      "tempeh and tofu"
+    ],
+    "Spaghetti with Garlic and Olive Oil": [
+      "classic pasta dishes"
+    ],
+    "Spaghetti with Garlic, Olive Oil, and Fennel": [
+      "classic pasta dishes"
+    ],
+    "Spaghetti with Garlic, Olive Oil, and Artichokes": [
+      "classic pasta dishes"
+    ],
+    "Spaghetti with Pecorino Romano and Black Pepper": [
+      "fast",
+      "classic pasta dishes"
+    ],
+    "Pasta with Tomato and Almond Pesto": [
+      "fast",
+      "classic pasta dishes"
+    ],
+    "Pasta with Tomato, Pine Nut, and Arugula Pesto": [
+      "fast",
+      "classic pasta dishes"
+    ],
+    "Linguine with Quick Tomato Sauce": [
+      "light",
+      "classic pasta dishes"
+    ],
+    "Linguine with Quick Fire-Roasted Tomato Sauce": [
+      "light",
+      "classic pasta dishes"
+    ],
+    "Spaghetti with Classic Marinara Sauce": [
+      "classic pasta dishes"
+    ],
+    "Pasta with Creamy Tomato Sauce": [
+      "classic pasta dishes"
+    ],
+    "Pasta alla Norma": [
+      "classic pasta dishes"
+    ],
+    "Pasta with Eggplant, Olives, and Capers": [
+      "classic pasta dishes"
+    ],
+    "Pasta with Mushroom Ragu": [
+      "classic pasta dishes"
+    ],
+    "Classic Pork Ragu": [
+      "classic pasta dishes"
+    ],
+    "Pasta with Roasted Cauliflower, Garlic, and Walnuts": [
+      "classic pasta dishes"
+    ],
+    "Pasta with Roasted Broccoli, Garlic, and Almonds": [
+      "classic pasta dishes"
+    ],
+    "Pasta with Roasted Mushrooms, Garlic, and Pine Nuts": [
+      "classic pasta dishes"
+    ],
+    "Pasta with Roasted Cherry Tomatoes, Garlic, and Basil": [
+      "light",
+      "classic pasta dishes"
+    ],
+    "Spaghetti and Turkey-Pesto Meatballs": [
+      "classic pasta dishes"
+    ],
+    "Pasta with Chicken, Broccoli, and Sun-Dried Tomatoes": [
+      "classic pasta dishes"
+    ],
+    "Orecchiette with Broccoli Rabe and Italian Sausage": [
+      "classic pasta dishes"
+    ],
+    "Orecchiette with Broccoli Rabe and White Beans": [
+      "classic pasta dishes"
+    ],
+    "Campanelle with Roasted Garlic, Shrimp, and Feta": [
+      "classic pasta dishes"
+    ],
+    "Spaghetti with Lemon, Basil, and Shrimp": [
+      "classic pasta dishes"
+    ],
+    "Linguine with Fresh Clam Sauce": [
+      "classic pasta dishes"
+    ],
+    "Spanish-Style Linguine with Clams and Chorizo": [
+      "classic pasta dishes"
+    ],
+    "Cheese Ravioli with Roasted Red Pepper and Pistachio Pesto": [
+      "classic pasta dishes"
+    ],
+    "Cheese Ravioli with Sage, Walnut, and Browned Butter Pesto": [
+      "classic pasta dishes"
+    ],
+    "Cheese Ravioli with Green Olive, Almond, and Orange Pesto": [
+      "classic pasta dishes"
+    ],
+    "Cheese Ravioli with Kale and Sunflower Seed Pesto": [
+      "classic pasta dishes"
+    ],
+    "Classic Lasagna": [
+      "classic pasta dishes"
+    ],
+    "Baked Manicotti": [
+      "classic pasta dishes"
+    ],
+    "Skillet Pasta with Fresh Tomato Sauce": [
+      "light",
+      "skillet pasta"
+    ],
+    "Skillet Pasta Quattro Formaggi": [
+      "skillet pasta"
+    ],
+    "Skillet Penne with Chicken, Mushrooms, and Gorgonzola": [
+      "skillet pasta"
+    ],
+    "Skillet Penne with Chicken, Cherry Tomatoes, and Olives": [
+      "skillet pasta"
+    ],
+    "Skillet Penne with Chicken, Arugula, Pine Nuts, and Lemon": [
+      "skillet pasta"
+    ],
+    "Skillet Weeknight Bolognese with Linguine": [
+      "skillet pasta"
+    ],
+    "Skillet Mussels Marinara with Spaghetti": [
+      "light",
+      "skillet pasta"
+    ],
+    "Skillet Tortellini with Crispy Prosciutto and Spring Vegetables": [
+      "skillet pasta"
+    ],
+    "Skillet Ravioli with Meat Sauce": [
+      "skillet pasta"
+    ],
+    "Meaty Skillet Lasagna": [
+      "skillet pasta"
+    ],
+    "Skillet Lasagna with Italian Sausage and Bell Pepper": [
+      "skillet pasta"
+    ],
+    "Soba Noodles with Roasted Eggplant and Sesame": [
+      "asian noodles"
+    ],
+    "Sesame Noodles with Shredded Chicken": [
+      "asian noodles"
+    ],
+    "Drunken Noodles with Chicken": [
+      "asian noodles"
+    ],
+    "Skillet Pork Lo Mein": [
+      "asian noodles"
+    ],
+    "Beef Lo Mein with Broccoli and Bell Pepper": [
+      "asian noodles"
+    ],
+    "Singapore Noodles with Shrimp": [
+      "light",
+      "asian noodles"
+    ],
+    "Pad Thai with Shrimp": [
+      "asian noodles"
+    ],
+    "Grilled Chicken Fajitas": [
+      "chicken and turkey"
+    ],
+    "Grilled Beef Fajitas": [
+      "chicken and turkey"
+    ],
+    "Grilled Herbed Chicken and Vegetable Kebabs": [
+      "chicken and turkey"
+    ],
+    "Grilled Curried Chicken and Vegetable Kebabs": [
+      "chicken and turkey"
+    ],
+    "Grilled Southwestern Chicken and Vegetable Kebabs": [
+      "chicken and turkey"
+    ],
+    "Grilled Bone-In Chicken Breasts with Cherry Tomatoes": [
+      "chicken and turkey"
+    ],
+    "Barbecued Dry-Rubbed Chicken": [
+      "chicken and turkey"
+    ],
+    "Grilled Indian-Spiced Chicken with Raita": [
+      "chicken and turkey"
+    ],
+    "Grilled Jerk Chicken Breasts": [
+      "chicken and turkey"
+    ],
+    "Grilled Turkey Burgers": [
+      "fast",
+      "chicken and turkey"
+    ],
+    "Grilled Southwestern Turkey Burgers": [
+      "fast",
+      "chicken and turkey"
+    ],
+    "Grilled Steak Burgers": [
+      "beef, pork, and lamb"
+    ],
+    "Grilled Beef and Vegetable Kebabs with Lemon-Rosemary Marinade": [
+      "beef, pork, and lamb"
+    ],
+    "Grilled Beef and Vegetable Kebabs with North African Marinade": [
+      "beef, pork, and lamb"
+    ],
+    "Grilled Beef and Vegetable Kebabs with Red Curry Marinade": [
+      "beef, pork, and lamb"
+    ],
+    "Grilled Steakhouse Steak Tips": [
+      "beef, pork, and lamb"
+    ],
+    "Grilled Cowboy Steaks": [
+      "fast",
+      "beef, pork, and lamb"
+    ],
+    "Grilled Flank Steak with Chimichurri Sauce": [
+      "beef, pork, and lamb"
+    ],
+    "Grilled Marinated Skirt Steak": [
+      "beef, pork, and lamb"
+    ],
+    "Grilled Tuscan Steak with Olive Oil and Lemon": [
+      "beef, pork, and lamb"
+    ],
+    "Grilled Glazed Pork Chops": [
+      "beef, pork, and lamb"
+    ],
+    "Grill-Smoked Pork Chops": [
+      "light",
+      "beef, pork, and lamb"
+    ],
+    "Grilled Coriander-Rubbed Pork Tenderloin with Herbs": [
+      "beef, pork, and lamb"
+    ],
+    "Grilled Lamb Chops with Shaved Zucchini Salad": [
+      "fast",
+      "beef, pork, and lamb"
+    ],
+    "Grilled Fish Tacos": [
+      "fish and shellfish"
+    ],
+    "Grilled Mediterranean Swordfish Skewers": [
+      "fast",
+      "fish and shellfish"
+    ],
+    "Grilled Blackened Red Snapper": [
+      "light",
+      "fish and shellfish"
+    ],
+    "Grilled Salmon Steaks": [
+      "fish and shellfish"
+    ],
+    "Grill-Smoked Salmon with Creamy Cucumber-Dill Salad": [
+      "fish and shellfish"
+    ],
+    "Grilled Shrimp Skewers": [
+      "fish and shellfish"
+    ],
+    "Spicy Lemon-Garlic Sauce": [
+      "fish and shellfish"
+    ],
+    "Chermoula Sauce": [
+      "fish and shellfish"
+    ],
+    "Grilled Shrimp Masala": [
+      "fast",
+      "fish and shellfish"
+    ],
+    "Grilled Scallops with Fennel and Orange Salad": [
+      "fast",
+      "light",
+      "fish and shellfish"
+    ],
+    "Grilled Vegetable and Bread Salad": [
+      "vegetarian"
+    ],
+    "Grilled Portobello Burgers with Garlicky Eggplant": [
+      "vegetarian"
+    ],
+    "Grilled Pizza with Charred Romaine and Red Onion Salad": [
+      "vegetarian"
+    ],
+    "Grilled Glazed Tofu with Warm Cabbage Slaw": [
+      "vegetarian"
+    ],
+    "Slow-Cooker Black Bean Soup": [
+      "soups, stews, and chilis"
+    ],
+    "Slow-Cooker Red Lentil Stew": [
+      "soups, stews, and chilis"
+    ],
+    "Slow-Cooker Moroccan Chicken Stew": [
+      "soups, stews, and chilis"
+    ],
+    "Slow-Cooker Hearty Beef Stew": [
+      "soups, stews, and chilis"
+    ],
+    "Slow-Cooker Weeknight Beef Chili": [
+      "soups, stews, and chilis"
+    ],
+    "Slow-Cooker Weeknight Turkey Chili": [
+      "soups, stews, and chilis"
+    ],
+    "Slow-Cooker Tomatillo Chili with Pork and Hominy": [
+      "soups, stews, and chilis"
+    ],
+    "Slow-Cooker New Mexican Red Pork Chili": [
+      "soups, stews, and chilis"
+    ],
+    "Slow-Cooker Lemony Chicken Breasts and Potatoes": [
+      "chicken and fish"
+    ],
+    "Slow-Cooker Curried Chicken Breasts": [
+      "light",
+      "chicken and fish"
+    ],
+    "Slow-Cooker Gingery Chicken Breasts": [
+      "light",
+      "chicken and fish"
+    ],
+    "Slow-Cooker Chicken Provençal": [
+      "chicken and fish"
+    ],
+    "Slow-Cooker Balsamic-Braised Chicken with Swiss Chard": [
+      "light",
+      "chicken and fish"
+    ],
+    "Slow-Cooker Southern-Style Chicken and Dirty Rice": [
+      "chicken and fish"
+    ],
+    "Slow-Cooker Poached Salmon": [
+      "chicken and fish"
+    ],
+    "Slow-Cooker Braised Steaks with Mushrooms and Onion": [
+      "beef and pork"
+    ],
+    "Slow-Cooker Barbecued Steak Tips": [
+      "beef and pork"
+    ],
+    "Slow-Cooker Asian-Style Braised Short Ribs": [
+      "beef and pork"
+    ],
+    "Slow-Cooker Smothered Pork Chops": [
+      "beef and pork"
+    ],
+    "Slow-Cooker Sweet-and-Sour Sticky Ribs": [
+      "beef and pork"
+    ],
+    "Slow-Cooker Easy Pulled Pork": [
+      "beef and pork"
+    ],
+    "Pan-Roasted Asparagus": [
+      "fast"
+    ],
+    "Pan-Roasted Asparagus with Toasted Garlic and Parmesan": [
+      "fast"
+    ],
+    "Garlicky Green Beans": [
+      "fast"
+    ],
+    "Lemony Green Beans with Toasted Almonds": [
+      "fast"
+    ],
+    "Skillet Broccoli with Olive Oil and Garlic": [
+      "fast"
+    ],
+    "Skillet Broccoli with Sesame Oil and Ginger": [
+      "fast"
+    ],
+    "Roasted Broccoli": [
+      "fast"
+    ],
+    "Roasted Broccoli with Olives, Garlic, Oregano, and Lemon": [
+      "fast"
+    ],
+    "Roasted Broccoli with Shallot, Fennel Seeds, and Parmesan": [
+      "fast"
+    ],
+    "Braised Brussels Sprouts": [
+      "fast",
+      "light"
+    ],
+    "Braised Brussels Sprouts with Curry and Currants": [
+      "fast",
+      "light"
+    ],
+    "Glazed Carrots": [
+      "fast"
+    ],
+    "Glazed Carrots with Ginger and Rosemary": [
+      "fast"
+    ],
+    "Glazed Carrots with Currants and Almonds": [
+      "fast"
+    ],
+    "Braised Cauliflower": [
+      "fast"
+    ],
+    "Braised Curried Cauliflower": [
+      "fast"
+    ],
+    "Sautéed Snow Peas with Lemon and Parsley": [
+      "fast",
+      "light"
+    ],
+    "Sautéed Snow Peas with Ginger and Scallion": [
+      "fast",
+      "light"
+    ],
+    "Sautéed Snow Peas with Cumin and Cilantro": [
+      "fast",
+      "light"
+    ],
+    "Perfect Baked Potatoes": [
+      "light"
+    ],
+    "30-Minute Baked Potatoes": [
+      "fast",
+      "light"
+    ],
+    "Easier French Fries": [
+      "fast"
+    ],
+    "Spinach with Garlic Chips and Red Pepper Flakes": [
+      "fast",
+      "light"
+    ],
+    "Easy Creamed Spinach": [
+      "fast"
+    ],
+    "Roasted Sweet Potatoes": [
+      "light"
+    ],
+    "Sautéed Swiss Chard": [
+      "fast"
+    ],
+    "Simple White Rice": [
+      "light",
+      "rice"
+    ],
+    "Classic Rice Pilaf": [
+      "rice"
+    ],
+    "Classic Rice Pilaf with Pine Nuts, Basil, and Lemon": [
+      "rice"
+    ],
+    "Classic Rice Pilaf with Saffron and Toasted Almonds": [
+      "rice"
+    ],
+    "Hands-Off Baked Brown Rice": [
+      "rice"
+    ],
+    "Hands-Off Baked Brown Rice with Parmesan, Lemon, and Herbs": [
+      "rice"
+    ],
+    "Hands-Off Baked Brown Rice with Peas, Feta, and Mint": [
+      "rice"
+    ],
+    "Parmesan Risotto": [
+      "rice"
+    ],
+    "Pesto Risotto": [
+      "rice"
+    ],
+    "Creamy Parmesan Polenta": [
+      "grains"
+    ],
+    "Cheesy Baked Grits": [
+      "grains"
+    ],
+    "Toasted Orzo with Chives and Lemon": [
+      "light",
+      "grains"
+    ],
+    "Toasted Orzo with Tomatoes and Basil": [
+      "light",
+      "grains"
+    ],
+    "Couscous with Tomato, Scallion, and Lemon": [
+      "grains"
+    ],
+    "Couscous with Saffron, Raisins, and Toasted Almonds": [
+      "grains"
+    ],
+    "Quinoa Pilaf": [
+      "grains"
+    ],
+    "Quinoa Pilaf with Goat Cheese and Chives": [
+      "grains"
+    ],
+    "Quinoa Salad with Red Bell Pepper and Cilantro": [
+      "grains"
+    ],
+    "Tabbouleh": [
+      "grains"
+    ],
+    "Braised Chickpeas with Garlic and Parsley": [
+      "fast",
+      "beans"
+    ],
+    "Braised Chickpeas with Red Bell Pepper and Basil": [
+      "fast",
+      "beans"
+    ],
+    "Braised Chickpeas with Smoked Paprika and Cilantro": [
+      "fast",
+      "beans"
+    ],
+    "Braised White Beans with Rosemary and Parmesan": [
+      "fast",
+      "beans"
+    ],
+    "White Bean Salad": [
+      "beans"
+    ],
+    "Southwestern Black Bean Salad": [
+      "fast",
+      "beans"
+    ],
+    "Lentil Salad with Olives, Mint, and Feta": [
+      "beans"
+    ],
+    "Lentil Salad with Goat Cheese": [
+      "beans"
+    ],
+    "Dal (Spiced Red Lentils)": [
+      "beans"
+    ],
+    "Perfect Fried Eggs": [
+      "fast",
+      "eggs, omelets, and more"
+    ],
+    "Hard-Cooked Eggs": [
+      "fast",
+      "light",
+      "eggs, omelets, and more"
+    ],
+    "Soft-Cooked Eggs": [
+      "eggs, omelets, and more"
+    ],
+    "Soft-Cooked Eggs with Sautéed Mushrooms": [
+      "fast",
+      "eggs, omelets, and more"
+    ],
+    "Soft-Cooked Eggs with Steamed Asparagus": [
+      "eggs, omelets, and more"
+    ],
+    "Soft-Cooked Eggs with Salad": [
+      "fast",
+      "eggs, omelets, and more"
+    ],
+    "Ultimate Scrambled Eggs": [
+      "fast",
+      "eggs, omelets, and more"
+    ],
+    "Tofu Scramble with Shallot and Herbs": [
+      "fast",
+      "eggs, omelets, and more"
+    ],
+    "Tofu Scramble with Spinach and Feta": [
+      "fast",
+      "eggs, omelets, and more"
+    ],
+    "Tofu Scramble with Tomato, Scallions, and Parmesan": [
+      "fast",
+      "eggs, omelets, and more"
+    ],
+    "Tofu Scramble with Shiitakes, Bell Pepper, and Goat Cheese": [
+      "fast",
+      "eggs, omelets, and more"
+    ],
+    "Classic Filled Omelet": [
+      "fast",
+      "eggs, omelets, and more"
+    ],
+    "Mushroom and Thyme Omelet Filling": [
+      "fast",
+      "eggs, omelets, and more"
+    ],
+    "Bacon, Onion, and Scallion Omelet Filling": [
+      "fast",
+      "eggs, omelets, and more"
+    ],
+    "Bell Pepper, Mushroom, and Onion Omelet Filling": [
+      "fast",
+      "eggs, omelets, and more"
+    ],
+    "Poached Egg Sandwiches with Goat Cheese, Tomato, and Spinach": [
+      "eggs, omelets, and more"
+    ],
+    "Cajun-Style Eggs in Purgatory with Cheesy Grits": [
+      "eggs, omelets, and more"
+    ],
+    "Bacon, Potato, and Cheddar Frittata": [
+      "eggs, omelets, and more"
+    ],
+    "Sun-Dried Tomato, Potato, and Mozzarella Frittata": [
+      "eggs, omelets, and more"
+    ],
+    "Skillet Strata with Cheddar and Thyme": [
+      "eggs, omelets, and more"
+    ],
+    "Skillet Strata with Sausage and Gruyère": [
+      "eggs, omelets, and more"
+    ],
+    "Classic Cheese Quiche": [
+      "eggs, omelets, and more"
+    ],
+    "Quiche Lorraine": [
+      "eggs, omelets, and more"
+    ],
+    "Ham and Swiss Quiche": [
+      "eggs, omelets, and more"
+    ],
+    "Buttermilk Pancakes": [
+      "pancakes, waffles, and more"
+    ],
+    "Multigrain Pancakes": [
+      "pancakes, waffles, and more"
+    ],
+    "Buttermilk Waffles": [
+      "pancakes, waffles, and more"
+    ],
+    "Ten-Minute Steel-Cut Oatmeal": [
+      "light",
+      "pancakes, waffles, and more"
+    ],
+    "Apple-Cinnamon Steel-Cut Oatmeal": [
+      "light",
+      "pancakes, waffles, and more"
+    ],
+    "Carrot-Spice Steel-Cut Oatmeal": [
+      "light",
+      "pancakes, waffles, and more"
+    ],
+    "Cranberry-Orange Steel-Cut Oatmeal": [
+      "light",
+      "pancakes, waffles, and more"
+    ],
+    "Almond Granola with Dried Fruit": [
+      "pancakes, waffles, and more"
+    ],
+    "Pecan-Orange Granola with Dried Cranberries": [
+      "pancakes, waffles, and more"
+    ],
+    "Tropical Granola with Dried Mango": [
+      "pancakes, waffles, and more"
+    ],
+    "Hazelnut Granola with Dried Pear": [
+      "pancakes, waffles, and more"
+    ],
+    "Breakfast Smoothies with Strawberries and Banana": [
+      "fast",
+      "light",
+      "pancakes, waffles, and more"
+    ],
+    "Breakfast Smoothies with Pineapple and Mango": [
+      "fast",
+      "light",
+      "pancakes, waffles, and more"
+    ],
+    "Breakfast Smoothies with Blueberries and Pomegranate": [
+      "fast",
+      "light",
+      "pancakes, waffles, and more"
+    ],
+    "Simple Drop Biscuits": [
+      "biscuits and scones"
+    ],
+    "Fresh Herb Simple Drop Biscuits": [
+      "biscuits and scones"
+    ],
+    "Black Pepper and Bacon Simple Drop Biscuits": [
+      "biscuits and scones"
+    ],
+    "Rosemary and Parmesan Simple Drop Biscuits": [
+      "biscuits and scones"
+    ],
+    "Simple Currant Cream Scones": [
+      "biscuits and scones"
+    ],
+    "Simple Maple-Pecan Cream Scones": [
+      "biscuits and scones"
+    ],
+    "Simple Ginger Cream Scones": [
+      "biscuits and scones"
+    ],
+    "Simple Cranberry-Orange Cream Scones": [
+      "biscuits and scones"
+    ],
+    "Corn Muffins": [
+      "muffins and coffee cake"
+    ],
+    "Apricot-Orange Corn Muffins": [
+      "muffins and coffee cake"
+    ],
+    "Cheddar Cheese and Scallion Corn Muffins": [
+      "muffins and coffee cake"
+    ],
+    "Blueberry Muffins": [
+      "muffins and coffee cake"
+    ],
+    "Cranberry-Pecan Muffins": [
+      "muffins and coffee cake"
+    ],
+    "Morning Glory Muffins": [
+      "muffins and coffee cake"
+    ],
+    "Coffee Cake Muffins": [
+      "muffins and coffee cake"
+    ],
+    "Cinnamon Streusel Coffee Cake": [
+      "muffins and coffee cake"
+    ],
+    "Banana Bread": [
+      "quick loaves"
+    ],
+    "Banana-Chocolate Bread": [
+      "quick loaves"
+    ],
+    "Zucchini Bread": [
+      "quick loaves"
+    ],
+    "Cheddar Cheese Bread": [
+      "quick loaves"
+    ],
+    "Skillet Olive Bread": [
+      "quick loaves"
+    ],
+    "Skillet-Roasted Pear Halves with Caramel Sauce": [
+      "fast",
+      "fruit desserts"
+    ],
+    "Crêpes with Sugar and Lemon": [
+      "fruit desserts"
+    ],
+    "Crêpes with Banana and Nutella": [
+      "fruit desserts"
+    ],
+    "Crêpes with Honey and Toasted Almonds": [
+      "fruit desserts"
+    ],
+    "Crêpes with Chocolate and Orange": [
+      "fruit desserts"
+    ],
+    "Berry Gratins": [
+      "light",
+      "fruit desserts"
+    ],
+    "Easy Strawberry Shortcakes": [
+      "fruit desserts"
+    ],
+    "Whipped Cream": [
+      "fruit desserts"
+    ],
+    "Quick Apple Strudel": [
+      "fruit desserts"
+    ],
+    "Skillet Cherry Cobbler": [
+      "fruit desserts"
+    ],
+    "Skillet Apple Crisp": [
+      "fruit desserts"
+    ],
+    "Skillet Apple Crisp with Raspberries and Almonds": [
+      "fruit desserts"
+    ],
+    "Individual Pear Crisps": [
+      "fruit desserts"
+    ],
+    "Individual Peach Crisps": [
+      "fruit desserts"
+    ],
+    "Individual Blueberry Crumbles": [
+      "fruit desserts"
+    ],
+    "Classic Double-Crust Pie Dough": [
+      "pies"
+    ],
+    "Classic Single-Crust Pie Dough": [
+      "pies"
+    ],
+    "Raspberry-Nectarine Pie": [
+      "pies"
+    ],
+    "Sweet Cherry Pie": [
+      "pies"
+    ],
+    "Icebox Strawberry Pie": [
+      "pies"
+    ],
+    "Banana Cream Pie": [
+      "pies"
+    ],
+    "Key Lime Pie": [
+      "pies"
+    ],
+    "Easy Apple Galette": [
+      "tarts"
+    ],
+    "Free-Form Summer Fruit Tartlets": [
+      "tarts"
+    ],
+    "Pear Tarte Tatin": [
+      "tarts"
+    ],
+    "All-Butter Tart Shells": [
+      "tarts"
+    ],
+    "Lemon Tarts": [
+      "tarts"
+    ],
+    "Nutella Tarts": [
+      "tarts"
+    ],
+    "Pecan Tarts": [
+      "tarts"
+    ],
+    "Rustic Walnut Tarts": [
+      "tarts"
+    ],
+    "Chewy Chocolate Chip Cookies": [
+      "fast",
+      "cookies"
+    ],
+    "Oatmeal-Raisin Cookies": [
+      "cookies"
+    ],
+    "Coffee-Toffee Cookies": [
+      "fast",
+      "cookies"
+    ],
+    "Molasses Spice Cookies": [
+      "cookies"
+    ],
+    "Cornmeal Olive Oil Cookies": [
+      "fast",
+      "cookies"
+    ],
+    "Fudgy Brownies": [
+      "cookies"
+    ],
+    "Blondies": [
+      "cookies"
+    ],
+    "Chocolate and Peanut Butter Oatmeal Bars": [
+      "cookies"
+    ],
+    "Summer Berry Snack Cakes": [
+      "cakes"
+    ],
+    "Angel Food Cakes": [
+      "light",
+      "cakes"
+    ],
+    "Chocolate-Almond Angel Food Cakes": [
+      "light",
+      "cakes"
+    ],
+    "Café au Lait Angel Food Cakes": [
+      "light",
+      "cakes"
+    ],
+    "Lemon–Poppy Seed Pound Cake": [
+      "cakes"
+    ],
+    "Glazed Lemon Bundt Cakes": [
+      "cakes"
+    ],
+    "Rich Chocolate Bundt Cakes": [
+      "cakes"
+    ],
+    "Bold and Spicy Gingerbread Cakes": [
+      "cakes"
+    ],
+    "Almond Cakes": [
+      "cakes"
+    ],
+    "Rustic Peach Cakes": [
+      "cakes"
+    ],
+    "Pineapple Upside-Down Cake": [
+      "cakes"
+    ],
+    "Fluffy Yellow Layer Cake": [
+      "cakes"
+    ],
+    "Chocolate Frosting": [
+      "cakes"
+    ],
+    "Chocolate Layer Cake": [
+      "cakes"
+    ],
+    "Vanilla Frosting": [
+      "cakes"
+    ],
+    "Coffee Frosting": [
+      "cakes"
+    ],
+    "Coconut Frosting": [
+      "cakes"
+    ],
+    "Carrot Cake with Cream Cheese Frosting": [
+      "cakes"
+    ],
+    "Vanilla Cupcakes": [
+      "cakes"
+    ],
+    "Chocolate Cupcakes": [
+      "cakes"
+    ],
+    "Lemon Pudding Cake": [
+      "cakes"
+    ],
+    "Warm Chocolate Fudge Cakes": [
+      "cakes"
+    ],
+    "Tiramisù": [
+      "cakes"
+    ],
+    "Tiramisù with Cooked Eggs": [
+      "cakes"
+    ],
+    "New York Cheesecakes": [
+      "cakes"
+    ],
+    "Chocolate Pots de Crème": [
+      "custards"
+    ],
+    "Flan": [
+      "custards"
+    ],
+    "Crème Brûlée": [
+      "custards"
+    ],
+    "Espresso Crème Brûlée": [
+      "custards"
+    ],
+    "Easy Lemon Soufflé": [
+      "light",
+      "custards"
+    ],
+    "New Orleans Bourbon Bread Pudding": [
+      "custards"
+    ],
+    "Bourbon Bread Pudding with Chocolate": [
+      "custards"
+    ],
+    "Belgian-Style Dipping Sauce": [
+      "sauces",
+      "french fries"
+    ],
+    "Braised Hearty Greens with Pancetta and Pine Nuts": [
+      "greens",
+      "kale",
+      "pancetta"
+    ],
+    "Braised Hearty Greens with White Beans": [
+      "greens",
+      "kale",
+      "white beans"
+    ],
+    "Muffin Tin Doughnuts": [
+      "doughnuts"
+    ],
+    "Roasted Brussels Sprouts with Bacon and Pecans": [
+      "brussels sprouts"
+    ],
+    "Roasted Brussels Sprouts with Garlic, Red Pepper Flakes, and Parmesan": [
+      "brussels sprouts"
+    ],
+    "Roasted Carrots": [
+      "carrots"
+    ],
+    "Roasted Carrots and Fennel with Toasted Almonds and Parsley": [
+      "carrots"
+    ],
+    "Roasted Carrots and Shallots with Lemon and Thyme": [
+      "carrots"
+    ]
+  },
+  "reviewed": [
+    "index-page:tequila and lime turkey chili:60",
+    "index-page:belgian-style dipping sauce:307",
+    "index-page:skillet strata with sausage and gruyere:338",
+    "index-page:tiramisu with cooked eggs:405",
+    "index-page:chermoula sauce:267",
+    "index-page:classic single-crust pie dough:369",
+    "index-page:tropical granola with dried mango:343",
+    "index-page:creamy butternut squash soup with coconut and chai:35",
+    "index-page:creamy curried cauliflower soup:35",
+    "index-page:crispy salmon cakes with smoked salmon, capers, and dill:184",
+    "index-page:curried lentil soup:40",
+    "index-page:grilled beef and vegetable kebabs with red curry marinade:255",
+    "index-page:mediterranean tuna salad with carrot, radishes, and cilantro:81",
+    "index-page:garlicky potato salad with tomatoes and basil:82",
+    "index-page:soft-cooked eggs with salad:332",
+    "index-page:salmon fillets with asian barbecue glaze:182",
+    "index-page:lemony green beans with toasted almonds:295",
+    "index-page:hazelnut granola with dried pear:343",
+    "index-page:pan-roasted thick-cut fish fillets with roasted red pepper, hazelnut, and thyme relish:175",
+    "index-page:skillet apple crisp with raspberries and almonds:367",
+    "index-page:orecchiette with broccoli rabe and white beans:227",
+    "index-page:pan-roasted asparagus with toasted garlic and parmesan:293",
+    "index-page:pan-roasted chicken breasts with pomegranate and balsamic sauce:115",
+    "index-page:pan-seared shrimp with ginger-hoisin glaze:186",
+    "index-page:poached shrimp salad with avocado, orange, and arugula:78",
+    "index-page:provencal-style beef stew:47",
+    "index-page:pesto risotto:319",
+    "index-page:garlic mayonnaise:307",
+    "index-page:roasted cauliflower with chorizo and smoked paprika:300",
+    "index-page:southwestern-style corn chowder with chorizo and chiles:42",
+    "index-page:sauteed pork cutlets with lemon-caper sauce:146",
+    "index-page:spanish-style skillet brown rice and chickpeas:204",
+    "index-page:spicy lemon-garlic sauce:267",
+    "index-page:30-minute baked potatoes:306",
+    "index-page:vanilla frosting:400",
+    "index-page:wilted spinach salad with cherries, goat cheese, and almonds:67",
+    "spans:creamless creamy tomato soup",
+    "spans:moroccan-style chickpea soup",
+    "spans:catalan-style beef stew with mushrooms",
+    "not-in-index:indian-style chicken curry with chickpeas and green beans",
+    "not-in-index:thai-style red curry with shrimp, asparagus, and carrots",
+    "spans:classic beef chili",
+    "not-in-index:beef chili with moroccan spices and chickpeas",
+    "spans:white chicken chili",
+    "not-in-index:cucumber salad with olives, oregano, and almonds",
+    "not-in-index:cucumber salad with ginger, sesame, and scallions",
+    "not-in-index:italian bread salad (panzanella) with garlic and capers",
+    "not-in-index:italian bread salad (panzanella) with olives and feta",
+    "spans:steak, mushroom, and blue cheese salad",
+    "not-in-index:sweet and tangy coleslaw with bell pepper and jalapeno",
+    "not-in-index:sweet and tangy coleslaw with apple and tarragon",
+    "not-in-index:juicy pub-style burgers with peppered bacon and aged cheddar",
+    "not-in-index:juicy pub-style burgers with crispy shallots and blue cheese",
+    "not-in-index:turkey burgers with olives and feta",
+    "not-in-index:grilled cheese sandwiches with asiago and dates",
+    "not-in-index:grilled cheese sandwiches with gruyere and chives",
+    "spans:portobello panini",
+    "not-in-index:spa chicken with apricot-orange chipotle sauce",
+    "not-in-index:spa chicken with caramelized onion and whole-grain mustard sauce",
+    "not-in-index:weeknight baked chicken with lemon and thyme",
+    "spans:weeknight roast chicken",
+    "not-in-index:chicken and couscous with dried fruit and smoked almonds",
+    "not-in-index:chicken and rice with five-spice and scallions",
+    "not-in-index:chicken and rice with smoked paprika and cilantro",
+    "not-in-index:chicken en papillote with zucchini and tomatoes",
+    "not-in-index:chicken en papillote with artichokes, lemon, and tomatoes",
+    "not-in-index:goat cheese and olive–stuffed chicken with roasted carrots",
+    "not-in-index:beef and broccoli stir-fry",
+    "not-in-index:beef and kimchi stir-fry",
+    "spans:beef satay with spicy peanut dipping sauce",
+    "not-in-index:crispy cornflake pork chops with latin spice rub",
+    "not-in-index:crispy cornflake pork chops with five-spice rub",
+    "spans:crispy sesame pork chops with wilted napa cabbage salad",
+    "not-in-index:maple-glazed pork tenderloin with orange and chipotle",
+    "not-in-index:maple-glazed pork tenderloin with smoked paprika and ginger",
+    "not-in-index:pan-roasted thick-cut fish fillets with green olive, almond, and orange relish",
+    "spans:moroccan fish and couscous packets",
+    "not-in-index:salmon with asparagus and herb dressing",
+    "spans:pan-seared salmon with braised lentils and swiss chard",
+    "not-in-index:oven-roasted salmon with spicy cucumber relish",
+    "not-in-index:salmon fillets with pomegranate-balsamic glaze",
+    "spans:broiled salmon with pineapple salsa",
+    "not-in-index:broiled salmon with mango salsa",
+    "not-in-index:broiled salmon with honeydew and radish salsa",
+    "spans:crispy salmon cakes with sweet and tangy tartar sauce",
+    "spans:greek-style shrimp with tomatoes and feta",
+    "not-in-index:shrimp and grits with bacon",
+    "not-in-index:shrimp and grits with chipotle chile",
+    "not-in-index:pan-seared scallops with lemon browned butter",
+    "not-in-index:pan-seared scallops with tomato-ginger sauce",
+    "spans:seared scallops with butternut squash",
+    "not-in-index:steamed mussels in white wine with parsley",
+    "not-in-index:steamed mussels in white wine with tomato and basil",
+    "not-in-index:farro risotto with fennel, radicchio, and balsamic vinegar",
+    "spans:mushroom and farro ragout",
+    "spans:moroccan-style quinoa and kale with raisins and pine nuts",
+    "not-in-index:black bean burgers with corn and chipotle",
+    "spans:spicy asian soy and rice lettuce wraps",
+    "not-in-index:spaghetti with garlic, olive oil, and artichokes",
+    "not-in-index:pasta with eggplant, olives, and capers",
+    "not-in-index:pasta with roasted broccoli, garlic, and almonds",
+    "not-in-index:pasta with roasted mushrooms, garlic, and pine nuts",
+    "not-in-index:grilled beef and vegetable kebabs with lemon-rosemary marinade",
+    "not-in-index:grilled beef and vegetable kebabs with north african marinade",
+    "spans:grilled shrimp masala",
+    "not-in-index:slow-cooker weeknight turkey chili",
+    "spans:slow-cooker curried chicken breasts",
+    "not-in-index:roasted artichoke hearts with fennel, mustard, and tarragon",
+    "spans:parmesan-crusted asparagus",
+    "not-in-index:roasted broccoli with olives, garlic, oregano, and lemon",
+    "not-in-index:roasted brussels sprouts with garlic, red pepper flakes, and parmesan",
+    "not-in-index:roasted brussels sprouts with bacon and pecans",
+    "not-in-index:glazed carrots with ginger and rosemary",
+    "not-in-index:glazed carrots with currants and almonds",
+    "not-in-index:roasted carrots and fennel with toasted almonds and parsley",
+    "not-in-index:roasted carrots and shallots with lemon and thyme",
+    "not-in-index:roasted cauliflower with lemon and capers",
+    "not-in-index:braised hearty greens with pancetta and pine nuts",
+    "not-in-index:braised hearty greens with white beans",
+    "not-in-index:sauteed snow peas with cumin and cilantro",
+    "spans:cheesy scalloped potatoes",
+    "not-in-index:spinach with garlic chips and red pepper flakes",
+    "not-in-index:classic rice pilaf with pine nuts, basil, and lemon",
+    "not-in-index:classic rice pilaf with saffron and toasted almonds",
+    "not-in-index:hands-off baked brown rice with peas, feta, and mint",
+    "spans:parmesan risotto",
+    "spans:creamy parmesan polenta",
+    "not-in-index:quinoa pilaf with goat cheese and chives",
+    "spans:quinoa salad with red bell pepper and cilantro",
+    "not-in-index:braised chickpeas with garlic and parsley",
+    "not-in-index:braised chickpeas with smoked paprika and cilantro",
+    "not-in-index:lentil salad with goat cheese",
+    "not-in-index:tofu scramble with shallot and herbs",
+    "not-in-index:tofu scramble with spinach and feta",
+    "not-in-index:mushroom and thyme omelet filling",
+    "not-in-index:bacon, onion, and scallion omelet filling",
+    "not-in-index:bell pepper, mushroom, and onion omelet filling",
+    "not-in-index:pecan-orange granola with dried cranberries",
+    "not-in-index:breakfast smoothies with strawberries and banana",
+    "not-in-index:breakfast smoothies with blueberries and pomegranate",
+    "not-in-index:crepes with sugar and lemon",
+    "not-in-index:crepes with banana and nutella",
+    "not-in-index:crepes with honey and toasted almonds",
+    "not-in-index:crepes with chocolate and orange",
+    "not-in-index:coffee frosting",
+    "not-in-index:coconut frosting"
+  ]
+}
