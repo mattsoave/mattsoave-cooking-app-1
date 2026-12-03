@@ -723,9 +723,10 @@ for (const r of recipes) {
 }
 
 for (const [t, kws] of Object.entries(overrides.keywords)) {
-  const r = recipes.find((x) => x.title === t);
-  if (!r) { errors.push(`overrides.keywords: no recipe titled "${t}"`); continue; }
-  mergeKeywords(r, kws.map((k) => k.toLowerCase()));
+  // Every recipe with this title, so a title the TOC lists twice gets them on both.
+  const matches = recipes.filter((x) => x.title === t);
+  if (!matches.length) { errors.push(`overrides.keywords: no recipe titled "${t}"`); continue; }
+  for (const r of matches) mergeKeywords(r, kws.map((k) => k.toLowerCase()));
   applied.push(`keywords: "${t}" + ${kws.join(", ")}`);
 }
 

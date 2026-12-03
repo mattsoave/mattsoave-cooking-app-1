@@ -38,6 +38,8 @@ One folder per book, `intake/<book-id>/`:
 - `index.tsv`: one row per printed index line, in order (optional when the book
   has no index; see below). Columns `photo`,
   `level`, `text`, `pages`.
+- Every TSV starts with a header line naming its columns, as listed here.
+  The build script reads columns by name and fails without it.
 - `toc.tsv` (optional): one row per TOC entry. Columns `photo`, `chapter`,
   `title`, `page` (the start page).
 - `chapters.tsv` (optional, only without `toc.tsv`): for a contents page that
@@ -93,7 +95,9 @@ bulk.
   `ffmpeg -i <in> -vf "crop=2200:3072:0:0,scale=-2:1568" <scratch>/<n>-L.jpg`
   and the same with `crop=2200:3072:1880:0` for the right page (the halves
   overlap a little so nothing at the gutter is lost). Rows still use the
-  original photo's filename in the `photo` column.
+  original photo's filename in the `photo` column. In an upside-down spread
+  the right crop holds the earlier page, so check the printed page numbers
+  and order the rows by them.
 - **A long index (20+ pages):** split it across helper agents, each taking a
   run of consecutive pages and writing its own TSV from one shared brief that
   repeats the rules below. Join the files in page order, then check each seam:
@@ -104,7 +108,12 @@ bulk.
   draw onto a smaller `Drawing.Bitmap`, and save as JPEG. Rotate with
   `$img.RotateFlip('Rotate90FlipNone')` (or `Rotate180`, `Rotate270`) and save
   over the original. PowerShell reports git's normal progress output as an
-  error; check the text, not the exit code.
+  error; check the text, not the exit code. Windows PowerShell's
+  `Get-Content`/`Set-Content` can misread UTF-8 and break characters like
+  "·" or "é", so change text files (`app.js`, TSVs, JSON) with a small Node
+  script or the editor instead. Don't pipe `build-book.js --write` into
+  `Select -First`: cutting the output can stop the script before it finishes
+  writing `data/recipes.json`.
 - **Index rows, exactly as printed:**
   - `level` is the indent: 0 flush left, 1 indented once, 2 twice. A row with
     no pages is a heading; a row with pages is an entry.
@@ -134,6 +143,13 @@ bulk.
   check whether each chapter's opening page lists its recipes (In Bibi's
   Kitchen does); if so, those pages are the TOC, with the chapter name from the
   main contents page. Otherwise use `chapters.tsv`, or skip the TOC.
+- **Lesson pages aren't recipes.** Some chapter openers mix technique pages
+  ("Getting Started", "Core Techniques", "How to Fry Eggs") with recipes
+  (ATK Cooking School Cookbook). Leave the technique entries out of `toc.tsv`.
+- **The same dish listed twice** (a step-by-step tutorial and the recipe
+  itself, Chocolate Chip Cookies on 596 and 612) is one recipe. Keep the
+  recipe's TOC row, drop the tutorial's, and set the page in `pages` to
+  `"612 (step-by-step p. 596)"`.
 
 ## Building a book
 
