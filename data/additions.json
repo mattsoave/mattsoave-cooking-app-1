@@ -271,14 +271,17 @@
       "page": "182-183",
       "favorite": false,
       "made": true,
-      "notes": "",
+      "want": false,
+      "hidden": false,
+      "notes": "Don't just blindly add however much lemon the recipe calls for. It was too intense the first time we made it.",
       "ingredients": [],
       "keywords": [],
-      "updatedAt": "2026-11-29T07:35:27.732Z",
-      "version": 1,
-      "lastFrom": "1awpu7sx",
+      "updatedAt": "2026-12-13T22:15:26.242Z",
+      "version": 2,
+      "lastFrom": "vxzjm3bl",
       "absorbed": {
-        "1awpu7sx": "2026-11-29T07:27:05.924Z"
+        "1awpu7sx": "2026-11-29T07:27:05.924Z",
+        "vxzjm3bl": "2026-12-13T21:50:09.252Z"
       }
     },
     "anythings-pastable::Zucchini and Feta Pasta with Za'atar Pangrattato": {
@@ -534,20 +537,21 @@
       "cookbookId": "fabios-30-minute-italian",
       "title": "Baby Spinach and Mozzarella Tortellini “in Brodo”",
       "page": "70-71",
-      "favorite": false,
-      "made": false,
-      "want": true,
+      "favorite": true,
+      "made": true,
+      "want": false,
       "hidden": false,
-      "notes": "",
+      "notes": "Made with some stock that Matt made by simmering some frozen chicken skin. Added half a pack of gelatin to the 2-meal amount of soup.",
       "ingredients": [
         "Thyme"
       ],
       "keywords": [],
-      "updatedAt": "2026-12-02T20:14:14.272Z",
-      "version": 1,
-      "lastFrom": "1awpu7sx",
+      "updatedAt": "2026-12-13T22:15:26.243Z",
+      "version": 2,
+      "lastFrom": "vxzjm3bl",
       "absorbed": {
-        "1awpu7sx": "2026-12-01T06:51:41.714Z"
+        "1awpu7sx": "2026-12-01T06:51:41.714Z",
+        "vxzjm3bl": "2026-12-06T03:14:11.699Z"
       }
     },
     "fabios-30-minute-italian::Cavatappi with “Italian Chorizo” and Braised Beans": {
@@ -668,6 +672,24 @@
       "lastFrom": "1awpu7sx",
       "absorbed": {
         "1awpu7sx": "2026-11-29T07:26:34.356Z"
+      }
+    },
+    "japanese-soul-cooking::Nagasaki Champon": {
+      "cookbookId": "japanese-soul-cooking",
+      "title": "Nagasaki Champon",
+      "page": 20,
+      "favorite": false,
+      "made": false,
+      "want": true,
+      "hidden": false,
+      "notes": "",
+      "ingredients": [],
+      "keywords": [],
+      "updatedAt": "2026-12-13T22:15:26.243Z",
+      "version": 1,
+      "lastFrom": "vxzjm3bl",
+      "absorbed": {
+        "vxzjm3bl": "2026-11-30T21:29:56.602Z"
       }
     },
     "japanese-soul-cooking::Osaka-Style Okonomiyaki": {
